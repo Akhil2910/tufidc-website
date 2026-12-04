@@ -316,7 +316,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .news__tag{flex:none;display:inline-flex;align-items:center;gap:.5rem;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--indigo);padding:.42rem .95rem;border-radius:100px}
 .news__tag .dot{background:var(--orange-l)}
 .news__view{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)}
-.news__track{white-space:nowrap;font-size:.87rem;font-weight:600;color:var(--ink-2);animation:slide 24s linear infinite;padding-left:100%}
+.news__track{white-space:nowrap;font-size:.87rem;font-weight:600;color:var(--ink-2);animation:slide 12s linear infinite;padding-left:100%}
 .news:hover .news__track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-100%)}}
 </style>
@@ -670,15 +670,16 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 </section>
 <style>
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
-.gal__i{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--indigo-d);position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;z-index:1;
+.gal__i{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--indigo-d);position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;z-index:1;transform-origin:var(--gox,50%) var(--goy,50%);
   transition:transform .6s var(--e-out),box-shadow .6s var(--e-out),z-index 0s}
 .gal__i--lg{grid-row:span 2;grid-column:span 2;min-height:412px}
 .gal__ph{position:absolute;inset:0;transform-origin:center;transition:transform 1s var(--e-out),filter .6s var(--e-out);background:
   repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 11px,transparent 11px 22px),
   linear-gradient(160deg,#2D308F,#212463 72%)}
 /* magnify + highlight on hover */
-.gal__i:hover,.gal__i:focus-within{transform:scale(1.045);box-shadow:0 18px 50px rgba(45,48,143,.34);z-index:5}
-.gal__i:hover .gal__ph,.gal__i:focus-within .gal__ph{transform:scale(1.22);filter:brightness(1.32) saturate(1.25)}
+/* hovered tile grows to 2x its size; script sets --gz (capped so it fits) and the origin so it stays on screen */
+.gal__i:hover,.gal__i:focus-within{transform:scale(var(--gz,2));transition-delay:0s!important;box-shadow:0 18px 50px rgba(45,48,143,.34);z-index:5}
+.gal__i:hover .gal__ph,.gal__i:focus-within .gal__ph{filter:brightness(1.32) saturate(1.25)}
 .gal__i::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
   box-shadow:inset 0 0 0 0 var(--orange);opacity:0;transition:box-shadow .5s var(--e-out),opacity .5s var(--e-out);
   background:radial-gradient(70% 60% at 50% 38%,rgba(255,255,255,.2),transparent 70%)}
@@ -1032,6 +1033,31 @@ body.hc3 .card,body.hc3 .vm__card{background:#FBF4E6}
           links.forEach(function(a){a.classList.toggle("is-active",a.getAttribute("href")==="#"+e.target.id)});
         });
       },{rootMargin:"-45% 0px -50% 0px"}).observe(s);
+    });
+  }
+
+  /* gallery: before a tile zooms, pick a 2x scale that fits the gallery width
+     and the viewport, and an origin that keeps the enlarged tile on screen */
+  var gal=document.querySelector(".gal");
+  if(gal){
+    var fitZoom=function(t){
+      /* use layout offsets, not the tile's rect, which is distorted while it is still scaling */
+      var g=gal.getBoundingClientRect(),
+          w=t.offsetWidth,h=t.offsetHeight,vh=window.innerHeight,
+          L=t.offsetLeft-gal.offsetLeft,T=g.top+t.offsetTop-gal.offsetTop,
+          s=Math.max(1,Math.min(2,g.width/w,(vh-16)/h));
+      var org=function(pos,size,room){
+        if(s===1)return size/2;
+        var lo=size-(room-pos-size)/(s-1),hi=pos/(s-1);
+        return Math.max(0,Math.min(size,Math.max(lo,Math.min(hi,size/2))));
+      };
+      t.style.setProperty("--gz",s);
+      t.style.setProperty("--gox",org(L,w,g.width)+"px");
+      t.style.setProperty("--goy",org(T-8,h,vh-16)+"px");
+    };
+    [].forEach.call(gal.querySelectorAll(".gal__i"),function(t){
+      t.addEventListener("mouseenter",function(){fitZoom(t)});
+      t.addEventListener("focusin",function(){fitZoom(t)});
     });
   }
 })();
