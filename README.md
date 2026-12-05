@@ -4,7 +4,7 @@ Revamp of the TUFIDC site — Telangana Urban Finance & Infrastructure Developme
 Corporation Limited, Municipal Administration & Urban Development Department,
 Government of Telangana.
 
-Prepared by NIUM-IT.
+Prepared by NIUM.
 
 ## Running it
 

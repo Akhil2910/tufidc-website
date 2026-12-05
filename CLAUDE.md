@@ -1,7 +1,7 @@
 # TUFIDC website — project brief
 
 Revamp of the TUFIDC site (Telangana Urban Finance & Infrastructure
-Development Corporation Ltd.), built for NIUM-IT.
+Development Corporation Ltd.), built for NIUM.
 
 Three pages — `index.html`, `projects.html`, `gallery.html` — sharing
 `assets/site.css` and `assets/site.js`, with images in `assets/`. No build
@@ -57,13 +57,15 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 - `assets/site.js` — shared behaviour: cursor, sticky header, progress bar,
   mobile nav, text size, scroll reveal, count-up (`.count`
   animates when it scrolls into view), in-page nav highlighting. Exposes
-  `window.TU` (`$`, `$$`, `reduce`, `fine`) for page scripts.
+  `window.TU` (`$`, `$$`, `reduce`, `fine`, `zoomTiles`) for page scripts.
+  `TU.zoomTiles` is the one gallery hover zoom: every tile grows to 1.75x,
+  used by the home gallery preview and the gallery page. Gallery tiles are all
+  the same size (no large feature tile) on both pages, at the client's request.
 - `index.html` — sections, each as a `<style>` block immediately followed by
   its HTML: hero · news ticker · key figures · leadership · schemes accordion ·
-  about · financing model (`#model`) · flagship band · Telangana map (`#map`) ·
-  gallery preview · RTI ·
+  about · financing model (`#model`) · flagship band · gallery preview · RTI ·
   contact. Page script (hero carousel, accordion, gallery zoom) at the end.
-- `projects.html` — programme cards with animated bars and completion ring,
+- `projects.html` — Telangana map hero (`#map`), programme cards with animated bars and completion ring,
   household connections, featured works with filter and card tilt.
 - `gallery.html` — filterable photo grid and an accessible lightbox
   (Esc, ← →, focus kept inside). `gallery.html#<id>` opens that photo; the
@@ -111,11 +113,37 @@ They come from the live TUFIDC site and are what officers will check:
 - Incorporated 21 August 2014 under MA&UD
 - Office: 4th & 5th Floor, TUFIDC, MA&UD Campus, A.C. Guards, Hyderabad – 500004
   · 040-23435519 · tufidc@gmail.com
-- RTI: Dr. T. K. Sreedevi I.A.S. (Appellate), Sri K. Phalgun Kumar (PIO),
-  Sri V. V. Arun Kumar (APIO)
-- Footer credit: "Designed & developed by NIUM-IT"
+- RTI: the designated-officers table was removed at the client's request
+  (Dec 2026); the section shows only the RTI Handbook and RTI Act links.
+- Footer credit: "Designed & developed by NIUM", linked to https://nium.org.in/
 
 Use ₹ notation throughout.
+
+## Financing model (`#model`)
+
+One money-flow diagram (`.fx`): four funding sources → curves → TUFIDC hub
+(Government of Telangana above it, dashed line) → loans out / repayments back
+→ Urban Local Bodies and their works. Below it, four step buttons
+(`.fxs__b`) set `data-step` on `.fx`, which dims every `[data-s]` part that
+isn't in that step. **Click only — no auto-play** (client's request): a step
+button, or a diagram part with `data-go`, selects it; clicking it again shows
+the whole model. Each step has its own motion (CSS on `.fx[data-step=n]`):
+1 a dot runs down from the Government, 2 the hub pulses and its role tags
+light in turn, 3 the inflow thickens and sources pulse, 4 loans/repayments
+speed up and the works chips pop in.
+The hub stays centred on the curves because `.fx__mid` has the same top
+padding as `.fx__srcs`; keep those in step. Then Functions (5 cards) and
+Institutional roles (CDMA / TUFIDC / ULBs).
+
+## SEO
+
+Each page head carries a title, meta description, canonical, Open Graph and
+Twitter tags (`assets/og-image.jpg`, 1200×630), the favicon (`assets/favicon.png`)
+and JSON-LD: `GovernmentOrganization` on the home page, `BreadcrumbList` on the
+sub-pages. The home page has one `h1` (slide 1); slides 2–5 are `h2.hero__h`.
+`sitemap.xml` and `robots.txt` use the placeholder `https://SITE-DOMAIN`: the
+site is still in development. At launch, replace it there and make the
+canonical, `og:url` and `og:image` URLs absolute.
 
 ## Images (`assets/`)
 
@@ -124,7 +152,9 @@ Use ₹ notation throughout.
 - `leader-chief-minister.png`, `leader-vc-md.png` — leadership portraits, cut
   out of the original photos (transparent PNG) so both sit on the same indigo
   backdrop drawn by `.lead__ph`. The `.jpg` originals are kept but unused.
-- Telangana map (`#map` on the home page): inline SVG outline traced from the
+- Telangana map (`#map`, the **Projects page hero** — moved off the home page
+  at the client's request, Dec 2026; dark variant via `.tmh` overrides): inline
+  SVG outline traced from the
   map in the Rising 2047 logo. **It shows State-wide reach first**: a wave
   spreads from the Hyderabad office and lights a field of dots over the whole
   State (the dots are abstract coverage, not ULB locations). The seven

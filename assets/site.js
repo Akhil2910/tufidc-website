@@ -118,6 +118,31 @@
     });
   }
 
+  /* gallery tiles: on hover/focus a tile grows to `max` (1.75x) of its size, capped so it fits the grid
+     and the viewport, with an origin that keeps the enlarged tile inside the grid and on screen.
+     Used by the home gallery preview and the gallery page so both zoom the same way. */
+  var zoomTiles=function(grid,tiles,zoomEl,max){
+    max=max||1.75;
+    var fit=function(t){
+      var z=zoomEl(t),g=grid.getBoundingClientRect(),
+          w=t.offsetWidth,h=t.offsetHeight,vh=window.innerHeight,
+          L=t.offsetLeft-grid.offsetLeft,T=g.top+t.offsetTop-grid.offsetTop,
+          s=Math.max(1,Math.min(max,g.width/w,(vh-16)/h));
+      var org=function(pos,size,room){
+        if(s===1)return size/2;
+        var lo=size-(room-pos-size)/(s-1),hi=pos/(s-1);
+        return Math.max(0,Math.min(size,Math.max(lo,Math.min(hi,size/2))));
+      };
+      z.style.setProperty("--gz",s);
+      z.style.setProperty("--gox",org(L,w,g.width)+"px");
+      z.style.setProperty("--goy",org(T-8,h,vh-16)+"px");
+    };
+    [].forEach.call(tiles,function(t){
+      t.addEventListener("mouseenter",function(){fit(t)});
+      t.addEventListener("focusin",function(){fit(t)});
+    });
+  };
+
   /* expose helpers for page scripts */
-  window.TU={$:$,$$:$$,reduce:reduce,fine:fine};
+  window.TU={$:$,$$:$$,reduce:reduce,fine:fine,zoomTiles:zoomTiles};
 })();
