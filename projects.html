@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — TUFIDC</title>
+<meta name="description" content="Projects financed and facilitated by TUFIDC: AMRUT, AMRUT 2.0, TUFIDC Assistance and town projects across Telangana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* programmes */
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.pr{padding:1.9rem 1.8rem;display:flex;flex-direction:column;gap:1rem;transition:transform .5s var(--e-out),box-shadow .5s var(--e-out)}
+.pr:hover{transform:translateY(-5px);box-shadow:var(--sh-3)}
+.pr__head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.pr__tag{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .75rem;border-radius:100px;color:#fff;background:var(--indigo)}
+.pr__tag--amrut2{background:var(--sky)}.pr__tag--amrut{background:var(--accent-d)}.pr__tag--assist{background:var(--purple)}
+.pr__tag--light{background:rgba(255,255,255,.14)}
+.pr__status{font-size:.72rem;font-weight:700;color:var(--ink-3)}
+.pr__status--done{color:var(--accent-d)}
+.pr__status--done::before{content:"\2713  "}
+.pr__num{font-family:Ubuntu,sans-serif;font-size:2.8rem;font-weight:700;color:var(--indigo);letter-spacing:-.025em;line-height:1}
+.pr__num small{font-size:.95rem;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.pr__sub{font-size:.86rem;color:var(--ink-3);margin-top:-.4rem}
+.pr__lead{font-size:.9rem;color:var(--ink-3)}
+.pr__row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+/* stacked bar grows in when the card is revealed */
+.stack{display:flex;height:14px;border-radius:100px;overflow:hidden;background:var(--paper-3)}
+.stack__s{width:0;transition:width 1.2s var(--e-out)}
+.pr.in .stack__s{width:var(--w)}
+.pr.in .stack__s:nth-child(2){transition-delay:.2s}.pr.in .stack__s:nth-child(3){transition-delay:.4s}
+.stack__s--sky,.lg__d--sky{background:var(--sky)}.stack__s--purple,.lg__d--purple{background:var(--purple)}.stack__s--green,.lg__d--green{background:var(--accent)}
+.lg{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.lg li{display:flex;align-items:center;gap:.55rem;font-size:.84rem;color:var(--ink-3)}
+.lg b{margin-left:auto;color:var(--ink);font-family:Ubuntu,sans-serif}
+.lg__d{width:10px;height:10px;border-radius:3px;flex:none}
+.meter{border-top:1px solid var(--line-2);padding-top:1rem}
+.meter__top,.bars__top{display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;color:var(--ink-3)}
+.meter__top b,.bars__top b{color:var(--ink);white-space:nowrap}
+.meter__bar,.bars__bar{height:8px;border-radius:100px;background:var(--paper-3);margin-top:.45rem;overflow:hidden}
+.meter__bar span,.bars__bar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--sky);transition:width 1.4s var(--e-out) .3s}
+.pr.in .meter__bar span,.pr.in .bars__bar span{width:var(--w)}
+.bars--purple{background:var(--purple)!important}.bars--green{background:var(--accent)!important}
+.meter__note{font-size:.74rem;color:var(--ink-4);margin-top:.4rem}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.pr.in .bars li:nth-child(2) span{transition-delay:.5s}.pr.in .bars li:nth-child(3) span{transition-delay:.7s}
+/* completion ring */
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring__bg{stroke:var(--paper-3)}
+.ring__fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.8s var(--e-out) .3s}
+.pr.in .ring__fg{stroke-dashoffset:calc(314.16 * (1 - var(--p)))}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
+.ring b{font-family:Ubuntu,sans-serif;font-size:1.15rem;color:var(--ink);letter-spacing:0;text-transform:none}
+.streams{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.streams li{display:flex;align-items:center;gap:.85rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:var(--r);transition:transform .35s var(--e-out),border-color .3s}
+.streams li:hover{transform:translateX(5px);border-color:var(--purple)}
+.streams__i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;background:var(--purple)}
+.streams b{display:block;font-size:.9rem;color:var(--ink)}
+.streams span{font-size:.78rem;color:var(--ink-3)}
+.pr--dark{background:var(--indigo);border-color:var(--indigo);color:#fff;overflow:hidden}
+.conn{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.conn b{display:block;font-family:Ubuntu,sans-serif;font-size:2.3rem;color:var(--accent-l);letter-spacing:-.02em}
+.conn b small{font-size:.8rem;font-weight:600;color:#C6CBE8;margin-left:.35rem;letter-spacing:.02em}
+.conn>div>span{display:block;font-size:.82rem;color:#C6CBE8;margin-top:.3rem}
+.conn__art{width:100%;height:auto;margin-top:auto;opacity:.9}
+.conn__flow{animation:connFlow 2s linear infinite}
+@keyframes connFlow{from{transform:translateX(0)}to{transform:translateX(80px)}}
+/* featured works */
+.chips-f{display:flex;gap:.4rem;flex-wrap:wrap}
+.chips-f button{font:inherit;font-size:.78rem;font-weight:700;color:var(--ink-2);background:var(--paper);border:1px solid var(--line-3);border-radius:100px;padding:.45rem 1rem;cursor:pointer;transition:.25s var(--e-out)}
+.chips-f button:hover{border-color:var(--indigo);color:var(--indigo)}
+.chips-f button.is-on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.wks{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-1);transform-style:preserve-3d;transition:transform .5s var(--e-out),box-shadow .5s var(--e-out),opacity .4s}
+.wk:hover{box-shadow:var(--sh-3)}
+.wk.is-out{display:none}
+.wk.is-enter{animation:wkIn .55s var(--e-out) both}
+@keyframes wkIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.wk__vis{position:relative;height:190px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 11px,transparent 11px 22px),linear-gradient(160deg,var(--indigo),var(--indigo-d) 72%);display:grid;place-items:center;overflow:hidden}
+.wk__vis::before{content:attr(data-slot) " — photo slot";position:absolute;top:.7rem;left:.7rem;font-size:.55rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#C6CBE8;border:1px dashed rgba(255,255,255,.28);border-radius:6px;padding:.2rem .45rem}
+.wk__ico{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:var(--accent-l);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:transform .6s var(--e-spring)}
+.wk:hover .wk__ico{transform:scale(1.15) rotate(-6deg)}
+.wk__body{padding:1.3rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.35rem}
+.wk__body h3{font-size:1.02rem;color:var(--ink)}
+.wk__body p{font-size:.82rem;color:var(--ink-3);margin-bottom:.6rem}
+.wk__tag{align-self:flex-start;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .6rem;border-radius:100px;color:#fff;background:var(--indigo)}
+.wk__tag--amrut2{background:var(--sky)}.wk__tag--amrut{background:var(--accent-d)}.wk__tag--town{background:var(--purple)}
+/* closing band */
+.cta{background:var(--paper);padding:2.75rem 0;border-top:1px solid var(--line-2)}
+.cta__in{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.cta h2{font-size:clamp(1.5rem,2.8vw,2.2rem);margin-top:.5rem;color:var(--ink)}
+.cta__btns{display:flex;gap:.7rem;flex-wrap:wrap}
+@media(max-width:1000px){.pg{grid-template-columns:1fr}.wks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wks{grid-template-columns:1fr}.conn{grid-template-columns:1fr}.pr__row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span class="cur__ring"></span><span class="cur__dot"></span></div>
+
+
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="util">
+  <div class="wrap util__in">
+    <span class="util__tag"><i class="dot"></i>Telangana Rising 2047</span>
+    <div class="util__right">
+      <div class="util__size" role="group" aria-label="Text size">
+        <button data-fs="1" class="is-on">A</button><button data-fs="1.12">A+</button><button data-fs="1.26">A++</button>
+      </div>
+      <a class="util__cta" href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Telangana State Portal <span>&rarr;</span></a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html">
+      <img class="brand__emblem" src="assets/telangana-emblem.png" width="240" height="240" alt="Government of Telangana emblem">
+      <span class="brand__div" aria-hidden="true"></span>
+      <img class="brand__logo" src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
+      <span class="brand__sub">Telangana Urban Finance &amp; Infrastructure Development Corporation Ltd.</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><em class="sr">Menu</em></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <div class="drop">
+        <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <div class="drop__menu">
+          <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
+        </div>
+      </div>
+      <a href="projects.html" class="is-active" aria-current="page">Projects</a>
+      <a href="gallery.html">Photo Gallery</a>
+      <a href="index.html#rti">RTI Act</a>
+      <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
+    </nav>
+    <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+  </div>
+</header>
+
+
+<main id="main">
+<section class="ph">
+  <div class="ph__bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <g class="ph__drift" fill="none" stroke="#8FB6E8" stroke-opacity=".28" stroke-width="1.5">
+        <path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/>
+        <path d="M-40 450C200 440 340 400 530 390s330 20 520-20 340-80 470-90"/>
+      </g>
+      <g class="ph__flow" fill="none" stroke="#3DD08A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 22"><path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/></g>
+      <g fill="#171A4A" fill-opacity=".5"><rect x="1176" y="330" width="48" height="190"/><rect x="1236" y="370" width="60" height="150"/><rect x="1310" y="300" width="42" height="220"/><rect x="1366" y="350" width="62" height="170"/></g>
+    </svg>
+  </div>
+  <div class="wrap ph__in">
+    <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
+    <p class="eyebrow rv">Projects</p>
+    <h1 class="ph__h rv">Projects financed<br>across Telangana.</h1>
+    <p class="ph__lede rv">Water supply, sewerage, water bodies, parks and town infrastructure financed and facilitated by TUFIDC across the State’s Urban Local Bodies.</p>
+    <div class="ph__stats">
+      <div class="ph__stat rv"><b><span class="count" data-to="252">0</span></b><span>AMRUT 2.0 projects sanctioned</span></div>
+      <div class="ph__stat rv" style="transition-delay:.08s"><b><span class="count" data-to="66">0</span></b><span>AMRUT projects, all completed</span></div>
+      <div class="ph__stat rv" style="transition-delay:.16s"><b><span class="count" data-to="12">0</span></b><span>AMRUT cities &amp; towns</span></div>
+      <div class="ph__stat rv" style="transition-delay:.24s"><b><span class="count" data-to="2.50" data-dec="2">0</span><small>lakh</small></b><span>House service connections in 10 ULBs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programmes">
+  <div class="wrap">
+    <div class="sechead rv">
+      <div><p class="eyebrow">Programmes</p><h2 class="sechead__h">Programme-wise progress.</h2><span class="rule"></span></div>
+      <p class="sechead__p">Project counts and outlays as reported by the Corporation.</p>
+    </div>
+
+    <div class="pg">
+      <!-- AMRUT 2.0 -->
+      <article class="card pr rv" id="amrut2">
+        <header class="pr__head"><span class="pr__tag pr__tag--amrut2">AMRUT 2.0</span><span class="pr__status">Sanctioned</span></header>
+        <p class="pr__num"><span class="count" data-to="252">0</span> <small>projects</small></p>
+        <p class="pr__sub">₹9,584.26 Cr approved project cost</p>
+        <div class="stack" aria-label="98 water supply, 12 sewerage and 142 water body rejuvenation projects">
+          <span class="stack__s stack__s--sky" style="--w:38.9%"></span><span class="stack__s stack__s--purple" style="--w:4.8%"></span><span class="stack__s stack__s--green" style="--w:56.3%"></span>
+        </div>
+        <ul class="lg">
+          <li><i class="lg__d lg__d--sky"></i>Water supply<b>98</b></li>
+          <li><i class="lg__d lg__d--purple"></i>Sewerage<b>12</b></li>
+          <li><i class="lg__d lg__d--green"></i>Water body rejuvenation<b>142</b></li>
+        </ul>
+        <div class="meter"><div class="meter__top"><span>Central Assistance allocated</span><b>₹2,788.03 Cr</b></div>
+          <div class="meter__bar"><span style="--w:29.1%"></span></div><p class="meter__note">≈ 29% of the approved project cost</p></div>
+      </article>
+
+      <!-- AMRUT -->
+      <article class="card pr rv" id="amrut" style="transition-delay:.1s">
+        <header class="pr__head"><span class="pr__tag pr__tag--amrut">AMRUT</span><span class="pr__status pr__status--done">All completed</span></header>
+        <div class="pr__row">
+          <div>
+            <p class="pr__num"><span class="count" data-to="66">0</span> <small>projects</small></p>
+            <p class="pr__sub">₹1,666.26 Cr total outlay · 12 cities</p>
+          </div>
+          <div class="ring" aria-label="99.85% of Central Assistance released">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg" style="--p:.9985"/></svg>
+            <span><b>99.85%</b>released</span>
+          </div>
+        </div>
+        <ul class="bars">
+          <li><div class="bars__top"><span>Water supply · 27</span><b>₹1,441.61 Cr</b></div><div class="bars__bar"><span style="--w:86.5%"></span></div></li>
+          <li><div class="bars__top"><span>Sewerage · 4</span><b>₹184.34 Cr</b></div><div class="bars__bar"><span class="bars--purple" style="--w:11.1%"></span></div></li>
+          <li><div class="bars__top"><span>Parks · 35</span><b>₹40.31 Cr</b></div><div class="bars__bar"><span class="bars--green" style="--w:2.4%"></span></div></li>
+        </ul>
+      </article>
+
+      <!-- TUFIDC assistance -->
+      <article class="card pr rv" id="assistance">
+        <header class="pr__head"><span class="pr__tag pr__tag--assist">TUFIDC Assistance</span><span class="pr__status">Loans to ULBs</span></header>
+        <p class="pr__lead">Loan assistance to Urban Local Bodies, backed by Government Guarantee, across four streams:</p>
+        <ul class="streams">
+          <li><span class="streams__i">G.O.</span><div><b>Assistance under G.O.Ms.No.51</b><span>Urban Local Bodies across the State</span></div></li>
+          <li><span class="streams__i">UGD</span><div><b>Under Ground Drainage</b><span>4 projects</span></div></li>
+          <li><span class="streams__i">WS</span><div><b>Water Supply</b><span>3 projects</span></div></li>
+          <li><span class="streams__i">SW</span><div><b>State-wide initiatives</b><span>Programmes across ULBs</span></div></li>
+        </ul>
+      </article>
+
+      <!-- connections -->
+      <article class="card pr pr--dark rv" style="transition-delay:.1s">
+        <header class="pr__head"><span class="pr__tag pr__tag--light">Household connections</span></header>
+        <div class="conn">
+          <div><b><span class="count" data-to="2.50" data-dec="2">0</span><small>lakh</small></b><span>New house service connections in 10 ULBs</span></div>
+          <div><b><span class="count" data-to="0.56" data-dec="2">0</span><small>lakh</small></b><span>Under Ground Drainage connections in 2 ULBs</span></div>
+        </div>
+        <svg class="conn__art" viewBox="0 0 400 90" aria-hidden="true"><path d="M0 60h400" stroke="#4CC3F2" stroke-width="6" stroke-linecap="round"/><g stroke="#4CC3F2" stroke-width="3"><path d="M50 60V30M130 60V30M210 60V30M290 60V30M370 60V30"/></g><g fill="#3DD08A"><rect x="38" y="12" width="24" height="20" rx="4"/><rect x="118" y="12" width="24" height="20" rx="4"/><rect x="198" y="12" width="24" height="20" rx="4"/><rect x="278" y="12" width="24" height="20" rx="4"/><rect x="358" y="12" width="24" height="20" rx="4"/></g><g class="conn__flow" fill="#fff"><circle cx="20" cy="60" r="2.5"/><circle cx="100" cy="60" r="2.5"/><circle cx="180" cy="60" r="2.5"/><circle cx="260" cy="60" r="2.5"/><circle cx="340" cy="60" r="2.5"/></g></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="works">
+  <div class="wrap">
+    <div class="sechead rv">
+      <div><p class="eyebrow">Works</p><h2 class="sechead__h">Featured works.</h2><span class="rule"></span></div>
+      <div class="chips-f rv" role="group" aria-label="Filter works">
+        <button class="is-on" data-f="all" aria-pressed="true">All</button><button data-f="amrut2" aria-pressed="false">AMRUT 2.0</button><button data-f="amrut" aria-pressed="false">AMRUT</button><button data-f="town" aria-pressed="false">Town Projects</button>
+      </div>
+    </div>
+    <div class="wks" id="wks">
+      <article class="wk rv-s" data-cat="town" style="transition-delay:0.00s">
+        <div class="wk__vis" data-slot="Armoor"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 26V12h8v14M12 26V6h10v20M22 26V15h6v11M2 26h28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Armoor</h3><p>Town infrastructure works</p>
+          <a class="arrowlink" href="gallery.html#armoor">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="town" style="transition-delay:0.05s">
+        <div class="wk__vis" data-slot="Khammam"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="3" y="9" width="26" height="14" rx="7" stroke="currentColor" stroke-width="2"/><rect x="8" y="13" width="16" height="6" rx="3" stroke="currentColor" stroke-width="2"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Khammam — Running Track</h3><p>Public sports infrastructure</p>
+          <a class="arrowlink" href="gallery.html#khammam">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="town" style="transition-delay:0.10s">
+        <div class="wk__vis" data-slot="Ramagundam"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 26V12h8v14M12 26V6h10v20M22 26V15h6v11M2 26h28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Ramagundam</h3><p>Town infrastructure works</p>
+          <a class="arrowlink" href="gallery.html#ramagundam">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="amrut" style="transition-delay:0.15s">
+        <div class="wk__vis" data-slot="Suryapet"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4c-6 7.5-9 12-9 16a9 9 0 0018 0c0-4-3-8.5-9-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Suryapet — 1500 KL Master Balancing Reservoir</h3><p>Water supply</p>
+          <a class="arrowlink" href="gallery.html#suryapet">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="amrut" style="transition-delay:0.20s">
+        <div class="wk__vis" data-slot="Siddipet"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="18" rx="12" ry="6" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="18" rx="5" ry="2.5" stroke="currentColor" stroke-width="2"/><path d="M16 4v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Siddipet — 7.25 MLD STP at Chintal Cheruvu</h3><p>Sewerage</p>
+          <a class="arrowlink" href="gallery.html#siddipet">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="amrut2" style="transition-delay:0.25s">
+        <div class="wk__vis" data-slot="Korutla — 600 KL ELSR at Yekinpur"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="8" y="5" width="16" height="9" rx="3" stroke="currentColor" stroke-width="2"/><path d="M11 14l-3 14M21 14l3 14M10 21h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Korutla — 600 KL ELSR at Yekinpur</h3><p>Water supply</p>
+          <a class="arrowlink" href="gallery.html#korutla">View photo <i>&rarr;</i></a></div>
+      </article>
+      <article class="wk rv-s" data-cat="amrut2" style="transition-delay:0.30s">
+        <div class="wk__vis" data-slot="Karimnagar — 4500 KL Raw Water Sump"><span class="wk__ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4c-6 7.5-9 12-9 16a9 9 0 0018 0c0-4-3-8.5-9-16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
+        <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Karimnagar — 4500 KL Raw Water Sump</h3><p>Water supply</p>
+          <a class="arrowlink" href="gallery.html#karimnagar">View photo <i>&rarr;</i></a></div>
+      </article>
+    </div>
+    <p class="wks__live sr" aria-live="polite" id="wksLive"></p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta__in rv">
+    <div><p class="eyebrow">Financing Model</p><h2>How projects are financed.</h2></div>
+    <div class="cta__btns"><a class="btn btn--on" href="index.html#model">How TUFIDC works <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8.5 1.5L12 5l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--line" href="gallery.html">Photo gallery</a></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div class="ft__brand">
+      <div class="ft__logos">
+        <img src="assets/telangana-emblem.png" width="240" height="240" alt="Government of Telangana emblem">
+        <img src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
+        <img src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+      </div>
+      <p>Telangana Urban Finance and Infrastructure Development Corporation Limited — the channelising and nodal agency for urban infrastructure in the State.</p>
+    </div>
+    <div class="ft__col"><h4>Site Links</h4>
+      <a href="index.html#about">About Us</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html" class="is-active" aria-current="page">Projects</a><a href="gallery.html">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
+    <div class="ft__col"><h4>Schemes</h4>
+      <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a></div>
+    <div class="ft__col"><h4>Office</h4>
+      <p>4th &amp; 5th Floor, TUFIDC, MA&amp;UD Campus, A.C. Guards, Hyderabad – 500004</p>
+      <p>040-23435519<br>tufidc@gmail.com</p></div>
+  </div>
+  <div class="wrap ft__bar">
+    <p>Content owned, maintained and updated by TUFIDC, Govt. of Telangana. © 2026 TUFIDC. All rights reserved.</p>
+    <p class="ft__by">An initiative under MA&amp;UD, Government of Telangana.<br>Designed &amp; developed by <b>NIUM-IT</b> · Last updated: 14 November 2026</p>
+  </div>
+</footer>
+<button class="top" id="top-btn" aria-label="Back to top"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 12V3M3.5 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=TU.$,$$=TU.$$,reduce=TU.reduce,fine=TU.fine;
+
+  /* featured works filter */
+  var works=$$(".wk"),live=$("#wksLive");
+  $$(".chips-f button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var f=b.dataset.f,n=0;
+      $$(".chips-f button").forEach(function(x){var on=x===b;x.classList.toggle("is-on",on);x.setAttribute("aria-pressed",String(on))});
+      works.forEach(function(w,k){
+        var show=f==="all"||w.dataset.cat===f;
+        w.classList.toggle("is-out",!show);
+        w.classList.remove("is-enter");
+        if(show){n++;void w.offsetWidth;w.style.animationDelay=(n*0.05)+"s";w.classList.add("is-enter")}
+      });
+      live.textContent=n+" works shown";
+    });
+  });
+
+  /* gentle 3D tilt on work cards — mouse only, off for reduced motion */
+  if(fine&&!reduce){
+    works.forEach(function(w){
+      w.addEventListener("mousemove",function(e){
+        var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        w.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-4px)";
+      });
+      w.addEventListener("mouseleave",function(){w.style.transform=""});
+    });
+  }
+})();
+</script>
+</body>
+</html>

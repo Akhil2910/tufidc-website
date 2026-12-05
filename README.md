@@ -8,9 +8,8 @@ Prepared by NIUM-IT.
 
 ## Running it
 
-No build step. Open `index.html` in a browser.
-
-For a local server:
+No build step. Images live in `assets/`, so serve the folder rather than
+opening the file directly:
 
 ```sh
 python3 -m http.server 8000
@@ -21,29 +20,35 @@ python3 -m http.server 8000
 
 | File | |
 |---|---|
-| `index.html` | The entire site — markup, styles and script in one file |
+| `index.html` | Home page |
+| `projects.html` | Projects — programmes, connections, featured works |
+| `gallery.html` | Photo gallery with filter and lightbox |
+| `assets/site.css`, `assets/site.js` | Styles and behaviour shared by all pages |
+| `assets/` | Logos (Telangana emblem, TUFIDC, Telangana Rising 2047) and leadership portraits |
 | `CLAUDE.md` | Design system, conventions and content rules |
 
 ## Design
 
-Layout follows the NIUM site; colour, typography and the matte finish follow
-Invest Telangana. Indigo `#2D308F` with an orange `#EF6106` accent, Ubuntu over
-Mulish, soft indigo-tinted shadows and a fine grain overlay.
+Layout follows the NIUM site; colours follow the TUFIDC logo; typography and
+the matte finish follow Invest Telangana. Indigo `#2E3191` with the logo green
+`#03A65A` as accent and the logo's magenta/purple/sky swoosh as secondary
+colours, Ubuntu over Mulish, soft indigo-tinted shadows and a fine grain overlay.
 
 ## Sections
 
-Hero (5 rotating slides) · news ticker · key figures · leadership · schemes
-accordion (TUFIDC Assistance, AMRUT, AMRUT 2.0, UCF & EAPs) · about with vision
-and mission · AMRUT 2.0 flagship band · photo gallery · RTI Act · contact ·
-footer.
+Home: hero (5 rotating slides) · news ticker · key figures · leadership ·
+schemes accordion (TUFIDC Assistance, AMRUT, AMRUT 2.0, UCF & EAPs) · about with
+vision and mission · financing model and key functions · AMRUT 2.0 flagship
+band · photo gallery preview · RTI Act · contact · footer.
+
+Projects and Photo Gallery are separate pages, linked from the main nav.
 
 ## Accessibility
 
-Skip link, three text sizes, and three contrast themes (dark, light, and sepia
-low-glare). All motion respects `prefers-reduced-motion`. The custom cursor is
+Skip link and three text sizes. All motion respects `prefers-reduced-motion`. The custom cursor is
 limited to fine-pointer devices.
 
 ## Still to do
 
-Photographs. Every image position is a labelled placeholder — see the open task
-in `CLAUDE.md`.
+Gallery photographs. The 7 gallery tiles are labelled placeholders — see the
+open task in `CLAUDE.md`.

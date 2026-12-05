@@ -1,11 +1,12 @@
 # TUFIDC website — project brief
 
-Single-page revamp of the TUFIDC site (Telangana Urban Finance & Infrastructure
+Revamp of the TUFIDC site (Telangana Urban Finance & Infrastructure
 Development Corporation Ltd.), built for NIUM-IT.
 
-The whole site is one self-contained file: `index.html`. No build step, no
-dependencies, no framework. Open it in a browser and it runs. Only Google Fonts
-(Ubuntu + Mulish) load from outside.
+Three pages — `index.html`, `projects.html`, `gallery.html` — sharing
+`assets/site.css` and `assets/site.js`, with images in `assets/`. No build
+step, no dependencies, no framework. Serve the folder (`python3 -m http.server`)
+and it runs. Only Google Fonts (Ubuntu + Mulish) load from outside.
 
 ## Where the design came from
 
@@ -13,23 +14,30 @@ dependencies, no framework. Open it in a browser and it runs. Only Google Fonts
   large tight-leading headings, alternating section bands, the horizontal
   accordion with vertical rotated spines, the leadership card pattern, the
   four-column footer.
-- **Colour, type and finish** follow invest.telangana.gov.in — its exact token
-  values, Ubuntu over Mulish, soft indigo-tinted shadows.
+- **Colour** follows the TUFIDC logo: indigo/navy primary, the logo green as
+  the accent, and the swoosh colours (magenta, purple, sky) as secondary.
+- **Type and finish** follow invest.telangana.gov.in — Ubuntu over Mulish, soft
+  indigo-tinted shadows.
 
 Keep both references in mind before changing visual direction.
 
 ## Design tokens
 
-All tokens live in the `:root` block at the top of `index.html`. Change them
-there, never inline.
+All tokens live in the `:root` block at the top of `assets/site.css`. Change
+them there, never inline.
 
 | Token | Value | Use |
 |---|---|---|
-| `--indigo` | `#2D308F` | primary |
-| `--indigo-d` | `#212463` | dark surfaces, hero, footer |
-| `--indigo-l` | `#4A4EC4` | hover |
-| `--orange` / `--orange-l` | `#EF6106` / `#FF8534` | accent — eyebrows, figures, rules |
-| `--sky` / `--green` | `#0483CE` / `#06A519` | secondary accents |
+| `--indigo` | `#2E3191` | primary (logo navy) |
+| `--indigo-d` | `#1F2266` | dark surfaces, hero, footer |
+| `--indigo-l` | `#4B50B8` | hover |
+| `--accent` | `#03A65A` | logo green — bars, rules, dots, fills |
+| `--accent-d` | `#037F45` | green for small text on light (eyebrows) — 5.1:1 on white |
+| `--accent-l` | `#3DD08A` | green on dark panels (hero, minifigs) |
+| `--sky` / `--sky-l` | `#0A7CC0` / `#4CC3F2` | secondary (logo blue swoosh) |
+| `--magenta` / `--purple` | `#C8288A` / `#7D3B94` | secondary (logo pink/purple swoosh) |
+| `--green` | `#03A65A` | same as `--accent`, used in gradients |
+| `--g-line` | magenta → purple → indigo → sky → green | thin rules, progress bar |
 | `--paper` / `-2` / `-3` | `#fff` / `#F6F7FC` / `#EDEFF9` | page and section bands |
 | `--ink` / `-2` / `-3` / `-4` | `#0A0C2B` → `#9AA0BC` | text scale |
 | `--line` / `-2` / `-3` | `rgba(45,48,143,.13/.07/.22)` | hairline borders |
@@ -43,17 +51,30 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 
 ## File structure
 
-`index.html` is written top to bottom so it renders progressively:
+- `assets/site.css` — everything shared: tokens, base type, buttons, cards,
+  reveal classes, cursor, utility bar, header, section heading, footer,
+  and the sub-page hero (`.ph`, breadcrumb).
+- `assets/site.js` — shared behaviour: cursor, sticky header, progress bar,
+  mobile nav, text size, scroll reveal, count-up (`.count`
+  animates when it scrolls into view), in-page nav highlighting. Exposes
+  `window.TU` (`$`, `$$`, `reduce`, `fine`) for page scripts.
+- `index.html` — sections, each as a `<style>` block immediately followed by
+  its HTML: hero · news ticker · key figures · leadership · schemes accordion ·
+  about · financing model (`#model`) · flagship band · Telangana map (`#map`) ·
+  gallery preview · RTI ·
+  contact. Page script (hero carousel, accordion, gallery zoom) at the end.
+- `projects.html` — programme cards with animated bars and completion ring,
+  household connections, featured works with filter and card tilt.
+- `gallery.html` — filterable photo grid and an accessible lightbox
+  (Esc, ← →, focus kept inside). `gallery.html#<id>` opens that photo; the
+  home gallery tiles and the projects page link in this way.
 
-1. `<head>` — shared `:root` tokens, base type, reveal classes, reduced-motion guard
-2. Skip link, scroll-progress bar, custom cursor
-3. Utility bar → header/nav → hero
-4. Sections, each as a `<style>` block immediately followed by its HTML:
-   news ticker · key figures · leadership · schemes accordion · about ·
-   flagship band · gallery · RTI · contact
-5. Footer, accessibility themes, then one `<script>` at the end
+**The utility bar, header and footer markup is repeated in all three pages.**
+Change it in all three together. On the sub-pages, home-page anchors are
+written as `index.html#section`.
 
-Section CSS stays next to its section. Don't hoist it into the head.
+Section CSS stays next to its section. Don't hoist page-specific CSS into
+`site.css`.
 
 ## Conventions
 
@@ -67,10 +88,10 @@ Section CSS stays next to its section. Don't hoist it into the head.
 ## Accessibility (required — this is a government site)
 
 - Skip link, working A / A+ / A++ text sizing (drives `--fs`)
-- Three contrast themes: `hc1` dark, `hc2` light, `hc3` sepia low-glare.
-  Each strips decorative artwork so contrast never depends on imagery.
-- Eyebrow labels must stay dark on light surfaces in `hc2`/`hc3` — amber only on
-  dark panels.
+- No contrast themes: the C1/C2/C3 switcher was removed at the client's
+  request (Dec 2026). Don't add it back unless asked.
+- Small green text on light surfaces uses `--accent-d`, never `--accent`
+  (which is only 3.2:1 on white). On dark panels use `--accent-l`.
 - Custom cursor is gated to `(hover:hover) and (pointer:fine)` and off under
   reduced motion, so touch and keyboard are untouched.
 
@@ -79,7 +100,9 @@ Section CSS stays next to its section. Don't hoist it into the head.
 They come from the live TUFIDC site and are what officers will check:
 
 - TUFIDC Assistance **₹7,000.00 Cr** = G.O.51 ₹5,884.26 Cr + UGD (4) ₹478.73 Cr
-  + Water Supply (3) ₹268.76 Cr + State-wide ₹368.25 Cr
+  + Water Supply (3) ₹268.76 Cr + State-wide ₹368.25 Cr. At the client's request
+  this total is **not shown** in the key figures or the hero; it appears only in
+  the schemes accordion.
 - AMRUT 2.0 — **252 projects** (98 water supply, 12 sewerage, 142 water body
   rejuvenation), **₹9,584.26 Cr**, Central Assistance **₹2,788.03 Cr**
 - AMRUT — **66 projects** (27 WS ₹1,441.61 Cr, 4 sewerage ₹184.34 Cr,
@@ -94,13 +117,43 @@ They come from the live TUFIDC site and are what officers will check:
 
 Use ₹ notation throughout.
 
-## Open task — photo slots
+## Images (`assets/`)
 
-The page has no photographs yet. Every image position is a labelled placeholder:
+- `telangana-emblem.png`, `tufidc-logo.jpg`, `telangana-rising-2047.png` —
+  header (emblem + TUFIDC logo left, Rising 2047 right) and the footer logo strip
+- `leader-chief-minister.png`, `leader-vc-md.png` — leadership portraits, cut
+  out of the original photos (transparent PNG) so both sit on the same indigo
+  backdrop drawn by `.lead__ph`. The `.jpg` originals are kept but unused.
+- Telangana map (`#map` on the home page): inline SVG outline traced from the
+  map in the Rising 2047 logo. **It shows State-wide reach first**: a wave
+  spreads from the Hyderabad office and lights a field of dots over the whole
+  State (the dots are abstract coverage, not ULB locations). The seven
+  photographed works are camera markers placed from lat/long over the State's
+  extent (77.23–81.33°E, 15.83–19.92°N), linking to `gallery.html#<id>`.
+  Don't go back to lines to named towns only: it read as "TUFIDC funds only
+  these ULBs". Marked "not to scale · locations indicative". All motion is off
+  under reduced motion.
+  Next step if TUFIDC supplies a ULB-wise sanction list: real markers per ULB,
+  coloured by scheme, with filters.
+- Hero: five inline SVG illustrations in `.hero__vis` (`.hv`), one per slide,
+  switched by the carousel script; hidden below 1100px
 
-- Gallery: 7 tiles, each `.gal__i` with a `data-slot` label
-- Leadership: 2 portraits, `.lead__ph` with `data-slot`
-- Hero: an inline SVG infrastructure motif in `.hero__bg`
+## Open task — gallery photos
+
+The 7 photos are still labelled placeholders, in three places:
+
+- Home gallery preview: `.gal__i` with `data-slot`
+- Gallery page: each `.gp__btn` has an empty `data-src` — put the image path
+  there and the tile and lightbox show the photo automatically
+- Projects page featured works: `.wk__vis` with `data-slot`
+
+## Content to verify with TUFIDC
+
+- "Smart Cities Mission" under What TUFIDC does (financing model section) came
+  from the client brief; the rest of the site names TUFIDC as State Mission
+  Directorate for AMRUT and AMRUT 2.0 only.
+- Leadership cards carry no quotes on purpose: the earlier ones had no known
+  source. Add a quote only with a cited source (speech, press release).
 
 The originals live on the current site (Armoor, Khammam running track,
 Ramagundam, Suryapet, and the AMRUT / AMRUT 2.0 works photos). To wire them in,
