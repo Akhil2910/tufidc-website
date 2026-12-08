@@ -126,8 +126,8 @@ They come from the live TUFIDC site and are what officers will check:
 - RTI: designated officers table (Appellate Authority Dr. T. K. Sreedevi, PIO
   Sri K. Phalgun Kumar, APIO Sri V. V. Arun Kumar; all 040-23435519), restored at the
   client's request (Dec 2026), beside the RTI Handbook and RTI Act PDFs in `assets/docs/`.
-- Footer credit: "Designed & developed by" + the white NIUM logo (`assets/nium-logo-white.png`,
-  knocked out of the colour `assets/nium-logo.png`) in `.ft__nium`, linked to https://nium.org.in/
+- Footer credit: "Designed & developed by" + the colour NIUM logo (`assets/nium-logo.png`),
+  kept small (26px) on a white tab in `.ft__nium` (the client rejected a white version), linked to https://nium.org.in/
 
 Use ₹ notation throughout.
 
@@ -220,5 +220,5 @@ replace each placeholder's background with the real image and drop the
   filter shows every match. Assistance streams sit in two columns. Both keep the page short.
 - The Projects map shows exactly 132 dots, one per ULB in Telangana, spaced evenly
   (not at real locations; the caption says so). Regenerate them if the state outline changes.
-- Footer line reads "An initiative under Municipal Administration, Government of Telangana."
+- Footer line reads "An initiative under Municipal Administration Department, Government of Telangana."
   The Contact section's first link column is "Important Links" and includes NIUM (nium.org.in).

@@ -158,10 +158,9 @@ html{scroll-padding-top:172px}
 .ft__col p{font-size:.85rem;color:#9AA0BC;line-height:1.65;margin-bottom:.85rem}
 .ft__bar{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-block:1.6rem;font-size:.76rem;color:#8089A8}
 .ft__by{text-align:left;line-height:1.7}
-.ft__nium{display:flex;align-items:center;gap:1rem;text-decoration:none;flex:none;opacity:.85;transition:opacity .3s}
-.ft__nium:hover{opacity:1}
+.ft__nium{display:flex;align-items:center;gap:1rem;text-decoration:none;flex:none}
 .ft__nium span{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8089A8;line-height:1.5;white-space:nowrap;padding-right:1rem;border-right:1px solid rgba(255,255,255,.15)}
-.ft__nium img{height:44px;width:auto;display:block}
+.ft__nium img{height:26px;width:auto;display:block;background:#fff;border-radius:5px;padding:3px 6px;box-sizing:content-box}
 /* keep clear of the fixed back-to-top button */
 @media(min-width:641px){.ft__nium{margin-right:4.2rem}}
 @media(max-width:640px){.ft__bar{padding-bottom:5rem}}
