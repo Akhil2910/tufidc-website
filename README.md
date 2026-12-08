@@ -23,7 +23,7 @@ python3 -m http.server 8000
 | `index.html` | Home page |
 | `projects.html` | Projects — programmes, connections, featured works |
 | `gallery.html` | Photo gallery with filter and lightbox |
-| `organisation.html` | Organogram and Our Team (placeholders until TUFIDC confirms details) |
+| `organisation.html` | Organogram (Version A) and Our Team (53 staff) |
 | `assets/site.css`, `assets/site.js` | Styles and behaviour shared by all pages |
 | `assets/` | Logos (Telangana emblem, TUFIDC, Telangana Rising 2047) and leadership portraits |
 | `CLAUDE.md` | Design system, conventions and content rules |

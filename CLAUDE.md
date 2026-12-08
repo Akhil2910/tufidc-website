@@ -71,10 +71,12 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 - `gallery.html` — filterable photo grid and an accessible lightbox
   (Esc, ← →, focus kept inside). `gallery.html#<id>` opens that photo; the
   home gallery tiles and the projects page link in this way.
-- `organisation.html` — Organogram (CSS tree: Board → VC&MD → four divisions)
-  and Our Team (cards grouped by division). Built with placeholder posts and
-  names marked `.tbc` ("To be confirmed") plus `.note` banners; remove both once
-  TUFIDC sends the approved organogram and staff list.
+- `organisation.html` — Organogram and Our Team. The organogram follows
+  "Organogram of TUFIDC v18.pdf" (Organisational Architecture, Version A):
+  Board → VC&MD (+ 3 committees) → Admin Wing (A1–A6) and Projects Wing (P1–P7),
+  coloured with the PDF's own colour key (`--k-*` vars in the page style).
+  Our Team lists the 53 staff from the employee list as on 24.10.2026, grouped
+  as in that list; initials avatars, no photos or personal contact details.
 
 **The header (logo band `.hdr` + nav band `.navbar`, wrapped in `.mast`) and footer markup is repeated in all four pages.**
 Change it in all four together. The footer's Useful Links column has CDMA pointing to
