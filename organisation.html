@@ -51,8 +51,8 @@
 <script>document.documentElement.classList.add("anim-on")</script>
 <style>
 /* colour key from the TUFIDC organogram (Version A) */
-/* colour key in the TUFIDC logo palette (site tokens): navy, logo green, sky, purple, indigo, magenta */
-.okey,.oc,.wing,#team{--k-board:var(--indigo-d);--k-admin:var(--accent-d);--k-cto:var(--sky);--k-cio:var(--purple);--k-proj:var(--indigo);--k-ext:var(--magenta)}
+/* colour key in the TUFIDC logo palette (site tokens): navy, logo green, sky, sky-green, indigo, logo purple */
+.okey,.oc,.wing,#team{--k-board:var(--indigo-d);--k-admin:var(--accent-d);--k-cto:var(--sky);--k-cio:color-mix(in srgb,var(--sky) 55%,var(--accent-d));--k-proj:var(--indigo);--k-ext:var(--purple)}
 
 /* ---------- jump links under the page hero ---------- */
 .ph__jump{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
@@ -134,7 +134,7 @@
 .p1u{flex:1;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
 .p1u h5{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--k-ext);padding:.55rem .6rem;line-height:1.3}
 .p1u h5 b{opacity:.75;margin-right:.2rem}
-.p1u p{font-size:.72rem;font-weight:700;color:var(--k-ext);background:color-mix(in srgb,var(--magenta) 7%,#fff);padding:.4rem .6rem}
+.p1u p{font-size:.72rem;font-weight:700;color:var(--k-ext);background:color-mix(in srgb,var(--purple) 7%,#fff);padding:.4rem .6rem}
 .p1u .u__list{padding:.55rem .6rem .7rem;font-size:.75rem;gap:.32rem;--uc:var(--k-ext)}
 .p3{margin-top:1.1rem}
 .p3__chips{list-style:none;margin:0;padding:.9rem 1rem 1rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
@@ -260,7 +260,7 @@
 .u__list li{transition:transform .3s var(--e-out),color .3s}
 .u__list li:hover{transform:translateX(4px);color:var(--ink)}
 .p1u{transition:transform .4s var(--e-out),box-shadow .4s var(--e-out)}
-.p1u:hover{transform:translateY(-4px);box-shadow:0 12px 28px color-mix(in srgb,var(--magenta) 20%,transparent)}
+.p1u:hover{transform:translateY(-4px);box-shadow:0 12px 28px color-mix(in srgb,var(--purple) 20%,transparent)}
 .p3__chips li{transition:transform .35s var(--e-spring),border-color .3s,background .3s}
 .p3__chips li:hover{transform:translateY(-3px);border-color:var(--k-proj);background:#fff}
 .oc__comm li{transition:transform .35s var(--e-out),border-color .3s}
@@ -268,7 +268,7 @@
 
 /* team: gradient ring that spins round the initials on hover */
 .pc__av{position:relative;isolation:isolate}
-.pc__av::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:-1;background:conic-gradient(var(--magenta),var(--purple),var(--indigo),var(--sky),var(--accent),var(--magenta));opacity:0;transition:opacity .35s}
+.pc__av::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:-1;background:conic-gradient(var(--purple),var(--indigo),var(--sky),var(--accent),var(--purple));opacity:0;transition:opacity .35s}
 .pc__av::after{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;background:var(--ac)}
 .pc__av span{transition:transform .45s var(--e-spring)}
 .pc:hover .pc__av::before{opacity:1;animation:aSpin 2.4s linear infinite}
@@ -343,7 +343,7 @@
       <img class="brand__emblem" src="assets/telangana-emblem.png" width="240" height="240" alt="Government of Telangana emblem">
       <span class="brand__div" aria-hidden="true"></span>
       <img class="brand__logo" src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
-      <span class="brand__sub">Telangana Urban Finance &amp; Infrastructure Development Corporation Ltd.</span>
+      <span class="brand__sub"><span>Telangana Urban Finance and Infrastructure</span><span>Development Corporation Limited</span></span>
     </a>
     <div class="hdr__right">
       <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
@@ -517,7 +517,7 @@
   </div>
   <div class="wrap ft__bar">
     <p>Content owned, maintained and updated by TUFIDC, Govt. of Telangana. © 2026 TUFIDC. All rights reserved.</p>
-    <p class="ft__by">An initiative under MA&amp;UD, Government of Telangana.<br>Designed &amp; developed by <a href="https://nium.org.in/" target="_blank" rel="noopener">NIUM</a> · Last updated: 14 November 2026</p>
+    <p class="ft__by">An initiative under Municipal Administration, Government of Telangana.<br>Designed &amp; developed by <a href="https://nium.org.in/" target="_blank" rel="noopener">NIUM</a> · Last updated: 14 November 2026</p>
   </div>
 </footer>
 <button class="top" id="top-btn" aria-label="Back to top"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 12V3M3.5 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

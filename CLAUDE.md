@@ -62,8 +62,8 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
   used by the home gallery preview and the gallery page. Gallery tiles are all
   the same size (no large feature tile) on both pages, at the client's request.
 - `index.html` — sections, each as a `<style>` block immediately followed by
-  its HTML: hero · news ticker · key figures · leadership · schemes accordion ·
-  about · financing model (`#model`) · flagship band · gallery preview · RTI ·
+  its HTML: hero · news ticker · key figures · schemes accordion ·
+  about (with the VC & MD card; the Leadership section was removed, Dec 2026) · financing model (`#model`) · flagship band · gallery preview · RTI ·
   contact. Page script (hero carousel, accordion, gallery zoom) at the end.
 - `projects.html` — Telangana map hero (`#map`), programme cards with animated bars and completion ring,
   household connections, Works by ULB (`#works`: all 26 gallery photos as cards,
@@ -123,8 +123,9 @@ They come from the live TUFIDC site and are what officers will check:
 - Incorporated 21 August 2014 under MA&UD
 - Office: 4th & 5th Floor, TUFIDC, MA&UD Campus, A.C. Guards, Hyderabad – 500004
   · 040-23435519 · tufidc@gmail.com
-- RTI: the designated-officers table was removed at the client's request
-  (Dec 2026); the section shows only the RTI Handbook and RTI Act links.
+- RTI: designated officers table (Appellate Authority Dr. T. K. Sreedevi, PIO
+  Sri K. Phalgun Kumar, APIO Sri V. V. Arun Kumar; all 040-23435519), restored at the
+  client's request (Dec 2026), beside the RTI Handbook and RTI Act PDFs in `assets/docs/`.
 - Footer credit: "Designed & developed by NIUM", linked to https://nium.org.in/
 
 Use ₹ notation throughout.
@@ -132,15 +133,15 @@ Use ₹ notation throughout.
 ## Financing model (`#model`)
 
 One money-flow diagram (`.fx`): four funding sources → curves → TUFIDC hub
-(Government of Telangana above it, dashed line) → loans out / repayments back
-→ Urban Local Bodies and their works. Below it, four step buttons
+→ loans out / repayments back → Urban Local Bodies and their works (the
+Government of Telangana block and its step were removed at the client's request,
+Dec 2026). Below it, three step buttons
 (`.fxs__b`) set `data-step` on `.fx`, which dims every `[data-s]` part that
 isn't in that step. **Click only — no auto-play** (client's request): a step
 button, or a diagram part with `data-go`, selects it; clicking it again shows
 the whole model. Each step has its own motion (CSS on `.fx[data-step=n]`):
-1 a dot runs down from the Government, 2 the hub pulses and its role tags
-light in turn, 3 the inflow thickens and sources pulse, 4 loans/repayments
-speed up and the works chips pop in.
+1 the hub pulses and its role tags light in turn, 2 the inflow thickens and
+sources pulse, 3 loans/repayments speed up and the works chips pop in.
 The hub stays centred on the curves because `.fx__mid` has the same top
 padding as `.fx__srcs`; keep those in step. Then Functions (5 cards) and
 Institutional roles (CDMA / TUFIDC / ULBs).
@@ -218,3 +219,5 @@ replace each placeholder's background with the real image and drop the
   filter shows every match. Assistance streams sit in two columns. Both keep the page short.
 - The Projects map shows exactly 132 dots, one per ULB in Telangana, spaced evenly
   (not at real locations; the caption says so). Regenerate them if the state outline changes.
+- Footer line reads "An initiative under Municipal Administration, Government of Telangana."
+  The Contact section's first link column is "Important Links" and includes NIUM (nium.org.in).
