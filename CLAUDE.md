@@ -66,7 +66,8 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
   about · financing model (`#model`) · flagship band · gallery preview · RTI ·
   contact. Page script (hero carousel, accordion, gallery zoom) at the end.
 - `projects.html` — Telangana map hero (`#map`), programme cards with animated bars and completion ring,
-  household connections, featured works with filter and card tilt.
+  household connections, Works by ULB (`#works`: all 26 gallery photos as cards,
+  filtered by programme chips and a ULB select), card tilt.
 - `gallery.html` — filterable photo grid and an accessible lightbox
   (Esc, ← →, focus kept inside). `gallery.html#<id>` opens that photo; the
   home gallery tiles and the projects page link in this way.
@@ -157,25 +158,33 @@ canonical, `og:url` and `og:image` URLs absolute.
   SVG outline traced from the
   map in the Rising 2047 logo. **It shows State-wide reach first**: a wave
   spreads from the Hyderabad office and lights a field of dots over the whole
-  State (the dots are abstract coverage, not ULB locations). The seven
-  photographed works are camera markers placed from lat/long over the State's
-  extent (77.23–81.33°E, 15.83–19.92°N), linking to `gallery.html#<id>`.
+  State (the dots are abstract coverage, not ULB locations). Each of the 17
+  ULBs with photographed works has one camera marker, placed from lat/long over
+  the State's extent (77.23–81.33°E, 15.83–19.92°N; a few close pairs are
+  nudged apart), with a count badge when it has more than one work. Names
+  show on hover/selection in one top layer (`.tm__tip`) so markers never cover
+  them. Selecting a marker filters `#works` to that ULB (`data-ulb`); select it
+  again or use "Show all ULBs" to clear. The marker list and works cards are
+  generated from one list — keep `data-ulb` on cards and markers in step.
   Don't go back to lines to named towns only: it read as "TUFIDC funds only
   these ULBs". Marked "not to scale · locations indicative". All motion is off
   under reduced motion.
-  Next step if TUFIDC supplies a ULB-wise sanction list: real markers per ULB,
-  coloured by scheme, with filters.
+  Next step if TUFIDC supplies a ULB-wise sanction list: markers for every
+  sanctioned ULB, coloured by scheme.
 - Hero: five inline SVG illustrations in `.hero__vis` (`.hv`), one per slide,
   switched by the carousel script; hidden below 1100px
 
-## Open task — gallery photos
+## Gallery photos
 
-The 7 photos are still labelled placeholders, in three places:
-
-- Home gallery preview: `.gal__i` with `data-slot`
-- Gallery page: each `.gp__btn` has an empty `data-src` — put the image path
-  there and the tile and lightbox show the photo automatically
-- Projects page featured works: `.wk__vis` with `data-slot`
+All photos are in `assets/gallery/<id>.jpg` (max 1600px wide, JPEG ~70–75%),
+taken from the photos the client sent and the reference gallery at
+bluehaven-gov-site.lovable.app/gallery, which was imported in full (Dec 2026).
+The gallery page has 26 tiles in the source's order: Town Projects 5, AMRUT 5,
+AMRUT 2.0 16 (the filter counts are hard-coded in the chip buttons; update them
+when adding tiles). The home preview and Projects works show the 7 featured works.
+To add one: home `.gal__i` gets `<img class="gal__ph" src alt>` (no `data-slot`);
+gallery `.gp__btn` gets the path in `data-src`; Projects `.wk__vis` gets
+`has-img` and an `<img>` first child, and loses `data-slot`.
 
 ## Content to verify with TUFIDC
 
