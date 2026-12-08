@@ -23,6 +23,7 @@ python3 -m http.server 8000
 | `index.html` | Home page |
 | `projects.html` | Projects — programmes, connections, featured works |
 | `gallery.html` | Photo gallery with filter and lightbox |
+| `organisation.html` | Organogram and Our Team (placeholders until TUFIDC confirms details) |
 | `assets/site.css`, `assets/site.js` | Styles and behaviour shared by all pages |
 | `assets/` | Logos (Telangana emblem, TUFIDC, Telangana Rising 2047) and leadership portraits |
 | `CLAUDE.md` | Design system, conventions and content rules |
@@ -45,7 +46,7 @@ Projects and Photo Gallery are separate pages, linked from the main nav.
 
 ## Accessibility
 
-Skip link and three text sizes. All motion respects `prefers-reduced-motion`. The custom cursor is
+Skip link. All motion respects `prefers-reduced-motion`. The custom cursor is
 limited to fine-pointer devices.
 
 ## Still to do

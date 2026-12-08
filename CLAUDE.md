@@ -3,7 +3,7 @@
 Revamp of the TUFIDC site (Telangana Urban Finance & Infrastructure
 Development Corporation Ltd.), built for NIUM.
 
-Three pages — `index.html`, `projects.html`, `gallery.html` — sharing
+Four pages — `index.html`, `projects.html`, `gallery.html`, `organisation.html` — sharing
 `assets/site.css` and `assets/site.js`, with images in `assets/`. No build
 step, no dependencies, no framework. Serve the folder (`python3 -m http.server`)
 and it runs. Only Google Fonts (Ubuntu + Mulish) load from outside.
@@ -52,10 +52,10 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 ## File structure
 
 - `assets/site.css` — everything shared: tokens, base type, buttons, cards,
-  reveal classes, cursor, utility bar, header, section heading, footer,
+  reveal classes, cursor, logo band + nav band, section heading, footer,
   and the sub-page hero (`.ph`, breadcrumb).
-- `assets/site.js` — shared behaviour: cursor, sticky header, progress bar,
-  mobile nav, text size, scroll reveal, count-up (`.count`
+- `assets/site.js` — shared behaviour: cursor, sticky masthead (`.mast` wraps both bands; `.is-stuck` slims the logo band past 90px of scroll), progress bar,
+  mobile nav, scroll reveal, count-up (`.count`
   animates when it scrolls into view), in-page nav highlighting. Exposes
   `window.TU` (`$`, `$$`, `reduce`, `fine`, `zoomTiles`) for page scripts.
   `TU.zoomTiles` is the one gallery hover zoom: every tile grows to 1.75x,
@@ -71,9 +71,14 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 - `gallery.html` — filterable photo grid and an accessible lightbox
   (Esc, ← →, focus kept inside). `gallery.html#<id>` opens that photo; the
   home gallery tiles and the projects page link in this way.
+- `organisation.html` — Organogram (CSS tree: Board → VC&MD → four divisions)
+  and Our Team (cards grouped by division). Built with placeholder posts and
+  names marked `.tbc` ("To be confirmed") plus `.note` banners; remove both once
+  TUFIDC sends the approved organogram and staff list.
 
-**The utility bar, header and footer markup is repeated in all three pages.**
-Change it in all three together. On the sub-pages, home-page anchors are
+**The header (logo band `.hdr` + nav band `.navbar`, wrapped in `.mast`) and footer markup is repeated in all four pages.**
+Change it in all four together. The footer's Useful Links column has CDMA pointing to
+https://emunicipal.telangana.gov.in/ (client's request). On the sub-pages, home-page anchors are
 written as `index.html#section`.
 
 Section CSS stays next to its section. Don't hoist page-specific CSS into
@@ -90,7 +95,7 @@ Section CSS stays next to its section. Don't hoist page-specific CSS into
 
 ## Accessibility (required — this is a government site)
 
-- Skip link, working A / A+ / A++ text sizing (drives `--fs`)
+- Skip link (the A / A+ / A++ text-size bar was removed at the client's request)
 - No contrast themes: the C1/C2/C3 switcher was removed at the client's
   request (Dec 2026). Don't add it back unless asked.
 - Small green text on light surfaces uses `--accent-d`, never `--accent`
@@ -149,7 +154,7 @@ canonical, `og:url` and `og:image` URLs absolute.
 ## Images (`assets/`)
 
 - `telangana-emblem.png`, `tufidc-logo.jpg`, `telangana-rising-2047.png` —
-  header (emblem + TUFIDC logo left, Rising 2047 right) and the footer logo strip
+  logo band (emblem + TUFIDC logo left; Rising 2047 + CM photo right) and the footer logo strip
 - `leader-chief-minister.png`, `leader-vc-md.png` — leadership portraits, cut
   out of the original photos (transparent PNG) so both sit on the same indigo
   backdrop drawn by `.lead__ph`. The `.jpg` originals are kept but unused.

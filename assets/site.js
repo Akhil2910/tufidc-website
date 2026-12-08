@@ -1,4 +1,4 @@
-/* Shared behaviour for every TUFIDC page: cursor, header, nav, text size,
+/* Shared behaviour for every TUFIDC page: cursor, header, nav,
    scroll reveal, count-up. Page-specific code stays inline. */
 
 (function(){
@@ -39,10 +39,11 @@
   }
 
   /* header + scroll progress + back-to-top */
-  var hdr=$("#hdr"),prog=$("#prog"),topBtn=$("#top-btn");
+  var hdr=$("#mast"),prog=$("#prog"),topBtn=$("#top-btn");
   function onScroll(){
     var y=window.scrollY;
-    hdr.classList.toggle("is-stuck",y>8);
+    /* hysteresis so the logo band does not flicker while it shrinks */
+    if(y>90)hdr.classList.add("is-stuck");else if(y<20)hdr.classList.remove("is-stuck");
     topBtn.classList.toggle("is-on",y>700);
     var max=document.documentElement.scrollHeight-window.innerHeight;
     prog.style.width=(max>0?(y/max)*100:0)+"%";
@@ -59,18 +60,11 @@
   $$("#nav a").forEach(function(a){a.addEventListener("click",function(){
     nav.classList.remove("is-open");burger.setAttribute("aria-expanded","false");
   })});
-  var dropBtn=$(".drop>button");
-  dropBtn.addEventListener("click",function(){
-    var m=$(".drop__menu"),open=m.classList.toggle("is-open");
-    dropBtn.setAttribute("aria-expanded",String(open));
-  });
-
-  /* text size */
-  $$(".util__size button").forEach(function(b){
-    b.addEventListener("click",function(){
-      $$(".util__size button").forEach(function(x){x.classList.remove("is-on")});
-      b.classList.add("is-on");
-      document.documentElement.style.setProperty("--fs",b.dataset.fs);
+  $$(".drop").forEach(function(d){
+    var btn=d.querySelector("button"),m=d.querySelector(".drop__menu");
+    btn.addEventListener("click",function(){
+      var open=m.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded",String(open));
     });
   });
 

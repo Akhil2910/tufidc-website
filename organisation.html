@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organogram & Team — TUFIDC</title>
+<meta name="description" content="How TUFIDC is organised — the reporting structure from the Board and the Vice Chairman & Managing Director to each division, and the officers who run them.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="organisation.html">
+<meta name="theme-color" content="#1F2266">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="TUFIDC">
+<meta property="og:title" content="Organogram & Team — TUFIDC">
+<meta property="og:description" content="How TUFIDC is organised — the reporting structure from the Board and the Vice Chairman & Managing Director to each division, and the officers who run them.">
+<meta property="og:url" content="organisation.html">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TUFIDC logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Organogram & Team — TUFIDC">
+<meta name="twitter:description" content="How TUFIDC is organised — the reporting structure from the Board and the Vice Chairman & Managing Director to each division, and the officers who run them.">
+<meta name="twitter:image" content="assets/og-image.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Organogram & Team",
+   "item": "organisation.html"
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- placeholder marker (remove once real details are in) ---------- */
+.tbc{display:inline-block;font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);border:1px dashed rgba(200,40,138,.45);border-radius:6px;padding:.16rem .45rem;vertical-align:middle;white-space:nowrap}
+.note{display:flex;gap:.8rem;align-items:flex-start;background:rgba(200,40,138,.05);border:1px dashed rgba(200,40,138,.35);border-radius:var(--r);padding:.9rem 1.1rem;font-size:.85rem;color:var(--ink-2);margin-bottom:2.4rem}
+.note b{color:var(--magenta)}
+
+/* ---------- jump links under the page hero ---------- */
+.ph__jump{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
+.ph__jump a{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:.5rem 1.1rem;transition:.3s var(--e-out)}
+.ph__jump a:hover{border-color:var(--accent-l);color:var(--accent-l)}
+
+/* ---------- organogram ---------- */
+.org{--ln:var(--line-3);display:flex;flex-direction:column;align-items:center}
+.org__node{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:1rem 1.2rem 1.05rem;text-align:center;min-width:220px;transition:transform .4s var(--e-out),box-shadow .4s var(--e-out)}
+.org__node:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.org__node::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:var(--r) var(--r) 0 0;background:var(--c,var(--indigo))}
+.org__role{display:block;font-family:Ubuntu,sans-serif;font-weight:700;font-size:1rem;color:var(--ink);line-height:1.3}
+.org__who{display:block;font-size:.8rem;color:var(--ink-3);margin-top:.3rem}
+.org__node .tbc{margin-top:.45rem}
+.org__node--board{background:var(--indigo-d);border-color:var(--indigo-d)}
+.org__node--board::before{background:var(--g-line)}
+.org__node--board .org__role{color:#fff}
+.org__node--board .org__who{color:#C6CBE8}
+.org__node--md{min-width:300px;padding:1.2rem 1.5rem}
+.org__node--md .org__role{font-size:1.12rem;color:var(--indigo)}
+.org__node--md .org__who{font-weight:700;color:var(--ink-2)}
+.org__stem{width:2px;height:28px;background:var(--ln)}
+.org__side{display:flex;align-items:center;gap:0;position:relative}
+.org__branches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+.org__branch{position:relative;padding:28px .55rem 0;display:flex;flex-direction:column;align-items:stretch}
+.org__branch::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--ln)}
+.org__branch:first-child::before{left:50%}
+.org__branch:last-child::before{right:50%}
+.org__branch::after{content:"";position:absolute;top:0;left:50%;margin-left:-1px;height:28px;border-left:2px solid var(--ln)}
+.org__branch>.org__node{min-width:0}
+.org__unit{display:block;font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:.35rem}
+.org__sub{list-style:none;margin:.9rem 0 0 1.4rem;padding:0 0 0 1.1rem;border-left:2px solid var(--ln);display:flex;flex-direction:column;gap:.55rem}
+.org__sub li{position:relative;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:.55rem .8rem;font-size:.82rem;font-weight:600;color:var(--ink-2)}
+.org__sub li::before{content:"";position:absolute;left:calc(-1.1rem - 2px);top:50%;width:1.1rem;border-top:2px solid var(--ln)}
+.org__sub li:last-child::after{content:"";position:absolute;left:calc(-1.1rem - 4px);top:calc(50% + 2px);bottom:-1px;width:4px;background:var(--paper)}
+.section--tint .org__sub li:last-child::after{background:var(--paper-2)}
+@media(max-width:1000px){
+  .org__branches{grid-template-columns:repeat(2,1fr);row-gap:1.6rem}
+  .org__branch::before{display:none}
+  .org__branches{border-top:2px solid var(--ln);padding-top:0}
+}
+@media(max-width:620px){
+  .org__node,.org__node--md{min-width:0;width:100%}
+  .org__branches{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ln);margin-left:.6rem;width:auto;align-self:stretch;row-gap:1rem;padding-top:.4rem}
+  .org__branch{padding:0 0 0 1.1rem}
+  .org__branch::after{top:1.6rem;left:0;margin:0;height:0;width:1.1rem;border-left:0;border-top:2px solid var(--ln)}
+  .org__stem{align-self:flex-start;margin-left:calc(.6rem)}
+}
+
+/* ---------- team ---------- */
+.tgrp{margin-top:2.6rem}
+.tgrp:first-of-type{margin-top:0}
+.tgrp__h{display:flex;align-items:center;gap:.8rem;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--c,var(--indigo));margin-bottom:1.1rem}
+.tgrp__h::after{content:"";flex:1;height:1px;background:var(--line)}
+.team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.tm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.6rem 1.2rem 1.4rem;position:relative;overflow:hidden;transition:transform .45s var(--e-out),box-shadow .45s var(--e-out)}
+.tm:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.tm::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c,var(--indigo));transform:scaleX(.25);transition:transform .5s var(--e-out)}
+.tm:hover::before{transform:scaleX(1)}
+.tm__ph{width:104px;height:104px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;
+  background:radial-gradient(120% 80% at 50% 110%,rgba(61,208,138,.5),transparent 60%),linear-gradient(165deg,#3B3F9E,#1F2266);box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--line)}
+.tm__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.tm__ph svg{width:46%;height:46%;color:rgba(255,255,255,.55)}
+.tm__name{font-family:Ubuntu,sans-serif;font-size:1.02rem;font-weight:700;color:var(--ink);margin-top:1.1rem;line-height:1.3}
+.tm__role{font-size:.8rem;font-weight:700;color:var(--indigo);margin-top:.3rem}
+.tm__unit{font-size:.75rem;color:var(--ink-3);margin-top:.15rem}
+.tm .tbc{margin-top:.7rem}
+.tm__ct{display:flex;gap:.45rem;margin-top:1rem}
+.tm__ct a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--indigo);border:1px solid var(--line-3);transition:.3s var(--e-out)}
+.tm__ct a:hover{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tm--lead{grid-column:span 2;flex-direction:row;text-align:left;gap:1.6rem;padding:1.6rem 1.8rem;align-items:center}
+.tm--lead .tm__ph{width:132px;height:132px}
+.tm--lead .tm__name{margin-top:0;font-size:1.2rem}
+.tm--lead .tm__ct{margin-top:.9rem}
+@media(max-width:1100px){.team{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.tm--lead{grid-column:1/-1;flex-direction:column;text-align:center}}
+@media(max-width:480px){.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span class="cur__ring"></span><span class="cur__dot"></span></div>
+
+
+
+<!-- ============ HEADER ============ -->
+<div class="mast" id="mast">
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html">
+      <img class="brand__emblem" src="assets/telangana-emblem.png" width="240" height="240" alt="Government of Telangana emblem">
+      <span class="brand__div" aria-hidden="true"></span>
+      <img class="brand__logo" src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
+      <span class="brand__sub">Telangana Urban Finance &amp; Infrastructure Development Corporation Ltd.</span>
+    </a>
+    <div class="hdr__right">
+      <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+      <span class="hdr__div" aria-hidden="true"></span>
+      <figure class="cm">
+        <img class="cm__ph" src="assets/leader-chief-minister.png" width="533" height="640" alt="Sri A. Revanth Reddy, Hon'ble Chief Minister of Telangana">
+        <figcaption class="cm__txt"><strong>Sri A. Revanth Reddy</strong><span>Hon'ble Chief Minister</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+<div class="navbar" id="navbar">
+  <div class="wrap navbar__in">
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="burger__bars"><span></span><span></span><span></span></span><em class="burger__lbl">Menu</em></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <div class="drop">
+          <button aria-expanded="false" class="is-active">About Us <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#about">About TUFIDC</a><a href="organisation.html#organogram">Organogram</a><a href="organisation.html#team">Our Team</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
+          </div>
+        </div>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Photo Gallery</a>
+        <a href="index.html#rti">RTI Act</a>
+        <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
+      </nav>
+  </div>
+</div>
+</div>
+
+
+<main id="main">
+<section class="ph">
+  <div class="ph__bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <g class="ph__drift" fill="none" stroke="#8FB6E8" stroke-opacity=".28" stroke-width="1.5">
+        <path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/>
+        <path d="M-40 450C200 440 340 400 530 390s330 20 520-20 340-80 470-90"/>
+      </g>
+      <g class="ph__flow" fill="none" stroke="#3DD08A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 22"><path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/></g>
+      <g fill="#171A4A" fill-opacity=".5"><rect x="1176" y="330" width="48" height="190"/><rect x="1236" y="370" width="60" height="150"/><rect x="1310" y="300" width="42" height="220"/><rect x="1366" y="350" width="62" height="170"/></g>
+    </svg>
+  </div>
+  <div class="wrap ph__in">
+    <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#about">About Us</a><span aria-hidden="true">/</span><span aria-current="page">Organogram &amp; Team</span></nav>
+    <p class="eyebrow rv">About Us</p>
+    <h1 class="ph__h rv">Organogram &amp; Team</h1>
+    <p class="ph__lede rv">How TUFIDC is organised, from the Board of Directors and the Vice Chairman &amp; Managing Director to the divisions that finance, build and monitor urban infrastructure across Telangana.</p>
+    <div class="ph__jump rv"><a href="#organogram">Organogram &darr;</a><a href="#team">Our Team &darr;</a></div>
+  </div>
+</section>
+
+<section class="section" id="organogram">
+  <div class="wrap">
+    <div class="sechead rv">
+      <div><p class="eyebrow">Organogram</p><h2 class="sechead__h">How TUFIDC<br>is organised.</h2><span class="rule"></span></div>
+      <p class="sechead__p">The reporting line runs from the Board through the Vice Chairman &amp; Managing Director to four divisions.</p>
+    </div>
+    <p class="note rv"><b>Draft structure.</b> The divisions and posts below are placeholders, laid out to show the design. They will be replaced with TUFIDC's approved organogram.</p>
+    <div class="org">
+      <div class="org__node org__node--board rv"><span class="org__role">Board of Directors</span><span class="org__who">Chairman &amp; Directors</span></div>
+      <div class="org__stem"></div>
+      <div class="org__node org__node--md rv"><span class="org__role">Vice Chairman &amp; Managing Director</span><span class="org__who">Dr. T. K. Sreedevi, I.A.S.</span></div>
+      <div class="org__stem"></div>
+      <ul class="org__branches">
+      <li class="org__branch rv" style="--c:var(--sky);transition-delay:0.05s">
+        <div class="org__node"><span class="org__unit">Finance &amp; Accounts</span><span class="org__role">General Manager (Finance)</span><span class="org__who">Name to be added</span></div>
+        <ul class="org__sub"><li>Accounts Officer</li><li>Assistant Accounts Officer</li><li>Accounts Staff</li></ul>
+      </li>
+      <li class="org__branch rv" style="--c:var(--accent-d);transition-delay:0.13s">
+        <div class="org__node"><span class="org__unit">Technical &amp; Projects</span><span class="org__role">Chief Engineer</span><span class="org__who">Name to be added</span></div>
+        <ul class="org__sub"><li>Superintending Engineer</li><li>Executive Engineers</li><li>Assistant Engineers</li></ul>
+      </li>
+      <li class="org__branch rv" style="--c:var(--magenta);transition-delay:0.21s">
+        <div class="org__node"><span class="org__unit">Administration &amp; HR</span><span class="org__role">General Manager (Admin)</span><span class="org__who">Name to be added</span></div>
+        <ul class="org__sub"><li>Administrative Officer</li><li>Office Superintendent</li><li>Office Staff</li></ul>
+      </li>
+      <li class="org__branch rv" style="--c:var(--purple);transition-delay:0.29s">
+        <div class="org__node"><span class="org__unit">Monitoring &amp; IT</span><span class="org__role">Manager (MIS &amp; IT)</span><span class="org__who">Name to be added</span></div>
+        <ul class="org__sub"><li>MIS Executive</li><li>IT Support</li><li>Data Entry Operators</li></ul>
+      </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="team">
+  <div class="wrap">
+    <div class="sechead rv">
+      <div><p class="eyebrow">Our Team</p><h2 class="sechead__h">The people<br>behind TUFIDC.</h2><span class="rule"></span></div>
+      <p class="sechead__p">Officers of the corporation, grouped by division. Contact details reach the TUFIDC office.</p>
+    </div>
+    <p class="note rv"><b>Placeholder cards.</b> Names, designations and photos marked "To be confirmed" are waiting for TUFIDC's staff list.</p>
+    <div class="tgrp" style="--c:var(--indigo)">
+      <h3 class="tgrp__h">Leadership</h3>
+      <ul class="team">
+        <li class="card tm rv tm--lead" style="--c:var(--indigo);transition-delay:0.05s"><div class="tm__ph"><img src="assets/leader-vc-md.png" alt="Dr. T. K. Sreedevi, I.A.S." loading="lazy"></div><div><p class="tm__name">Dr. T. K. Sreedevi, I.A.S.</p><p class="tm__role">Vice Chairman &amp; Managing Director</p><p class="tm__unit">Secretary to Municipal Administration Department</p><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Dr. T. K. Sreedevi, I.A.S."><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Dr. T. K. Sreedevi, I.A.S."><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></div></li>
+        <li class="card tm rv" style="--c:var(--indigo);transition-delay:0.12s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Company Secretary</p><p class="tm__unit">Office of the VC&amp;MD</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--indigo);transition-delay:0.18s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Chief General Manager</p><p class="tm__unit">Office of the VC&amp;MD</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+      </ul>
+    </div>
+    <div class="tgrp" style="--c:var(--sky)">
+      <h3 class="tgrp__h">Finance &amp; Accounts</h3>
+      <ul class="team">
+        <li class="card tm rv" style="--c:var(--sky);transition-delay:0.05s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">General Manager (Finance)</p><p class="tm__unit">Finance &amp; Accounts</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--sky);transition-delay:0.12s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Accounts Officer</p><p class="tm__unit">Finance &amp; Accounts</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--sky);transition-delay:0.19s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Assistant Accounts Officer</p><p class="tm__unit">Finance &amp; Accounts</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+      </ul>
+    </div>
+    <div class="tgrp" style="--c:var(--accent-d)">
+      <h3 class="tgrp__h">Technical &amp; Projects</h3>
+      <ul class="team">
+        <li class="card tm rv" style="--c:var(--accent-d);transition-delay:0.05s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Chief Engineer</p><p class="tm__unit">Technical &amp; Projects</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--accent-d);transition-delay:0.12s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Superintending Engineer</p><p class="tm__unit">Technical &amp; Projects</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--accent-d);transition-delay:0.19s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Executive Engineers</p><p class="tm__unit">Technical &amp; Projects</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+      </ul>
+    </div>
+    <div class="tgrp" style="--c:var(--magenta)">
+      <h3 class="tgrp__h">Administration &amp; HR</h3>
+      <ul class="team">
+        <li class="card tm rv" style="--c:var(--magenta);transition-delay:0.05s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">General Manager (Admin)</p><p class="tm__unit">Administration &amp; HR</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--magenta);transition-delay:0.12s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Administrative Officer</p><p class="tm__unit">Administration &amp; HR</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--magenta);transition-delay:0.19s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Office Superintendent</p><p class="tm__unit">Administration &amp; HR</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+      </ul>
+    </div>
+    <div class="tgrp" style="--c:var(--purple)">
+      <h3 class="tgrp__h">Monitoring &amp; IT</h3>
+      <ul class="team">
+        <li class="card tm rv" style="--c:var(--purple);transition-delay:0.05s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">Manager (MIS &amp; IT)</p><p class="tm__unit">Monitoring &amp; IT</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--purple);transition-delay:0.12s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">MIS Executive</p><p class="tm__unit">Monitoring &amp; IT</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+        <li class="card tm rv" style="--c:var(--purple);transition-delay:0.19s"><div class="tm__ph"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><p class="tm__name">Name to be added</p><p class="tm__role">IT Support</p><p class="tm__unit">Monitoring &amp; IT</p><span class="tbc">To be confirmed</span><div class="tm__ct"><a href="mailto:tufidc@gmail.com" aria-label="Email Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M2.6 5l6.4 4.6L15.4 5" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="tel:04023435519" aria-label="Call Name to be added"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 3.8c0-.6.5-1.1 1.1-1.1h2c.5 0 .9.3 1 .8l.7 2.6c.1.4 0 .8-.4 1l-1.2.8a9.5 9.5 0 004 4l.8-1.2c.2-.3.6-.5 1-.4l2.6.7c.5.1.8.5.8 1v2c0 .6-.5 1.1-1.1 1.1A12.9 12.9 0 013 3.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div class="ft__brand">
+      <div class="ft__logos">
+        <img src="assets/telangana-emblem.png" width="240" height="240" alt="Government of Telangana emblem">
+        <img src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
+        <img src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+      </div>
+      <p>Telangana Urban Finance and Infrastructure Development Corporation Limited — the channelising and nodal agency for urban infrastructure in the State.</p>
+    </div>
+    <div class="ft__col"><h4>Site Links</h4>
+      <a href="index.html#about">About Us</a><a href="organisation.html" aria-current="page">Organogram &amp; Team</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html">Projects</a><a href="gallery.html">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
+    <div class="ft__col"><h4>Schemes</h4>
+      <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a></div>
+    <div class="ft__col"><h4>Useful Links</h4>
+      <a href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Government of Telangana</a><a href="https://emunicipal.telangana.gov.in/" target="_blank" rel="noopener">CDMA</a><a href="https://dtcp.telangana.gov.in/" target="_blank" rel="noopener">DTCP</a><a href="https://mohua.gov.in/" target="_blank" rel="noopener">MoHUA, Govt. of India</a></div>
+    <div class="ft__col"><h4>Office</h4>
+      <p>4th &amp; 5th Floor, TUFIDC, MA&amp;UD Campus, A.C. Guards, Hyderabad – 500004</p>
+      <p>040-23435519<br>tufidc@gmail.com</p></div>
+  </div>
+  <div class="wrap ft__bar">
+    <p>Content owned, maintained and updated by TUFIDC, Govt. of Telangana. © 2026 TUFIDC. All rights reserved.</p>
+    <p class="ft__by">An initiative under MA&amp;UD, Government of Telangana.<br>Designed &amp; developed by <a href="https://nium.org.in/" target="_blank" rel="noopener">NIUM</a> · Last updated: 14 November 2026</p>
+  </div>
+</footer>
+<button class="top" id="top-btn" aria-label="Back to top"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 12V3M3.5 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+
+<script src="assets/site.js"></script>
+</body>
+</html>
