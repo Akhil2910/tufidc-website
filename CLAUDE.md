@@ -74,7 +74,9 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
 - `organisation.html` — Organogram and Our Team. The organogram follows
   "Organogram of TUFIDC v18.pdf" (Organisational Architecture, Version A):
   Board → VC&MD (+ 3 committees) → Admin Wing (A1–A6) and Projects Wing (P1–P7),
-  coloured with the PDF's own colour key (`--k-*` vars in the page style).
+  coloured in the logo palette (`--k-*` vars in the page style map to site tokens).
+  Each `[data-anim]` block animates once on scroll (`.go`); hidden start states only
+  apply under `.anim-on` + `prefers-reduced-motion:no-preference`.
   Our Team lists the 53 staff from the employee list as on 24.10.2026, grouped
   as in that list; initials avatars, no photos or personal contact details.
 
@@ -205,3 +207,14 @@ The originals live on the current site (Armoor, Khammam running track,
 Ramagundam, Suryapet, and the AMRUT / AMRUT 2.0 works photos). To wire them in,
 replace each placeholder's background with the real image and drop the
 `data-slot` label and its `::before` rule.
+
+## Client decisions (Dec 2026)
+
+- Base type is 18px (`html{font-size:112.5%}`); the client found 16px too small. Most sizes are rem.
+- Projects hero: the old moving lines were rejected. It now has `.ph__bg--calm` (drifting glows,
+  light sweep over a dot grid) plus a canvas "fund network" (`.cnet`, inline script in projects.html):
+  nodes, links, pulses along links, ripples; pauses off-screen; still frame for reduced motion.
+- Projects "Works by ULB" shows 8 works until "Show all" (LIMIT in the works script); any
+  filter shows every match. Assistance streams sit in two columns. Both keep the page short.
+- The Projects map shows exactly 132 dots, one per ULB in Telangana, spaced evenly
+  (not at real locations; the caption says so). Regenerate them if the state outline changes.

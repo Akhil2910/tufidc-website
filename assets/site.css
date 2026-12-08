@@ -6,8 +6,9 @@
    paper tints, hairline indigo borders, diffuse low-alpha shadows, grain overlay, no gloss. */
 :root{--indigo:#2E3191;--indigo-d:#1F2266;--indigo-l:#4B50B8;--accent:#03A65A;--accent-d:#037F45;--accent-l:#3DD08A;--magenta:#C8288A;--purple:#7D3B94;--sky:#0A7CC0;--sky-l:#4CC3F2;--green:#03A65A;--green-l:#3DD08A;--paper:#fff;--paper-2:#F6F7FC;--paper-3:#EDEFF9;--paper-warm:#FBFAF7;--ink:#0A0C2B;--ink-2:#3D4166;--ink-3:#6C7192;--ink-4:#9AA0BC;--line:rgba(46,49,145,.13);--line-2:rgba(46,49,145,.07);--line-3:rgba(46,49,145,.22);--tint:rgba(46,49,145,.04);--g-brand:linear-gradient(115deg,var(--indigo) 0%,var(--sky) 48%,var(--green) 100%);--g-line:linear-gradient(90deg,var(--magenta),var(--purple),var(--indigo),var(--sky),var(--green));--sh-1:0 1px 2px rgba(10,12,43,.04),0 2px 8px rgba(46,49,145,.05);--sh-2:0 2px 4px rgba(10,12,43,.03),0 10px 28px rgba(46,49,145,.08);--sh-3:0 4px 10px rgba(10,12,43,.04),0 24px 60px rgba(46,49,145,.13);--e-out:cubic-bezier(.22,1,.36,1);--e-spring:cubic-bezier(.34,1.56,.64,1);--r:14px;--r-lg:22px;--shell:min(1300px,100% - 5rem);--fs:1}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Mulish,system-ui,sans-serif;font-size:calc(16px * var(--fs));line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* base size: 18px (was 16px). Most type and spacing is in rem, so the whole site scales up with it. */
+html{scroll-behavior:smooth;font-size:112.5%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Mulish,system-ui,sans-serif;font-size:calc(1rem * var(--fs));line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,h4{font-family:Ubuntu,system-ui,sans-serif;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:700}
 p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
 .wrap{width:var(--shell);margin-inline:auto}
@@ -83,7 +84,7 @@ html{scroll-padding-top:150px}
 .brand__div{width:1px;height:56px;background:var(--line-3);flex:none}
 .brand__logo{height:70px;width:auto;flex:none}
 .brand__name{display:block;font-family:Ubuntu,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.02em;color:var(--indigo)}
-.brand__sub{display:block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);width:230px;flex:none;line-height:1.4;padding-left:1rem;border-left:1px solid var(--line-3)}
+.brand__sub{display:block;font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);width:300px;flex:none;line-height:1.4;padding-left:1rem;border-left:1px solid var(--line-3)}
 .hdr__right{display:flex;align-items:center;gap:1.2rem;flex:none}
 .hdr__rising{height:78px;width:auto;flex:none}
 .hdr__div{width:1px;height:56px;background:var(--line-3);flex:none}
