@@ -114,21 +114,8 @@ body.lb-open{overflow:hidden}
 
 
 
-<!-- ============ UTILITY BAR ============ -->
-<div class="util">
-  <div class="wrap util__in">
-    <span class="util__tag"><i class="dot"></i>Telangana Rising 2047</span>
-    <div class="util__right">
-      <div class="util__size" role="group" aria-label="Text size">
-        <button data-fs="1" class="is-on">A</button><button data-fs="1.12">A+</button><button data-fs="1.26">A++</button>
-      </div>
-      <a class="util__cta" href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Telangana State Portal <span>&rarr;</span></a>
-    </div>
-  </div>
-</div>
-
-
 <!-- ============ HEADER ============ -->
+<div class="mast" id="mast">
 <header class="hdr" id="hdr">
   <div class="wrap hdr__in">
     <a class="brand" href="index.html">
@@ -137,24 +124,41 @@ body.lb-open{overflow:hidden}
       <img class="brand__logo" src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
       <span class="brand__sub">Telangana Urban Finance &amp; Infrastructure Development Corporation Ltd.</span>
     </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><em class="sr">Menu</em></button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#about">About Us</a>
-      <div class="drop">
-        <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        <div class="drop__menu">
-          <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
-        </div>
-      </div>
-      <a href="projects.html">Projects</a>
-      <a href="gallery.html" class="is-active" aria-current="page">Photo Gallery</a>
-      <a href="index.html#rti">RTI Act</a>
-      <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
-    </nav>
-    <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+    <div class="hdr__right">
+      <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+      <span class="hdr__div" aria-hidden="true"></span>
+      <figure class="cm">
+        <img class="cm__ph" src="assets/leader-chief-minister.png" width="533" height="640" alt="Sri A. Revanth Reddy, Hon'ble Chief Minister of Telangana">
+        <figcaption class="cm__txt"><strong>Sri A. Revanth Reddy</strong><span>Hon'ble Chief Minister</span></figcaption>
+      </figure>
+    </div>
   </div>
 </header>
+<div class="navbar" id="navbar">
+  <div class="wrap navbar__in">
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="burger__bars"><span></span><span></span><span></span></span><em class="burger__lbl">Menu</em></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <div class="drop">
+          <button aria-expanded="false">About Us <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#about">About TUFIDC</a><a href="organisation.html#organogram">Organogram</a><a href="organisation.html#team">Our Team</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
+          </div>
+        </div>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html" class="is-active" aria-current="page">Photo Gallery</a>
+        <a href="index.html#rti">RTI Act</a>
+        <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
+      </nav>
+  </div>
+</div>
+</div>
 
 
 <main id="main">
@@ -399,9 +403,11 @@ body.lb-open{overflow:hidden}
       <p>Telangana Urban Finance and Infrastructure Development Corporation Limited — the channelising and nodal agency for urban infrastructure in the State.</p>
     </div>
     <div class="ft__col"><h4>Site Links</h4>
-      <a href="index.html#about">About Us</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html">Projects</a><a href="gallery.html" class="is-active" aria-current="page">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
+      <a href="index.html#about">About Us</a><a href="organisation.html">Organogram &amp; Team</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html">Projects</a><a href="gallery.html" class="is-active" aria-current="page">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
     <div class="ft__col"><h4>Schemes</h4>
       <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a></div>
+    <div class="ft__col"><h4>Useful Links</h4>
+      <a href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Government of Telangana</a><a href="https://emunicipal.telangana.gov.in/" target="_blank" rel="noopener">CDMA</a><a href="https://dtcp.telangana.gov.in/" target="_blank" rel="noopener">DTCP</a><a href="https://mohua.gov.in/" target="_blank" rel="noopener">MoHUA, Govt. of India</a></div>
     <div class="ft__col"><h4>Office</h4>
       <p>4th &amp; 5th Floor, TUFIDC, MA&amp;UD Campus, A.C. Guards, Hyderabad – 500004</p>
       <p>040-23435519<br>tufidc@gmail.com</p></div>

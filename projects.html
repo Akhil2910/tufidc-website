@@ -94,7 +94,7 @@
 .pr.in .ring__fg{stroke-dashoffset:calc(314.16 * (1 - var(--p)))}
 .ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
 .ring b{font-family:Ubuntu,sans-serif;font-size:1.15rem;color:var(--ink);letter-spacing:0;text-transform:none}
-.streams{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.streams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .streams li{display:flex;align-items:center;gap:.85rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:var(--r);transition:transform .35s var(--e-out),border-color .3s}
 .streams li:hover{transform:translateX(5px);border-color:var(--purple)}
 .streams__i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;background:var(--purple)}
@@ -125,7 +125,10 @@
 .wks__empty{text-align:center;color:var(--ink-3);padding:2rem 0}
 .wk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-1);transform-style:preserve-3d;transition:transform .5s var(--e-out),box-shadow .5s var(--e-out),opacity .4s}
 .wk:hover{box-shadow:var(--sh-3)}
-.wk.is-out{display:none}
+.wk.is-out,.wk.is-more{display:none}
+.wks__morewrap{display:flex;justify-content:center;margin-top:1.8rem}
+.wks__more svg{transition:transform .35s var(--e-out)}
+.wks__more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .wk.is-enter{animation:wkIn .55s var(--e-out) both}
 @keyframes wkIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .wk__vis{position:relative;height:170px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 11px,transparent 11px 22px),linear-gradient(160deg,var(--indigo),var(--indigo-d) 72%);display:grid;place-items:center;overflow:hidden}
@@ -147,7 +150,7 @@
 .cta__btns{display:flex;gap:.7rem;flex-wrap:wrap}
 @media(max-width:1180px){.wks{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.wks{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.wks{grid-template-columns:1fr}.conn{grid-template-columns:1fr}.pr__row{flex-direction:column;align-items:flex-start}}
+@media(max-width:620px){.streams{grid-template-columns:1fr}.wks{grid-template-columns:1fr}.conn{grid-template-columns:1fr}.pr__row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -158,21 +161,8 @@
 
 
 
-<!-- ============ UTILITY BAR ============ -->
-<div class="util">
-  <div class="wrap util__in">
-    <span class="util__tag"><i class="dot"></i>Telangana Rising 2047</span>
-    <div class="util__right">
-      <div class="util__size" role="group" aria-label="Text size">
-        <button data-fs="1" class="is-on">A</button><button data-fs="1.12">A+</button><button data-fs="1.26">A++</button>
-      </div>
-      <a class="util__cta" href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Telangana State Portal <span>&rarr;</span></a>
-    </div>
-  </div>
-</div>
-
-
 <!-- ============ HEADER ============ -->
+<div class="mast" id="mast">
 <header class="hdr" id="hdr">
   <div class="wrap hdr__in">
     <a class="brand" href="index.html">
@@ -181,38 +171,46 @@
       <img class="brand__logo" src="assets/tufidc-logo.jpg" width="720" height="334" alt="TUFIDC — financing for sustainable urban development">
       <span class="brand__sub">Telangana Urban Finance &amp; Infrastructure Development Corporation Ltd.</span>
     </a>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><em class="sr">Menu</em></button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#about">About Us</a>
-      <div class="drop">
-        <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        <div class="drop__menu">
-          <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
-        </div>
-      </div>
-      <a href="projects.html" class="is-active" aria-current="page">Projects</a>
-      <a href="gallery.html">Photo Gallery</a>
-      <a href="index.html#rti">RTI Act</a>
-      <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
-    </nav>
-    <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+    <div class="hdr__right">
+      <img class="hdr__rising" src="assets/telangana-rising-2047.png" width="138" height="240" alt="Telangana Rising 2047">
+      <span class="hdr__div" aria-hidden="true"></span>
+      <figure class="cm">
+        <img class="cm__ph" src="assets/leader-chief-minister.png" width="533" height="640" alt="Sri A. Revanth Reddy, Hon'ble Chief Minister of Telangana">
+        <figcaption class="cm__txt"><strong>Sri A. Revanth Reddy</strong><span>Hon'ble Chief Minister</span></figcaption>
+      </figure>
+    </div>
   </div>
 </header>
+<div class="navbar" id="navbar">
+  <div class="wrap navbar__in">
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="burger__bars"><span></span><span></span><span></span></span><em class="burger__lbl">Menu</em></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <div class="drop">
+          <button aria-expanded="false">About Us <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#about">About TUFIDC</a><a href="organisation.html#organogram">Organogram</a><a href="organisation.html#team">Our Team</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button aria-expanded="false">Schemes <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <div class="drop__menu">
+            <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a>
+          </div>
+        </div>
+        <a href="projects.html" class="is-active" aria-current="page">Projects</a>
+        <a href="gallery.html">Photo Gallery</a>
+        <a href="index.html#rti">RTI Act</a>
+        <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
+      </nav>
+  </div>
+</div>
+</div>
 
 
 <main id="main">
 <section class="ph tmh" id="map">
-  <div class="ph__bg" aria-hidden="true">
-    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-      <g class="ph__drift" fill="none" stroke="#8FB6E8" stroke-opacity=".28" stroke-width="1.5">
-        <path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/>
-        <path d="M-40 450C200 440 340 400 530 390s330 20 520-20 340-80 470-90"/>
-      </g>
-      <g class="ph__flow" fill="none" stroke="#3DD08A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 22"><path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/></g>
-      <g fill="#171A4A" fill-opacity=".5"><rect x="1176" y="330" width="48" height="190"/><rect x="1236" y="370" width="60" height="150"/><rect x="1310" y="300" width="42" height="220"/><rect x="1366" y="350" width="62" height="170"/></g>
-    </svg>
-  </div>
+  <div class="ph__bg ph__bg--calm" aria-hidden="true"><span class="cg cg--1"></span><span class="cg cg--2"></span><span class="cg cg--3"></span><span class="csweep"></span><canvas class="cnet"></canvas></div>
   <div class="wrap tm tmh__in">
     <div class="tm__txt">
       <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
@@ -225,7 +223,7 @@
         <div class="ph__stat rv" style="transition-delay:.16s"><b><span class="count" data-to="12">0</span></b><span>AMRUT cities &amp; towns</span></div>
         <div class="ph__stat rv" style="transition-delay:.24s"><b><span class="count" data-to="2.50" data-dec="2">0</span><small>lakh</small></b><span>House service connections in 10 ULBs</span></div>
       </div>
-      <p class="tmh__hint rv"><svg width="15" height="13" viewBox="-10 -8 20 16" fill="none" aria-hidden="true"><path d="M-9 -4.5h4l2-3h6l2 3h4v11h-18z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="1" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg>Select a camera marker to see that ULB\'s works. <a href="#works">See all works</a></p>
+      <p class="tmh__hint rv"><svg width="15" height="13" viewBox="-10 -8 20 16" fill="none" aria-hidden="true"><path d="M-9 -4.5h4l2-3h6l2 3h4v11h-18z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cy="1" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg>Each dot is one of Telangana’s 132 ULBs, spaced evenly rather than at their exact locations. Select a camera marker to see that ULB’s works. <a href="#works">See all works</a></p>
     </div>
     <figure class="tm__fig rv">
       <svg class="tm__map" viewBox="-150 -70 1270 1140" role="img" aria-labelledby="tm-t">
@@ -241,7 +239,7 @@
           <circle class="tm__wave" cx="296" cy="620" r="820" fill="url(#tm-wave)"/>
           <circle class="tm__ripple" cx="296" cy="620" r="820"/>
           <circle class="tm__ripple tm__ripple--2" cx="296" cy="620" r="820"/>
-          <g class="tm__dots"><circle class="tm__d w14" cx="288" cy="54" r="5"/><circle class="tm__d w15" cx="324" cy="54" r="5"/><circle class="tm__d w15" cx="360" cy="54" r="5"/><circle class="tm__d w14" cx="306" cy="90" r="5"/><circle class="tm__d w14" cx="342" cy="90" r="5"/><circle class="tm__d w14" cx="378" cy="90" r="5"/><circle class="tm__d w13" cx="288" cy="126" r="5"/><circle class="tm__d w13" cx="324" cy="126" r="5"/><circle class="tm__d w13" cx="360" cy="126" r="5"/><circle class="tm__d w13" cx="396" cy="126" r="5"/><circle class="tm__d w13" cx="432" cy="126" r="5"/><circle class="tm__d w13" cx="468" cy="126" r="5"/><circle class="tm__d w14" cx="504" cy="126" r="5"/><circle class="tm__d w14" cx="540" cy="126" r="5"/><circle class="tm__d w15" cx="576" cy="126" r="5"/><circle class="tm__d w15" cx="612" cy="126" r="5"/><circle class="tm__d w12" cx="270" cy="162" r="5"/><circle class="tm__d w12" cx="306" cy="162" r="5"/><circle class="tm__d w12" cx="342" cy="162" r="5"/><circle class="tm__d w12" cx="378" cy="162" r="5"/><circle class="tm__d w12" cx="414" cy="162" r="5"/><circle class="tm__d w12" cx="450" cy="162" r="5"/><circle class="tm__d w13" cx="486" cy="162" r="5"/><circle class="tm__d w13" cx="522" cy="162" r="5"/><circle class="tm__d w13" cx="558" cy="162" r="5"/><circle class="tm__d w14" cx="594" cy="162" r="5"/><circle class="tm__d w15" cx="630" cy="162" r="5"/><circle class="tm__d w11" cx="180" cy="198" r="5"/><circle class="tm__d w11" cx="216" cy="198" r="5"/><circle class="tm__d w11" cx="252" cy="198" r="5"/><circle class="tm__d w11" cx="288" cy="198" r="5"/><circle class="tm__d w11" cx="324" cy="198" r="5"/><circle class="tm__d w11" cx="360" cy="198" r="5"/><circle class="tm__d w11" cx="396" cy="198" r="5"/><circle class="tm__d w11" cx="432" cy="198" r="5"/><circle class="tm__d w12" cx="468" cy="198" r="5"/><circle class="tm__d w12" cx="504" cy="198" r="5"/><circle class="tm__d w12" cx="540" cy="198" r="5"/><circle class="tm__d w13" cx="576" cy="198" r="5"/><circle class="tm__d w13" cx="612" cy="198" r="5"/><circle class="tm__d w10" cx="162" cy="234" r="5"/><circle class="tm__d w10" cx="198" cy="234" r="5"/><circle class="tm__d w10" cx="234" cy="234" r="5"/><circle class="tm__d w10" cx="270" cy="234" r="5"/><circle class="tm__d w10" cx="306" cy="234" r="5"/><circle class="tm__d w10" cx="342" cy="234" r="5"/><circle class="tm__d w10" cx="378" cy="234" r="5"/><circle class="tm__d w10" cx="414" cy="234" r="5"/><circle class="tm__d w11" cx="450" cy="234" r="5"/><circle class="tm__d w11" cx="486" cy="234" r="5"/><circle class="tm__d w11" cx="522" cy="234" r="5"/><circle class="tm__d w12" cx="558" cy="234" r="5"/><circle class="tm__d w12" cx="594" cy="234" r="5"/><circle class="tm__d w13" cx="630" cy="234" r="5"/><circle class="tm__d w9" cx="180" cy="270" r="5"/><circle class="tm__d w9" cx="216" cy="270" r="5"/><circle class="tm__d w9" cx="252" cy="270" r="5"/><circle class="tm__d w9" cx="288" cy="270" r="5"/><circle class="tm__d w9" cx="324" cy="270" r="5"/><circle class="tm__d w9" cx="360" cy="270" r="5"/><circle class="tm__d w9" cx="396" cy="270" r="5"/><circle class="tm__d w9" cx="432" cy="270" r="5"/><circle class="tm__d w10" cx="468" cy="270" r="5"/><circle class="tm__d w10" cx="504" cy="270" r="5"/><circle class="tm__d w11" cx="540" cy="270" r="5"/><circle class="tm__d w11" cx="576" cy="270" r="5"/><circle class="tm__d w12" cx="612" cy="270" r="5"/><circle class="tm__d w9" cx="162" cy="306" r="5"/><circle class="tm__d w8" cx="198" cy="306" r="5"/><circle class="tm__d w8" cx="234" cy="306" r="5"/><circle class="tm__d w8" cx="270" cy="306" r="5"/><circle class="tm__d w8" cx="306" cy="306" r="5"/><circle class="tm__d w8" cx="342" cy="306" r="5"/><circle class="tm__d w8" cx="378" cy="306" r="5"/><circle class="tm__d w8" cx="414" cy="306" r="5"/><circle class="tm__d w9" cx="450" cy="306" r="5"/><circle class="tm__d w9" cx="486" cy="306" r="5"/><circle class="tm__d w10" cx="522" cy="306" r="5"/><circle class="tm__d w10" cx="558" cy="306" r="5"/><circle class="tm__d w11" cx="594" cy="306" r="5"/><circle class="tm__d w12" cx="630" cy="306" r="5"/><circle class="tm__d w8" cx="144" cy="342" r="5"/><circle class="tm__d w7" cx="180" cy="342" r="5"/><circle class="tm__d w7" cx="216" cy="342" r="5"/><circle class="tm__d w7" cx="252" cy="342" r="5"/><circle class="tm__d w7" cx="288" cy="342" r="5"/><circle class="tm__d w7" cx="324" cy="342" r="5"/><circle class="tm__d w7" cx="360" cy="342" r="5"/><circle class="tm__d w7" cx="396" cy="342" r="5"/><circle class="tm__d w8" cx="432" cy="342" r="5"/><circle class="tm__d w8" cx="468" cy="342" r="5"/><circle class="tm__d w9" cx="504" cy="342" r="5"/><circle class="tm__d w9" cx="540" cy="342" r="5"/><circle class="tm__d w10" cx="576" cy="342" r="5"/><circle class="tm__d w11" cx="612" cy="342" r="5"/><circle class="tm__d w11" cx="648" cy="342" r="5"/><circle class="tm__d w12" cx="684" cy="342" r="5"/><circle class="tm__d w13" cx="720" cy="342" r="5"/><circle class="tm__d w14" cx="756" cy="342" r="5"/><circle class="tm__d w7" cx="126" cy="378" r="5"/><circle class="tm__d w7" cx="162" cy="378" r="5"/><circle class="tm__d w6" cx="198" cy="378" r="5"/><circle class="tm__d w6" cx="234" cy="378" r="5"/><circle class="tm__d w6" cx="270" cy="378" r="5"/><circle class="tm__d w6" cx="306" cy="378" r="5"/><circle class="tm__d w6" cx="342" cy="378" r="5"/><circle class="tm__d w6" cx="378" cy="378" r="5"/><circle class="tm__d w7" cx="414" cy="378" r="5"/><circle class="tm__d w7" cx="450" cy="378" r="5"/><circle class="tm__d w8" cx="486" cy="378" r="5"/><circle class="tm__d w8" cx="522" cy="378" r="5"/><circle class="tm__d w9" cx="558" cy="378" r="5"/><circle class="tm__d w10" cx="594" cy="378" r="5"/><circle class="tm__d w10" cx="630" cy="378" r="5"/><circle class="tm__d w11" cx="666" cy="378" r="5"/><circle class="tm__d w12" cx="702" cy="378" r="5"/><circle class="tm__d w13" cx="738" cy="378" r="5"/><circle class="tm__d w14" cx="774" cy="378" r="5"/><circle class="tm__d w15" cx="810" cy="378" r="5"/><circle class="tm__d w7" cx="108" cy="414" r="5"/><circle class="tm__d w6" cx="144" cy="414" r="5"/><circle class="tm__d w6" cx="180" cy="414" r="5"/><circle class="tm__d w5" cx="216" cy="414" r="5"/><circle class="tm__d w5" cx="252" cy="414" r="5"/><circle class="tm__d w5" cx="288" cy="414" r="5"/><circle class="tm__d w5" cx="324" cy="414" r="5"/><circle class="tm__d w5" cx="360" cy="414" r="5"/><circle class="tm__d w6" cx="396" cy="414" r="5"/><circle class="tm__d w6" cx="432" cy="414" r="5"/><circle class="tm__d w7" cx="468" cy="414" r="5"/><circle class="tm__d w7" cx="504" cy="414" r="5"/><circle class="tm__d w8" cx="540" cy="414" r="5"/><circle class="tm__d w9" cx="576" cy="414" r="5"/><circle class="tm__d w9" cx="612" cy="414" r="5"/><circle class="tm__d w10" cx="648" cy="414" r="5"/><circle class="tm__d w11" cx="684" cy="414" r="5"/><circle class="tm__d w12" cx="720" cy="414" r="5"/><circle class="tm__d w13" cx="756" cy="414" r="5"/><circle class="tm__d w14" cx="792" cy="414" r="5"/><circle class="tm__d w6" cx="126" cy="450" r="5"/><circle class="tm__d w5" cx="162" cy="450" r="5"/><circle class="tm__d w5" cx="198" cy="450" r="5"/><circle class="tm__d w4" cx="234" cy="450" r="5"/><circle class="tm__d w4" cx="270" cy="450" r="5"/><circle class="tm__d w4" cx="306" cy="450" r="5"/><circle class="tm__d w4" cx="342" cy="450" r="5"/><circle class="tm__d w4" cx="378" cy="450" r="5"/><circle class="tm__d w5" cx="414" cy="450" r="5"/><circle class="tm__d w6" cx="450" cy="450" r="5"/><circle class="tm__d w6" cx="486" cy="450" r="5"/><circle class="tm__d w7" cx="522" cy="450" r="5"/><circle class="tm__d w8" cx="558" cy="450" r="5"/><circle class="tm__d w9" cx="594" cy="450" r="5"/><circle class="tm__d w9" cx="630" cy="450" r="5"/><circle class="tm__d w10" cx="666" cy="450" r="5"/><circle class="tm__d w11" cx="702" cy="450" r="5"/><circle class="tm__d w12" cx="738" cy="450" r="5"/><circle class="tm__d w13" cx="774" cy="450" r="5"/><circle class="tm__d w14" cx="810" cy="450" r="5"/><circle class="tm__d w15" cx="846" cy="450" r="5"/><circle class="tm__d w6" cx="108" cy="486" r="5"/><circle class="tm__d w5" cx="144" cy="486" r="5"/><circle class="tm__d w4" cx="180" cy="486" r="5"/><circle class="tm__d w4" cx="216" cy="486" r="5"/><circle class="tm__d w3" cx="252" cy="486" r="5"/><circle class="tm__d w3" cx="288" cy="486" r="5"/><circle class="tm__d w3" cx="324" cy="486" r="5"/><circle class="tm__d w3" cx="360" cy="486" r="5"/><circle class="tm__d w4" cx="396" cy="486" r="5"/><circle class="tm__d w5" cx="432" cy="486" r="5"/><circle class="tm__d w5" cx="468" cy="486" r="5"/><circle class="tm__d w6" cx="504" cy="486" r="5"/><circle class="tm__d w7" cx="540" cy="486" r="5"/><circle class="tm__d w8" cx="576" cy="486" r="5"/><circle class="tm__d w9" cx="612" cy="486" r="5"/><circle class="tm__d w9" cx="648" cy="486" r="5"/><circle class="tm__d w10" cx="684" cy="486" r="5"/><circle class="tm__d w11" cx="720" cy="486" r="5"/><circle class="tm__d w12" cx="756" cy="486" r="5"/><circle class="tm__d w13" cx="792" cy="486" r="5"/><circle class="tm__d w14" cx="828" cy="486" r="5"/><circle class="tm__d w15" cx="864" cy="486" r="5"/><circle class="tm__d w6" cx="90" cy="522" r="5"/><circle class="tm__d w5" cx="126" cy="522" r="5"/><circle class="tm__d w4" cx="162" cy="522" r="5"/><circle class="tm__d w3" cx="198" cy="522" r="5"/><circle class="tm__d w3" cx="234" cy="522" r="5"/><circle class="tm__d w2" cx="270" cy="522" r="5"/><circle class="tm__d w2" cx="306" cy="522" r="5"/><circle class="tm__d w2" cx="342" cy="522" r="5"/><circle class="tm__d w3" cx="378" cy="522" r="5"/><circle class="tm__d w4" cx="414" cy="522" r="5"/><circle class="tm__d w4" cx="450" cy="522" r="5"/><circle class="tm__d w5" cx="486" cy="522" r="5"/><circle class="tm__d w6" cx="522" cy="522" r="5"/><circle class="tm__d w7" cx="558" cy="522" r="5"/><circle class="tm__d w8" cx="594" cy="522" r="5"/><circle class="tm__d w9" cx="630" cy="522" r="5"/><circle class="tm__d w10" cx="666" cy="522" r="5"/><circle class="tm__d w11" cx="702" cy="522" r="5"/><circle class="tm__d w11" cx="738" cy="522" r="5"/><circle class="tm__d w12" cx="774" cy="522" r="5"/><circle class="tm__d w13" cx="810" cy="522" r="5"/><circle class="tm__d w14" cx="846" cy="522" r="5"/><circle class="tm__d w6" cx="72" cy="558" r="5"/><circle class="tm__d w5" cx="108" cy="558" r="5"/><circle class="tm__d w4" cx="144" cy="558" r="5"/><circle class="tm__d w3" cx="180" cy="558" r="5"/><circle class="tm__d w2" cx="216" cy="558" r="5"/><circle class="tm__d w2" cx="252" cy="558" r="5"/><circle class="tm__d w1" cx="288" cy="558" r="5"/><circle class="tm__d w1" cx="324" cy="558" r="5"/><circle class="tm__d w2" cx="360" cy="558" r="5"/><circle class="tm__d w3" cx="396" cy="558" r="5"/><circle class="tm__d w3" cx="432" cy="558" r="5"/><circle class="tm__d w4" cx="468" cy="558" r="5"/><circle class="tm__d w5" cx="504" cy="558" r="5"/><circle class="tm__d w6" cx="540" cy="558" r="5"/><circle class="tm__d w7" cx="576" cy="558" r="5"/><circle class="tm__d w8" cx="612" cy="558" r="5"/><circle class="tm__d w9" cx="648" cy="558" r="5"/><circle class="tm__d w10" cx="684" cy="558" r="5"/><circle class="tm__d w11" cx="720" cy="558" r="5"/><circle class="tm__d w12" cx="756" cy="558" r="5"/><circle class="tm__d w13" cx="792" cy="558" r="5"/><circle class="tm__d w14" cx="828" cy="558" r="5"/><circle class="tm__d w4" cx="126" cy="594" r="5"/><circle class="tm__d w3" cx="162" cy="594" r="5"/><circle class="tm__d w2" cx="198" cy="594" r="5"/><circle class="tm__d w1" cx="234" cy="594" r="5"/><circle class="tm__d w0" cx="270" cy="594" r="5"/><circle class="tm__d w0" cx="306" cy="594" r="5"/><circle class="tm__d w1" cx="342" cy="594" r="5"/><circle class="tm__d w2" cx="378" cy="594" r="5"/><circle class="tm__d w3" cx="414" cy="594" r="5"/><circle class="tm__d w4" cx="450" cy="594" r="5"/><circle class="tm__d w5" cx="486" cy="594" r="5"/><circle class="tm__d w6" cx="522" cy="594" r="5"/><circle class="tm__d w6" cx="558" cy="594" r="5"/><circle class="tm__d w7" cx="594" cy="594" r="5"/><circle class="tm__d w8" cx="630" cy="594" r="5"/><circle class="tm__d w9" cx="666" cy="594" r="5"/><circle class="tm__d w10" cx="702" cy="594" r="5"/><circle class="tm__d w11" cx="738" cy="594" r="5"/><circle class="tm__d w12" cx="774" cy="594" r="5"/><circle class="tm__d w13" cx="810" cy="594" r="5"/><circle class="tm__d w14" cx="846" cy="594" r="5"/><circle class="tm__d w5" cx="72" cy="630" r="5"/><circle class="tm__d w4" cx="108" cy="630" r="5"/><circle class="tm__d w4" cx="144" cy="630" r="5"/><circle class="tm__d w3" cx="180" cy="630" r="5"/><circle class="tm__d w2" cx="216" cy="630" r="5"/><circle class="tm__d w1" cx="252" cy="630" r="5"/><circle class="tm__d w0" cx="288" cy="630" r="5"/><circle class="tm__d w0" cx="324" cy="630" r="5"/><circle class="tm__d w1" cx="360" cy="630" r="5"/><circle class="tm__d w2" cx="396" cy="630" r="5"/><circle class="tm__d w3" cx="432" cy="630" r="5"/><circle class="tm__d w4" cx="468" cy="630" r="5"/><circle class="tm__d w5" cx="504" cy="630" r="5"/><circle class="tm__d w6" cx="540" cy="630" r="5"/><circle class="tm__d w7" cx="576" cy="630" r="5"/><circle class="tm__d w8" cx="612" cy="630" r="5"/><circle class="tm__d w9" cx="648" cy="630" r="5"/><circle class="tm__d w10" cx="684" cy="630" r="5"/><circle class="tm__d w11" cx="720" cy="630" r="5"/><circle class="tm__d w12" cx="756" cy="630" r="5"/><circle class="tm__d w13" cx="792" cy="630" r="5"/><circle class="tm__d w14" cx="828" cy="630" r="5"/><circle class="tm__d w15" cx="864" cy="630" r="5"/><circle class="tm__d w15" cx="900" cy="630" r="5"/><circle class="tm__d w6" cx="54" cy="666" r="5"/><circle class="tm__d w5" cx="90" cy="666" r="5"/><circle class="tm__d w4" cx="126" cy="666" r="5"/><circle class="tm__d w3" cx="162" cy="666" r="5"/><circle class="tm__d w2" cx="198" cy="666" r="5"/><circle class="tm__d w2" cx="234" cy="666" r="5"/><circle class="tm__d w1" cx="270" cy="666" r="5"/><circle class="tm__d w1" cx="306" cy="666" r="5"/><circle class="tm__d w1" cx="342" cy="666" r="5"/><circle class="tm__d w2" cx="378" cy="666" r="5"/><circle class="tm__d w3" cx="414" cy="666" r="5"/><circle class="tm__d w4" cx="450" cy="666" r="5"/><circle class="tm__d w5" cx="486" cy="666" r="5"/><circle class="tm__d w6" cx="522" cy="666" r="5"/><circle class="tm__d w7" cx="558" cy="666" r="5"/><circle class="tm__d w7" cx="594" cy="666" r="5"/><circle class="tm__d w8" cx="630" cy="666" r="5"/><circle class="tm__d w9" cx="666" cy="666" r="5"/><circle class="tm__d w10" cx="702" cy="666" r="5"/><circle class="tm__d w11" cx="738" cy="666" r="5"/><circle class="tm__d w12" cx="774" cy="666" r="5"/><circle class="tm__d w13" cx="810" cy="666" r="5"/><circle class="tm__d w14" cx="846" cy="666" r="5"/><circle class="tm__d w5" cx="108" cy="702" r="5"/><circle class="tm__d w4" cx="144" cy="702" r="5"/><circle class="tm__d w3" cx="180" cy="702" r="5"/><circle class="tm__d w3" cx="216" cy="702" r="5"/><circle class="tm__d w2" cx="252" cy="702" r="5"/><circle class="tm__d w2" cx="288" cy="702" r="5"/><circle class="tm__d w2" cx="324" cy="702" r="5"/><circle class="tm__d w2" cx="360" cy="702" r="5"/><circle class="tm__d w3" cx="396" cy="702" r="5"/><circle class="tm__d w4" cx="432" cy="702" r="5"/><circle class="tm__d w5" cx="468" cy="702" r="5"/><circle class="tm__d w5" cx="504" cy="702" r="5"/><circle class="tm__d w6" cx="540" cy="702" r="5"/><circle class="tm__d w7" cx="576" cy="702" r="5"/><circle class="tm__d w8" cx="612" cy="702" r="5"/><circle class="tm__d w9" cx="648" cy="702" r="5"/><circle class="tm__d w10" cx="684" cy="702" r="5"/><circle class="tm__d w11" cx="720" cy="702" r="5"/><circle class="tm__d w6" cx="90" cy="738" r="5"/><circle class="tm__d w5" cx="126" cy="738" r="5"/><circle class="tm__d w4" cx="162" cy="738" r="5"/><circle class="tm__d w4" cx="198" cy="738" r="5"/><circle class="tm__d w3" cx="234" cy="738" r="5"/><circle class="tm__d w3" cx="270" cy="738" r="5"/><circle class="tm__d w3" cx="306" cy="738" r="5"/><circle class="tm__d w3" cx="342" cy="738" r="5"/><circle class="tm__d w3" cx="378" cy="738" r="5"/><circle class="tm__d w4" cx="414" cy="738" r="5"/><circle class="tm__d w5" cx="450" cy="738" r="5"/><circle class="tm__d w5" cx="486" cy="738" r="5"/><circle class="tm__d w6" cx="522" cy="738" r="5"/><circle class="tm__d w7" cx="558" cy="738" r="5"/><circle class="tm__d w8" cx="594" cy="738" r="5"/><circle class="tm__d w9" cx="630" cy="738" r="5"/><circle class="tm__d w7" cx="72" cy="774" r="5"/><circle class="tm__d w6" cx="108" cy="774" r="5"/><circle class="tm__d w5" cx="144" cy="774" r="5"/><circle class="tm__d w5" cx="180" cy="774" r="5"/><circle class="tm__d w4" cx="216" cy="774" r="5"/><circle class="tm__d w4" cx="252" cy="774" r="5"/><circle class="tm__d w4" cx="288" cy="774" r="5"/><circle class="tm__d w4" cx="324" cy="774" r="5"/><circle class="tm__d w4" cx="360" cy="774" r="5"/><circle class="tm__d w4" cx="396" cy="774" r="5"/><circle class="tm__d w5" cx="432" cy="774" r="5"/><circle class="tm__d w6" cx="468" cy="774" r="5"/><circle class="tm__d w6" cx="504" cy="774" r="5"/><circle class="tm__d w7" cx="540" cy="774" r="5"/><circle class="tm__d w8" cx="576" cy="774" r="5"/><circle class="tm__d w9" cx="612" cy="774" r="5"/><circle class="tm__d w10" cx="648" cy="774" r="5"/><circle class="tm__d w7" cx="90" cy="810" r="5"/><circle class="tm__d w6" cx="126" cy="810" r="5"/><circle class="tm__d w6" cx="162" cy="810" r="5"/><circle class="tm__d w5" cx="198" cy="810" r="5"/><circle class="tm__d w5" cx="234" cy="810" r="5"/><circle class="tm__d w5" cx="270" cy="810" r="5"/><circle class="tm__d w5" cx="306" cy="810" r="5"/><circle class="tm__d w5" cx="342" cy="810" r="5"/><circle class="tm__d w5" cx="378" cy="810" r="5"/><circle class="tm__d w5" cx="414" cy="810" r="5"/><circle class="tm__d w6" cx="450" cy="810" r="5"/><circle class="tm__d w9" cx="36" cy="846" r="5"/><circle class="tm__d w8" cx="72" cy="846" r="5"/><circle class="tm__d w7" cx="108" cy="846" r="5"/><circle class="tm__d w7" cx="144" cy="846" r="5"/><circle class="tm__d w6" cx="180" cy="846" r="5"/><circle class="tm__d w6" cx="216" cy="846" r="5"/><circle class="tm__d w6" cx="252" cy="846" r="5"/><circle class="tm__d w5" cx="288" cy="846" r="5"/><circle class="tm__d w6" cx="324" cy="846" r="5"/><circle class="tm__d w6" cx="360" cy="846" r="5"/><circle class="tm__d w6" cx="396" cy="846" r="5"/><circle class="tm__d w6" cx="432" cy="846" r="5"/><circle class="tm__d w8" cx="126" cy="882" r="5"/><circle class="tm__d w7" cx="162" cy="882" r="5"/><circle class="tm__d w7" cx="198" cy="882" r="5"/><circle class="tm__d w7" cx="234" cy="882" r="5"/><circle class="tm__d w6" cx="270" cy="882" r="5"/><circle class="tm__d w6" cx="306" cy="882" r="5"/><circle class="tm__d w7" cx="342" cy="882" r="5"/><circle class="tm__d w7" cx="378" cy="882" r="5"/><circle class="tm__d w7" cx="414" cy="882" r="5"/><circle class="tm__d w8" cx="450" cy="882" r="5"/><circle class="tm__d w9" cx="72" cy="918" r="5"/><circle class="tm__d w9" cx="108" cy="918" r="5"/><circle class="tm__d w8" cx="144" cy="918" r="5"/><circle class="tm__d w8" cx="180" cy="918" r="5"/><circle class="tm__d w8" cx="216" cy="918" r="5"/><circle class="tm__d w7" cx="252" cy="918" r="5"/><circle class="tm__d w7" cx="288" cy="918" r="5"/><circle class="tm__d w7" cx="324" cy="918" r="5"/><circle class="tm__d w8" cx="360" cy="918" r="5"/><circle class="tm__d w10" cx="90" cy="954" r="5"/><circle class="tm__d w9" cx="126" cy="954" r="5"/><circle class="tm__d w9" cx="162" cy="954" r="5"/><circle class="tm__d w9" cx="198" cy="954" r="5"/><circle class="tm__d w8" cx="234" cy="954" r="5"/></g>
+          <g class="tm__dots" data-count="132"><circle class="tm__d w13" cx="269" cy="87" r="7"/><circle class="tm__d w13" cx="336" cy="87" r="7"/><circle class="tm__d w13" cx="404" cy="87" r="7"/><circle class="tm__d w12" cx="303" cy="146" r="7"/><circle class="tm__d w12" cx="370" cy="146" r="7"/><circle class="tm__d w12" cx="437" cy="146" r="7"/><circle class="tm__d w13" cx="505" cy="146" r="7"/><circle class="tm__d w13" cx="572" cy="146" r="7"/><circle class="tm__d w14" cx="639" cy="146" r="7"/><circle class="tm__d w10" cx="202" cy="204" r="7"/><circle class="tm__d w10" cx="269" cy="204" r="7"/><circle class="tm__d w10" cx="336" cy="204" r="7"/><circle class="tm__d w11" cx="404" cy="204" r="7"/><circle class="tm__d w11" cx="471" cy="204" r="7"/><circle class="tm__d w12" cx="538" cy="204" r="7"/><circle class="tm__d w13" cx="605" cy="204" r="7"/><circle class="tm__d w9" cx="235" cy="262" r="7"/><circle class="tm__d w9" cx="303" cy="262" r="7"/><circle class="tm__d w9" cx="370" cy="262" r="7"/><circle class="tm__d w9" cx="437" cy="262" r="7"/><circle class="tm__d w10" cx="505" cy="262" r="7"/><circle class="tm__d w11" cx="572" cy="262" r="7"/><circle class="tm__d w8" cx="202" cy="320" r="7"/><circle class="tm__d w7" cx="269" cy="320" r="7"/><circle class="tm__d w7" cx="336" cy="320" r="7"/><circle class="tm__d w8" cx="404" cy="320" r="7"/><circle class="tm__d w8" cx="471" cy="320" r="7"/><circle class="tm__d w9" cx="538" cy="320" r="7"/><circle class="tm__d w11" cx="605" cy="320" r="7"/><circle class="tm__d w12" cx="673" cy="320" r="7"/><circle class="tm__d w8" cx="101" cy="379" r="7"/><circle class="tm__d w7" cx="168" cy="379" r="7"/><circle class="tm__d w6" cx="235" cy="379" r="7"/><circle class="tm__d w6" cx="303" cy="379" r="7"/><circle class="tm__d w6" cx="370" cy="379" r="7"/><circle class="tm__d w7" cx="437" cy="379" r="7"/><circle class="tm__d w8" cx="505" cy="379" r="7"/><circle class="tm__d w9" cx="572" cy="379" r="7"/><circle class="tm__d w10" cx="639" cy="379" r="7"/><circle class="tm__d w12" cx="706" cy="379" r="7"/><circle class="tm__d w13" cx="774" cy="379" r="7"/><circle class="tm__d w6" cx="135" cy="437" r="7"/><circle class="tm__d w5" cx="202" cy="437" r="7"/><circle class="tm__d w5" cx="269" cy="437" r="7"/><circle class="tm__d w5" cx="336" cy="437" r="7"/><circle class="tm__d w5" cx="404" cy="437" r="7"/><circle class="tm__d w6" cx="471" cy="437" r="7"/><circle class="tm__d w7" cx="538" cy="437" r="7"/><circle class="tm__d w9" cx="605" cy="437" r="7"/><circle class="tm__d w10" cx="673" cy="437" r="7"/><circle class="tm__d w12" cx="740" cy="437" r="7"/><circle class="tm__d w13" cx="807" cy="437" r="7"/><circle class="tm__d w6" cx="101" cy="495" r="7"/><circle class="tm__d w4" cx="168" cy="495" r="7"/><circle class="tm__d w3" cx="235" cy="495" r="7"/><circle class="tm__d w3" cx="303" cy="495" r="7"/><circle class="tm__d w4" cx="370" cy="495" r="7"/><circle class="tm__d w5" cx="437" cy="495" r="7"/><circle class="tm__d w6" cx="505" cy="495" r="7"/><circle class="tm__d w7" cx="572" cy="495" r="7"/><circle class="tm__d w9" cx="639" cy="495" r="7"/><circle class="tm__d w11" cx="706" cy="495" r="7"/><circle class="tm__d w12" cx="774" cy="495" r="7"/><circle class="tm__d w14" cx="841" cy="495" r="7"/><circle class="tm__d w6" cx="67" cy="553" r="7"/><circle class="tm__d w4" cx="135" cy="553" r="7"/><circle class="tm__d w3" cx="202" cy="553" r="7"/><circle class="tm__d w2" cx="269" cy="553" r="7"/><circle class="tm__d w2" cx="336" cy="553" r="7"/><circle class="tm__d w3" cx="404" cy="553" r="7"/><circle class="tm__d w5" cx="471" cy="553" r="7"/><circle class="tm__d w6" cx="538" cy="553" r="7"/><circle class="tm__d w8" cx="605" cy="553" r="7"/><circle class="tm__d w9" cx="673" cy="553" r="7"/><circle class="tm__d w11" cx="740" cy="553" r="7"/><circle class="tm__d w13" cx="807" cy="553" r="7"/><circle class="tm__d w5" cx="101" cy="612" r="7"/><circle class="tm__d w3" cx="168" cy="612" r="7"/><circle class="tm__d w1" cx="235" cy="612" r="7"/><circle class="tm__d w0" cx="303" cy="612" r="7"/><circle class="tm__d w2" cx="370" cy="612" r="7"/><circle class="tm__d w3" cx="437" cy="612" r="7"/><circle class="tm__d w5" cx="505" cy="612" r="7"/><circle class="tm__d w7" cx="572" cy="612" r="7"/><circle class="tm__d w8" cx="639" cy="612" r="7"/><circle class="tm__d w10" cx="706" cy="612" r="7"/><circle class="tm__d w12" cx="774" cy="612" r="7"/><circle class="tm__d w13" cx="841" cy="612" r="7"/><circle class="tm__d w15" cx="908" cy="612" r="7"/><circle class="tm__d w6" cx="67" cy="670" r="7"/><circle class="tm__d w4" cx="135" cy="670" r="7"/><circle class="tm__d w3" cx="202" cy="670" r="7"/><circle class="tm__d w1" cx="269" cy="670" r="7"/><circle class="tm__d w2" cx="336" cy="670" r="7"/><circle class="tm__d w3" cx="404" cy="670" r="7"/><circle class="tm__d w4" cx="471" cy="670" r="7"/><circle class="tm__d w6" cx="538" cy="670" r="7"/><circle class="tm__d w8" cx="605" cy="670" r="7"/><circle class="tm__d w9" cx="673" cy="670" r="7"/><circle class="tm__d w11" cx="740" cy="670" r="7"/><circle class="tm__d w13" cx="807" cy="670" r="7"/><circle class="tm__d w5" cx="101" cy="728" r="7"/><circle class="tm__d w4" cx="168" cy="728" r="7"/><circle class="tm__d w3" cx="235" cy="728" r="7"/><circle class="tm__d w3" cx="303" cy="728" r="7"/><circle class="tm__d w3" cx="370" cy="728" r="7"/><circle class="tm__d w4" cx="437" cy="728" r="7"/><circle class="tm__d w6" cx="505" cy="728" r="7"/><circle class="tm__d w7" cx="572" cy="728" r="7"/><circle class="tm__d w9" cx="639" cy="728" r="7"/><circle class="tm__d w7" cx="67" cy="786" r="7"/><circle class="tm__d w6" cx="135" cy="786" r="7"/><circle class="tm__d w5" cx="202" cy="786" r="7"/><circle class="tm__d w4" cx="269" cy="786" r="7"/><circle class="tm__d w4" cx="336" cy="786" r="7"/><circle class="tm__d w5" cx="404" cy="786" r="7"/><circle class="tm__d w6" cx="471" cy="786" r="7"/><circle class="tm__d w7" cx="538" cy="786" r="7"/><circle class="tm__d w8" cx="34" cy="845" r="7"/><circle class="tm__d w7" cx="101" cy="845" r="7"/><circle class="tm__d w6" cx="168" cy="845" r="7"/><circle class="tm__d w6" cx="235" cy="845" r="7"/><circle class="tm__d w6" cx="303" cy="845" r="7"/><circle class="tm__d w6" cx="370" cy="845" r="7"/><circle class="tm__d w7" cx="437" cy="845" r="7"/><circle class="tm__d w8" cx="135" cy="903" r="7"/><circle class="tm__d w7" cx="202" cy="903" r="7"/><circle class="tm__d w7" cx="269" cy="903" r="7"/><circle class="tm__d w7" cx="336" cy="903" r="7"/><circle class="tm__d w7" cx="404" cy="903" r="7"/><circle class="tm__d w10" cx="101" cy="961" r="7"/><circle class="tm__d w9" cx="168" cy="961" r="7"/></g>
         </g>
         <path class="tm__edge" d="M209 999L221 995L222 988L240 975L240 963L244 956L252 959L275 943L291 943L301 948L314 948L322 941L329 941L345 956L360 959L377 947L381 928L388 932L389 938L398 937L398 916L402 912L412 912L420 904L446 907L453 912L464 910L470 903L473 893L470 890L473 880L468 872L470 839L484 824L516 822L526 811L547 809L559 801L567 804L580 793L593 793L596 788L603 788L609 793L621 793L632 809L645 809L651 802L651 797L667 784L667 779L672 771L672 764L659 751L659 743L667 735L667 730L671 726L689 721L699 713L720 718L724 722L734 751L745 762L753 757L766 770L776 775L789 775L796 771L796 766L791 761L791 751L796 745L796 738L784 729L769 734L756 726L748 726L744 720L749 714L751 700L756 708L764 711L775 702L775 694L779 690L789 685L797 685L809 694L810 700L831 700L839 705L857 708L860 704L860 689L867 680L873 678L875 667L885 672L898 672L913 664L926 664L933 658L930 647L934 643L957 643L966 632L960 623L952 623L944 612L937 610L921 597L916 597L911 602L903 602L894 596L877 574L859 576L855 570L857 566L862 566L868 559L866 539L880 530L888 535L893 535L901 545L910 544L910 526L895 525L889 518L889 484L884 472L884 461L879 456L879 446L884 438L884 433L880 432L875 437L862 439L858 435L858 422L860 420L857 416L848 417L848 425L841 432L833 432L829 428L829 420L840 412L840 407L832 399L832 394L827 386L827 373L806 353L806 348L771 318L764 318L753 323L735 323L729 304L720 295L717 297L681 302L676 297L668 297L665 292L641 273L641 267L646 260L646 236L641 229L641 218L629 217L625 213L625 203L643 187L641 167L649 154L649 143L651 141L651 125L646 120L646 112L640 106L634 106L621 98L601 78L590 80L585 85L570 85L562 101L557 101L552 93L541 101L531 101L526 96L521 96L513 90L510 85L500 85L495 80L490 80L482 75L481 97L475 102L474 109L466 111L448 96L443 96L435 90L417 90L419 81L413 76L413 66L404 62L399 65L393 63L393 53L386 39L379 39L373 34L355 34L350 28L342 28L335 23L314 23L306 28L301 23L291 23L278 8L273 8L265 0L258 14L269 19L276 35L274 43L262 54L256 56L256 63L264 79L258 87L258 97L264 110L257 111L247 119L239 116L235 120L227 138L235 149L233 151L233 161L226 168L216 163L203 163L185 142L169 142L160 149L163 159L155 172L155 187L152 190L155 195L151 199L146 199L134 211L134 224L155 239L155 244L173 260L173 265L159 266L151 271L140 296L130 297L124 304L127 314L127 327L124 329L115 333L94 333L93 345L88 350L88 358L78 360L83 368L75 381L83 386L83 394L90 399L85 422L93 435L90 446L83 451L83 456L94 468L101 469L103 477L88 492L88 497L83 505L72 513L70 518L76 525L81 525L83 528L57 544L54 567L66 576L76 574L87 576L109 590L89 602L74 605L70 609L72 621L57 621L52 634L52 645L39 655L39 660L34 668L36 678L53 685L62 699L62 709L54 733L54 764L47 774L47 782L54 784L47 795L52 802L52 810L41 818L41 826L30 835L17 835L9 840L0 841L12 858L22 860L27 866L37 868L63 866L83 877L79 884L74 884L62 893L57 913L59 937L62 939L59 947L62 973L68 979L84 979L99 990L107 987L143 990L154 984L161 990L180 992L190 987L200 1000L208 1000Z" pathLength="1"/>
         <g aria-hidden="true">
@@ -440,6 +438,29 @@
 .tmh__hint{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1.3rem;font-size:.8rem;color:#C6CBE8}
 .tmh__hint svg{color:var(--accent-l)}
 .tmh__hint a{color:var(--accent-l);font-weight:700}
+/* calm hero background (replaces the moving lines): soft logo-colour glows on a faint dot grid, no motion */
+.ph__bg--calm{background:
+  radial-gradient(60% 70% at 82% 40%,rgba(61,208,138,.16),transparent 65%),
+  radial-gradient(50% 60% at 70% 95%,rgba(76,195,242,.18),transparent 70%),
+  radial-gradient(45% 55% at 8% 0%,rgba(125,59,148,.28),transparent 70%),
+  linear-gradient(115deg,#1F2266 0%,#2E3191 62%,#25307F 100%)}
+.ph__bg--calm::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+/* gentle motion on the calm hero: glows drift, a soft light sweeps the dot grid, particles rise */
+.ph__bg--calm{overflow:hidden}
+.cg{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform;animation:cgDrift var(--t,22s) ease-in-out infinite alternate}
+.cg--1{width:520px;height:520px;right:4%;top:6%;background:rgba(61,208,138,.45);--t:24s}
+.cg--2{width:460px;height:460px;right:26%;bottom:-30%;background:rgba(76,195,242,.45);--t:19s;animation-delay:-6s}
+.cg--3{width:420px;height:420px;left:-6%;top:-28%;background:rgba(125,59,148,.55);--t:27s;animation-delay:-11s}
+@keyframes cgDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,30px) scale(1.12)}100%{transform:translate(40px,-25px) scale(.94)}}
+.csweep{position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(260px 220px at var(--mx,30%) 50%,#000,transparent 70%);mask-image:radial-gradient(260px 220px at var(--mx,30%) 50%,#000,transparent 70%);
+  opacity:.5;animation:cSweep 14s ease-in-out infinite alternate}
+@property --mx{syntax:"<percentage>";inherits:false;initial-value:30%}
+@keyframes cSweep{from{--mx:28%}to{--mx:96%}}
+@media (prefers-reduced-motion:reduce){.cg,.csweep{animation:none}}
+.cnet{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.ph__bg--calm::after{background:linear-gradient(92deg,rgba(31,34,102,.6),rgba(31,34,102,0) 55%)}
 /* map recoloured for the dark band */
 .tmh .tm__shadow{fill:rgba(0,0,0,.28)}
 .tmh .tm__land{fill:rgba(255,255,255,.07)}
@@ -684,6 +705,7 @@
           <a class="arrowlink" href="gallery.html#nalgonda-hospital">View photo <i>&rarr;</i></a></div>
       </article>
     </div>
+    <div class="wks__morewrap"><button type="button" class="btn btn--line wks__more" id="wksMore" aria-expanded="false" aria-controls="wks"><span>Show all works</span> <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <p class="wks__empty" id="wksEmpty" hidden>No works match this filter. <button type="button" class="wkf__clear">Show all works</button></p>
   </div>
 </section>
@@ -708,9 +730,11 @@
       <p>Telangana Urban Finance and Infrastructure Development Corporation Limited — the channelising and nodal agency for urban infrastructure in the State.</p>
     </div>
     <div class="ft__col"><h4>Site Links</h4>
-      <a href="index.html#about">About Us</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html" class="is-active" aria-current="page">Projects</a><a href="gallery.html">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
+      <a href="index.html#about">About Us</a><a href="organisation.html">Organogram &amp; Team</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html" class="is-active" aria-current="page">Projects</a><a href="gallery.html">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
     <div class="ft__col"><h4>Schemes</h4>
       <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a></div>
+    <div class="ft__col"><h4>Useful Links</h4>
+      <a href="https://www.telangana.gov.in/" target="_blank" rel="noopener">Government of Telangana</a><a href="https://emunicipal.telangana.gov.in/" target="_blank" rel="noopener">CDMA</a><a href="https://dtcp.telangana.gov.in/" target="_blank" rel="noopener">DTCP</a><a href="https://mohua.gov.in/" target="_blank" rel="noopener">MoHUA, Govt. of India</a></div>
     <div class="ft__col"><h4>Office</h4>
       <p>4th &amp; 5th Floor, TUFIDC, MA&amp;UD Campus, A.C. Guards, Hyderabad – 500004</p>
       <p>040-23435519<br>tufidc@gmail.com</p></div>
@@ -725,12 +749,116 @@
 
 <script src="assets/site.js"></script>
 <script>
+/* Projects hero: "fund network". City nodes drift slowly and link to their neighbours;
+   bright pulses run along the links (finance flowing between ULBs), every few seconds a
+   node "lights up" with a ripple, and the network leans toward the pointer.
+   Pauses when off screen or in a background tab; one still frame for reduced motion. */
+(function(){
+  "use strict";
+  var cv=document.querySelector(".cnet");if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext("2d"),host=cv.parentNode,reduce=TU.reduce,
+      COLS=["61,208,138","76,195,242","255,255,255","200,40,138","125,59,148"],
+      W=0,H=0,dpr=1,nodes=[],links=[],pulses=[],rings=[],mouse={x:-1e4,y:-1e4},
+      running=false,raf=0,last=0,spawnT=0,ringT=0,LINK=150;
+
+  function size(){
+    var r=host.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    LINK=W<700?110:150;
+    var n=Math.round(Math.min(110,Math.max(36,W*H/13000)));
+    nodes=[];
+    for(var i=0;i<n;i++){
+      var c=Math.random()<.55?0:(Math.random()<.6?1:(Math.random()<.5?2:3));
+      nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+        r:Math.random()<.14?3.4:1.6+Math.random()*1.4,c:COLS[c],ph:Math.random()*6.28});
+    }
+  }
+  function neighbours(){
+    links=[];
+    for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){
+      var a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<LINK*LINK)links.push([a,b,Math.sqrt(d)]);
+    }
+  }
+  function spawn(){
+    if(!links.length)return;
+    var l=links[(Math.random()*links.length)|0],fwd=Math.random()<.5;
+    pulses.push({a:fwd?l[0]:l[1],b:fwd?l[1]:l[0],t:0,sp:.006+Math.random()*.01,c:Math.random()<.7?COLS[0]:COLS[1]});
+  }
+  function frame(ts){
+    var dt=Math.min(50,ts-(last||ts));last=ts;
+    ctx.clearRect(0,0,W,H);
+    // move: slow drift, wrap at edges, gentle pull toward the pointer
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i],mx=mouse.x-n.x,my=mouse.y-n.y,md=mx*mx+my*my;
+      if(md<200*200){var f=.00004*dt;n.vx+=mx*f*.02;n.vy+=my*f*.02}
+      n.vx*=.995;n.vy*=.995;
+      var sp=Math.hypot(n.vx,n.vy);if(sp<.08){n.vx*=1.05;n.vy*=1.05}
+      n.x+=n.vx*dt*.06;n.y+=n.vy*dt*.06;
+      if(n.x<-20)n.x=W+20;if(n.x>W+20)n.x=-20;if(n.y<-20)n.y=H+20;if(n.y>H+20)n.y=-20;
+      n.ph+=dt*.002;
+    }
+    neighbours();
+    // links: brighter near the pointer
+    ctx.lineWidth=1;
+    for(var k=0;k<links.length;k++){
+      var L=links[k],a=L[0],b=L[1],al=(1-L[2]/LINK)*.5,
+          cx=(a.x+b.x)/2-mouse.x,cy=(a.y+b.y)/2-mouse.y;
+      if(cx*cx+cy*cy<180*180)al*=1.9;
+      ctx.strokeStyle="rgba(143,182,232,"+al.toFixed(3)+")";
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+    // pulses with a short glowing trail
+    spawnT+=dt;if(spawnT>80){spawnT=0;if(pulses.length<40)spawn()}
+    for(var q=pulses.length-1;q>=0;q--){
+      var P=pulses[q];P.t+=P.sp*dt*.06;
+      if(P.t>=1){ if(Math.random()<.35)rings.push({x:P.b.x,y:P.b.y,r:0,c:P.c}); pulses.splice(q,1);continue}
+      var x=P.a.x+(P.b.x-P.a.x)*P.t,y=P.a.y+(P.b.y-P.a.y)*P.t,
+          t0=Math.max(0,P.t-.25),x0=P.a.x+(P.b.x-P.a.x)*t0,y0=P.a.y+(P.b.y-P.a.y)*t0,
+          g=ctx.createLinearGradient(x0,y0,x,y);
+      g.addColorStop(0,"rgba("+P.c+",0)");g.addColorStop(1,"rgba("+P.c+",.9)");
+      ctx.strokeStyle=g;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.stroke();
+      ctx.fillStyle="rgba("+P.c+",1)";ctx.shadowColor="rgba("+P.c+",.9)";ctx.shadowBlur=12;
+      ctx.beginPath();ctx.arc(x,y,2.8,0,6.283);ctx.fill();ctx.shadowBlur=0;
+    }
+    // occasional "funded" ripple on a random node
+    ringT+=dt;if(ringT>900){ringT=0;var rn=nodes[(Math.random()*nodes.length)|0];rings.push({x:rn.x,y:rn.y,r:0,c:COLS[0]})}
+    for(var z=rings.length-1;z>=0;z--){
+      var R=rings[z];R.r+=dt*.045;var ra=1-R.r/46;
+      if(ra<=0){rings.splice(z,1);continue}
+      ctx.strokeStyle="rgba("+R.c+","+(ra*.7).toFixed(3)+")";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(R.x,R.y,R.r,0,6.283);ctx.stroke();
+    }
+    // nodes: soft twinkle
+    for(var m=0;m<nodes.length;m++){
+      var N=nodes[m],tw=.55+.45*Math.sin(N.ph);
+      ctx.fillStyle="rgba("+N.c+","+(.5+.5*tw).toFixed(3)+")";
+      if(N.r>2.5){ctx.shadowColor="rgba("+N.c+",.8)";ctx.shadowBlur=10}
+      ctx.beginPath();ctx.arc(N.x,N.y,N.r,0,6.283);ctx.fill();ctx.shadowBlur=0;
+    }
+    if(running)raf=requestAnimationFrame(frame);
+  }
+  function start(){if(!running&&!reduce){running=true;last=0;raf=requestAnimationFrame(frame)}}
+  function stop(){running=false;cancelAnimationFrame(raf)}
+
+  size();
+  if(reduce){neighbours();frame(0);return}
+  window.addEventListener("resize",function(){size()},{passive:true});
+  host.parentNode.addEventListener("pointermove",function(e){var r=host.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top},{passive:true});
+  host.parentNode.addEventListener("pointerleave",function(){mouse.x=mouse.y=-1e4});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){es[0].isIntersecting&&!document.hidden?start():stop()}).observe(host);
+  }else start();
+  document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+})();
+</script>
+<script>
 (function(){
   "use strict";
   var $=TU.$,$$=TU.$$,reduce=TU.reduce,fine=TU.fine;
 
   /* works filter: programme chips + ULB select; map markers pick a ULB */
-  var works=$$(".wk"),wksNow=$("#wksNow"),wksEmpty=$("#wksEmpty"),ulbSel=$("#wksUlb");
+  var works=$$(".wk"),wksNow=$("#wksNow"),wksEmpty=$("#wksEmpty"),ulbSel=$("#wksUlb"),wksMore=$("#wksMore"),LIMIT=8,expanded=false;
   var fCat="all",fUlb="",tmTip=null; /* set by the map block below */
   var ulbName=function(k){var o=ulbSel.querySelector('option[value="'+k+'"]');return o?o.textContent.replace(/ \(\d+\)$/,""):""};
   var applyWorks=function(){
@@ -741,10 +869,20 @@
       w.classList.remove("is-enter");
       if(show){n++;void w.offsetWidth;w.style.animationDelay=(Math.min(n,8)*0.04)+"s";w.classList.add("is-enter")}
     });
+    /* page length: without a filter, only the first LIMIT works show until "Show all" */
+    var filtered=fCat!=="all"||!!fUlb,shown=0;
+    works.forEach(function(w){
+      var more=false;
+      if(!w.classList.contains("is-out")){shown++;more=!filtered&&!expanded&&shown>LIMIT}
+      w.classList.toggle("is-more",more);
+    });
+    wksMore.parentNode.hidden=filtered||n<=LIMIT;
+    wksMore.setAttribute("aria-expanded",String(expanded));
+    wksMore.firstChild.textContent=expanded?"Show fewer works":"Show all "+n+" works";
     wksEmpty.hidden=n>0;
     wksNow.innerHTML=fUlb
       ?"Showing <b>"+n+"</b> work"+(n===1?"":"s")+" in <b>"+ulbName(fUlb)+"</b>. <button type=\"button\" class=\"wkf__clear\">Show all ULBs</button>"
-      :"Showing "+(n===works.length?"all ":"")+"<b>"+n+"</b> works.";
+      :(!filtered&&!expanded&&n>LIMIT?"Showing <b>"+LIMIT+"</b> of <b>"+n+"</b> works.":"Showing "+(n===works.length?"all ":"")+"<b>"+n+"</b> works.");
     [].forEach.call(document.querySelectorAll(".tm__pin"),function(p){p.classList.toggle("is-sel",p.dataset.ulb===fUlb)});
     if(tmTip)tmTip();
   };
@@ -757,6 +895,11 @@
     });
   });
   ulbSel.addEventListener("change",function(){setUlb(ulbSel.value)});
+  wksMore.addEventListener("click",function(){
+    expanded=!expanded;applyWorks();
+    if(!expanded)$("#works").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  });
+  applyWorks(); /* start collapsed to the first LIMIT works */
   document.addEventListener("click",function(e){
     if(e.target.closest&&e.target.closest(".wkf__clear")){
       fCat="all";$$(".chips-f button").forEach(function(x,i){x.classList.toggle("is-on",!i);x.setAttribute("aria-pressed",String(!i))});
