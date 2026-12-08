@@ -54,6 +54,49 @@
 /* colour key in the TUFIDC logo palette (site tokens): navy, logo green, sky, sky-green, indigo, logo purple */
 .okey,.oc,.wing,#team{--k-board:var(--indigo-d);--k-admin:var(--accent-d);--k-cto:var(--sky);--k-cio:color-mix(in srgb,var(--sky) 55%,var(--accent-d));--k-proj:var(--indigo);--k-ext:var(--purple)}
 
+/* ---------- hero: calm glows (as on Projects) + a living organogram ---------- */
+.ph__bg--calm{background:
+  radial-gradient(60% 70% at 82% 40%,rgba(61,208,138,.16),transparent 65%),
+  radial-gradient(50% 60% at 70% 95%,rgba(76,195,242,.18),transparent 70%),
+  radial-gradient(45% 55% at 8% 0%,rgba(125,59,148,.28),transparent 70%),
+  linear-gradient(115deg,#1F2266 0%,#2E3191 62%,#25307F 100%)}
+.ph__bg--calm::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+/* gentle motion on the calm hero: glows drift, a soft light sweeps the dot grid, particles rise */
+.ph__bg--calm{overflow:hidden}
+.cg{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform;animation:cgDrift var(--t,22s) ease-in-out infinite alternate}
+.cg--1{width:520px;height:520px;right:4%;top:6%;background:rgba(61,208,138,.45);--t:24s}
+.cg--2{width:460px;height:460px;right:26%;bottom:-30%;background:rgba(76,195,242,.45);--t:19s;animation-delay:-6s}
+.cg--3{width:420px;height:420px;left:-6%;top:-28%;background:rgba(125,59,148,.55);--t:27s;animation-delay:-11s}
+@keyframes cgDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,30px) scale(1.12)}100%{transform:translate(40px,-25px) scale(.94)}}
+.csweep{position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(260px 220px at var(--mx,30%) 50%,#000,transparent 70%);mask-image:radial-gradient(260px 220px at var(--mx,30%) 50%,#000,transparent 70%);
+  opacity:.5;animation:cSweep 14s ease-in-out infinite alternate}
+@property --mx{syntax:"<percentage>";inherits:false;initial-value:30%}
+@keyframes cSweep{from{--mx:28%}to{--mx:96%}}
+@media (prefers-reduced-motion:reduce){.cg,.csweep{animation:none}}
+.ph__bg--calm::after{background:linear-gradient(92deg,rgba(31,34,102,.6),rgba(31,34,102,0) 55%)}
+.otree{position:absolute;z-index:0;top:50%;right:max(1.5rem,calc((100% - 1240px) / 2));width:min(42vw,560px);transform:translateY(-46%);pointer-events:none}
+.otree svg{display:block;width:100%;height:auto;overflow:visible}
+.ot__ln{fill:none;stroke:rgba(255,255,255,.26);stroke-width:1.6;stroke-linejoin:round}
+.ot__ln--s{stroke:rgba(255,255,255,.16);stroke-width:1.2}
+.ot__n{--c:#fff}
+.ot__n--admin{--c:#3DD08A}.ot__n--cto{--c:#4CC3F2}.ot__n--cio{--c:#45C9B5}.ot__n--proj{--c:#A9ADF5}.ot__n--ext{--c:#C99BE0}
+.ot__n rect{fill:rgba(255,255,255,.06);stroke:var(--c);stroke-opacity:.55;stroke-width:1.4;transition:fill .5s,stroke-opacity .5s}
+.ot__n text{fill:#fff;font:700 13px Mulish,sans-serif;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.ot__n--top text{font-family:Ubuntu,sans-serif;font-size:14px}
+.ot__n.hit rect{fill:color-mix(in srgb,var(--c) 32%,transparent);stroke-opacity:1}
+.ot__dot{fill:var(--c);opacity:.45;transition:opacity .5s}
+.ot__dot.hit{opacity:1}
+.ot__p{fill:#fff;filter:drop-shadow(0 0 5px var(--c))}
+.ot__ring{fill:none;stroke:var(--c);stroke-width:1.5}
+@media(max-width:1099px){.otree{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .anim-on .ot__ln{stroke-dasharray:1;animation:otDraw .55s var(--e-out) var(--d) backwards}
+  .anim-on .ot__n,.anim-on .ot__dot{transform-box:fill-box;transform-origin:center;animation:otIn .5s var(--e-spring) var(--d) backwards}
+}
+@keyframes otDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes otIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
 /* ---------- jump links under the page hero ---------- */
 .ph__jump{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
 .ph__jump a{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:.5rem 1.1rem;transition:.3s var(--e-out)}
@@ -82,7 +125,8 @@
 .oc__comm{grid-column:3;list-style:none;margin:0;padding:0 0 0 .9rem;border-left:2px dashed var(--ln);display:flex;flex-direction:column;gap:.4rem;align-self:end}
 .oc__comm li{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;font-size:.74rem;color:var(--ink-3);line-height:1.4}
 .oc__comm b{display:block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k-board)}
-.oc__wings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;width:min(760px,100%)}
+.oc__wings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(760px,100%)}
+@media(max-width:420px){.oc__wings li{padding-inline:.3rem}.oc__wing{padding:.8rem .5rem}.oc__wing b{font-size:.88rem;letter-spacing:.02em}}
 .oc__wings li{position:relative;padding:28px .7rem 0;display:flex}
 .oc__wings li::before{content:"";position:absolute;top:0;left:50%;right:0;border-top:2px solid var(--ln)}
 .oc__wings li:last-child::before{left:0;right:50%}
@@ -169,7 +213,7 @@
   .tb{margin-top:1rem}
   .p3__chips{grid-template-columns:1fr 1fr}
   .pw__row3{grid-template-columns:1fr}
-  .oc__wings{grid-template-columns:1fr 1fr}
+  .oc__wings{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wing__b{padding:1rem}
   .oc__board{padding:.8rem 1rem}
   .oc__md{padding:.9rem 1.2rem}
@@ -229,23 +273,17 @@
    ===================================================================== */
 @keyframes aUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes aPop{0%{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
-@keyframes aLeft{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @keyframes aRight{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes aDrawY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes aDrawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes aFade{from{opacity:0}to{opacity:1}}
-@keyframes aMarch{to{background-position:0 16px}}
-@keyframes aMarchX{to{background-position:16px 0}}
-@keyframes aPulse{0%{box-shadow:0 0 0 0 rgba(46,49,145,.45),var(--sh-2)}70%{box-shadow:0 0 0 16px rgba(46,49,145,0),var(--sh-2)}100%{box-shadow:0 0 0 0 rgba(46,49,145,0),var(--sh-2)}}
+@keyframes aPulse{0%{box-shadow:0 0 0 0 rgba(46,49,145,.45),var(--sh-2)}100%{box-shadow:0 0 0 18px rgba(46,49,145,0),var(--sh-2)}}
 @keyframes aSheen{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(320%) skewX(-18deg)}}
 @keyframes aSpin{to{transform:rotate(1turn)}}
-@keyframes aFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
 /* dashed connectors drawn with a gradient so the dashes can "march" */
-.oc__stem--dash{border:0;width:2px;background:repeating-linear-gradient(to bottom,var(--line-3) 0 6px,transparent 6px 10px) 0 0/2px 16px;animation:aMarch 1s linear infinite}
-.oc__md::after{border:0;height:2px;background:repeating-linear-gradient(to right,var(--line-3) 0 6px,transparent 6px 10px) 0 0/16px 2px;animation:aMarchX 1s linear infinite}
+.oc__stem--dash{border:0;width:2px;background:repeating-linear-gradient(to bottom,var(--line-3) 0 6px,transparent 6px 10px) 0 0/2px 16px}
+.oc__md::after{border:0;height:2px;background:repeating-linear-gradient(to right,var(--line-3) 0 6px,transparent 6px 10px) 0 0/16px 2px}
 .oc__comm{border-left:0;background:repeating-linear-gradient(to bottom,var(--line-3) 0 6px,transparent 6px 10px) 0 0/2px 16px no-repeat;background-size:2px 100%}
-.oc__md{animation:aPulse 3.2s var(--e-out) 2.4s infinite}
 
 /* sheen across wing headers and the wing buttons */
 .wing__h,.oc__wing{position:relative;overflow:hidden}
@@ -276,7 +314,6 @@
 .pc{position:relative;overflow:hidden}
 .pc::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g-line);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e-out)}
 .pc:hover::after{transform:scaleX(1)}
-.tlead__ph img{animation:aFloat 6s ease-in-out infinite}
 .tunit{transition:box-shadow .4s var(--e-out),border-color .4s}
 .tunit:hover{box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--sky) 40%,#fff)}
 
@@ -292,38 +329,24 @@
 @media(max-width:1000px){.oc__comm{background:none}}
 
 @media (prefers-reduced-motion:no-preference){
-  /* hidden only until the block plays; "backwards" fill so hover effects work afterwards */
-  .anim-on [data-anim]:not(.go){visibility:hidden}
-
-  /* ---- organogram top ---- */
-  .anim-on .oc.go .oc__board{animation:aPop .7s var(--e-out) backwards}
-  .anim-on .oc.go .oc__stem--1{transform-origin:top;animation:aDrawY .35s var(--e-out) .45s backwards,aMarch 1s linear .8s infinite}
-  .anim-on .oc.go .oc__md{animation:aPop .7s var(--e-out) .7s backwards,aPulse 3.2s var(--e-out) 2.4s infinite}
-  .anim-on .oc.go .oc__comm li{animation:aRight .6s var(--e-out) calc(1s + var(--i) * .12s) backwards}
-  .anim-on .oc.go .oc__stem--2{transform-origin:top;animation:aDrawY .35s var(--e-out) 1.15s backwards}
-  .anim-on .oc.go .oc__wings li::before{transform-origin:left;animation:aDrawX .45s var(--e-out) 1.45s backwards}
+  /* organogram top: one quick build, top to bottom (about 1.2s) */
+  .anim-on .oc:not(.go){visibility:hidden}
+  .anim-on .oc.go .oc__board{animation:aPop .55s var(--e-out) backwards}
+  .anim-on .oc.go .oc__stem--1{transform-origin:top;animation:aDrawY .25s var(--e-out) .25s backwards}
+  .anim-on .oc.go .oc__md{animation:aPop .55s var(--e-out) .35s backwards,aPulse 1.1s var(--e-out) .9s 1}
+  .anim-on .oc.go .oc__comm li{animation:aRight .5s var(--e-out) calc(.5s + var(--i) * .07s) backwards}
+  .anim-on .oc.go .oc__stem--2{transform-origin:top;animation:aDrawY .25s var(--e-out) .6s backwards}
+  .anim-on .oc.go .oc__wings li::before{transform-origin:left;animation:aDrawX .3s var(--e-out) .78s backwards}
   .anim-on .oc.go .oc__wings li:first-child::before{transform-origin:right}
-  .anim-on .oc.go .oc__wings li::after{transform-origin:top;animation:aDrawY .3s var(--e-out) 1.85s backwards}
-  .anim-on .oc.go .oc__wing{animation:aUp .6s var(--e-out) 2s backwards}
-  .anim-on .oc.go .oc__wing::after{animation:aSheen 1.1s var(--e-out) 2.6s}
+  .anim-on .oc.go .oc__wings li::after{transform-origin:top;animation:aDrawY .2s var(--e-out) 1s backwards}
+  .anim-on .oc.go .oc__wing{animation:aUp .45s var(--e-out) 1.05s backwards}
+  .anim-on .oc.go .oc__wing::after{animation:aSheen 1s var(--e-out) 1.4s}
 
-  /* ---- wing panels: header, then cards one after another, then their rows ---- */
-  .anim-on .wing.go{animation:aUp .7s var(--e-out) backwards}
-  .anim-on .wing.go .wing__h::after{animation:aSheen 1.2s var(--e-out) .35s}
-  .anim-on .wing.go .u{animation:aUp .6s var(--e-out) calc(.3s + var(--i) * .11s) backwards}
-  .anim-on .wing.go .u__list li{animation:aLeft .45s var(--e-out) calc(.6s + var(--i,0) * .11s + var(--j) * .05s) backwards}
-  .anim-on .wing.go .p1__apd{animation:aPop .6s var(--e-out) .6s backwards}
-  .anim-on .wing.go .p1 .tb::after{transform-origin:top;animation:aDrawY .3s var(--e-out) .95s backwards}
-  .anim-on .wing.go .tb__br{animation:aUp .55s var(--e-out) calc(1.1s + var(--i) * .1s) backwards}
-  .anim-on .wing.go .tb__br .u__list li{animation-delay:calc(1.4s + var(--i) * .1s + var(--j) * .05s)}
-  .anim-on .wing.go .p3__chips li{animation:aPop .5s var(--e-out) calc(.7s + var(--i) * .08s) backwards}
-
-  /* ---- team ---- */
-  .anim-on .tgrp.go .tgrp__h{animation:aLeft .5s var(--e-out) backwards}
-  .anim-on .tgrp.go .tgrp__h::after{animation:aDrawX .9s var(--e-out) .15s backwards}
-  .anim-on .tgrp.go .tlead{animation:aUp .7s var(--e-out) .15s backwards}
-  .anim-on .tgrp.go .tunit{animation:aFade .5s var(--e-out) calc(.1s + var(--i) * .12s) backwards}
-  .anim-on .tgrp.go .pc{animation:aPop .55s var(--e-out) calc(.2s + var(--i) * .06s) backwards}
+  /* wings and team: each card fades up as it scrolls in (classes set by the page script) */
+  .anim-on .ri{opacity:0;transform:translateY(18px)}
+  .anim-on .ri.ri--in{opacity:1;transform:none;transition:opacity .5s var(--e-out) var(--rd,0s),transform .6s var(--e-out) var(--rd,0s)}
+  .anim-on .tgrp__h.ri--in::after{animation:aDrawX .8s var(--e-out) calc(var(--rd,0s) + .1s) backwards}
+  .anim-on .wing__h.ri--in::after{animation:aSheen 1.1s var(--e-out) calc(var(--rd,0s) + .25s)}
 }
 </style>
 </head>
@@ -384,16 +407,8 @@
 
 <main id="main">
 <section class="ph">
-  <div class="ph__bg" aria-hidden="true">
-    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-      <g class="ph__drift" fill="none" stroke="#8FB6E8" stroke-opacity=".28" stroke-width="1.5">
-        <path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/>
-        <path d="M-40 450C200 440 340 400 530 390s330 20 520-20 340-80 470-90"/>
-      </g>
-      <g class="ph__flow" fill="none" stroke="#3DD08A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 22"><path d="M-40 380C180 360 300 300 470 300s250 60 420 34 300-130 600-160"/></g>
-      <g fill="#171A4A" fill-opacity=".5"><rect x="1176" y="330" width="48" height="190"/><rect x="1236" y="370" width="60" height="150"/><rect x="1310" y="300" width="42" height="220"/><rect x="1366" y="350" width="62" height="170"/></g>
-    </svg>
-  </div>
+  <div class="ph__bg ph__bg--calm" aria-hidden="true"><span class="cg cg--1"></span><span class="cg cg--2"></span><span class="cg cg--3"></span><span class="csweep"></span></div>
+  <div class="otree" aria-hidden="true"><svg viewBox="0 0 660 420" width="660" height="420"><g class="ot__links"><path class="ot__ln" data-to="md" data-from="board" style="--d:0.43s" d="M330 53V95" pathLength="1"/><path class="ot__ln" data-to="admin" data-from="md" style="--d:0.71s" d="M330 129V160H150V191" pathLength="1"/><path class="ot__ln" data-to="proj" data-from="md" style="--d:0.71s" d="M330 129V160H480V191" pathLength="1"/><path class="ot__ln" data-to="a1" data-from="admin" style="--d:0.99s" d="M150 221V254H62V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a1d0" data-from="a1" style="--d:1.05s" d="M62 314V343H44V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a1d1" data-from="a1" style="--d:1.05s" d="M62 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a1d2" data-from="a1" style="--d:1.05s" d="M62 314V343H80V372" pathLength="1"/><path class="ot__ln" data-to="a2" data-from="admin" style="--d:0.99s" d="M150 221V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a2d0" data-from="a2" style="--d:1.05s" d="M150 314V343H132V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a2d1" data-from="a2" style="--d:1.05s" d="M150 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a2d2" data-from="a2" style="--d:1.05s" d="M150 314V343H168V372" pathLength="1"/><path class="ot__ln" data-to="a3" data-from="admin" style="--d:0.99s" d="M150 221V254H238V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a3d0" data-from="a3" style="--d:1.05s" d="M238 314V343H220V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a3d1" data-from="a3" style="--d:1.05s" d="M238 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="a3d2" data-from="a3" style="--d:1.05s" d="M238 314V343H256V372" pathLength="1"/><path class="ot__ln" data-to="p1" data-from="proj" style="--d:0.99s" d="M480 221V254H372V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p1d0" data-from="p1" style="--d:1.05s" d="M372 314V343H354V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p1d1" data-from="p1" style="--d:1.05s" d="M372 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p1d2" data-from="p1" style="--d:1.05s" d="M372 314V343H390V372" pathLength="1"/><path class="ot__ln" data-to="p2" data-from="proj" style="--d:0.99s" d="M480 221V254H444V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p2d0" data-from="p2" style="--d:1.05s" d="M444 314V343H426V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p2d1" data-from="p2" style="--d:1.05s" d="M444 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p2d2" data-from="p2" style="--d:1.05s" d="M444 314V343H462V372" pathLength="1"/><path class="ot__ln" data-to="p3" data-from="proj" style="--d:0.99s" d="M480 221V254H516V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p3d0" data-from="p3" style="--d:1.05s" d="M516 314V343H498V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p3d1" data-from="p3" style="--d:1.05s" d="M516 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p3d2" data-from="p3" style="--d:1.05s" d="M516 314V343H534V372" pathLength="1"/><path class="ot__ln" data-to="p4" data-from="proj" style="--d:0.99s" d="M480 221V254H588V286" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p4d0" data-from="p4" style="--d:1.05s" d="M588 314V343H570V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p4d1" data-from="p4" style="--d:1.05s" d="M588 314V372" pathLength="1"/><path class="ot__ln ot__ln--s" data-to="p4d2" data-from="p4" style="--d:1.05s" d="M588 314V343H606V372" pathLength="1"/></g><g class="ot__nodes"><g class="ot__n ot__n--top" data-id="board" style="--d:0.10s"><rect x="245" y="19" width="170" height="34" rx="17"/><text x="330" y="36">Board of Directors</text></g><g class="ot__n ot__n--top" data-id="md" style="--d:0.38s"><rect x="255" y="95" width="150" height="34" rx="17"/><text x="330" y="112">VC &amp; MD</text></g><g class="ot__n ot__n--admin" data-id="admin" style="--d:0.66s"><rect x="82" y="191" width="136" height="30" rx="15"/><text x="150" y="206">Admin Wing</text></g><g class="ot__n ot__n--proj" data-id="proj" style="--d:0.66s"><rect x="407" y="191" width="146" height="30" rx="15"/><text x="480" y="206">Projects Wing</text></g><g class="ot__n ot__n--admin" data-id="a1" style="--d:0.94s"><rect x="26" y="286" width="72" height="28" rx="14"/><text x="62" y="300">CEO</text></g><g class="ot__n ot__n--cto" data-id="a2" style="--d:0.94s"><rect x="114" y="286" width="72" height="28" rx="14"/><text x="150" y="300">CTO</text></g><g class="ot__n ot__n--cio" data-id="a3" style="--d:0.94s"><rect x="202" y="286" width="72" height="28" rx="14"/><text x="238" y="300">CIO</text></g><g class="ot__n ot__n--ext" data-id="p1" style="--d:0.94s"><rect x="339" y="286" width="66" height="28" rx="14"/><text x="372" y="300">KfW</text></g><g class="ot__n ot__n--proj" data-id="p2" style="--d:0.94s"><rect x="411" y="286" width="66" height="28" rx="14"/><text x="444" y="300">WB</text></g><g class="ot__n ot__n--proj" data-id="p3" style="--d:0.94s"><rect x="483" y="286" width="66" height="28" rx="14"/><text x="516" y="300">Pool</text></g><g class="ot__n ot__n--proj" data-id="p4" style="--d:0.94s"><rect x="555" y="286" width="66" height="28" rx="14"/><text x="588" y="300">EAPs</text></g><circle class="ot__dot ot__n--admin" data-id="a1d0" cx="44" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--admin" data-id="a1d1" cx="62" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--admin" data-id="a1d2" cx="80" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--cto" data-id="a2d0" cx="132" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--cto" data-id="a2d1" cx="150" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--cto" data-id="a2d2" cx="168" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--cio" data-id="a3d0" cx="220" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--cio" data-id="a3d1" cx="238" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--cio" data-id="a3d2" cx="256" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--ext" data-id="p1d0" cx="354" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--ext" data-id="p1d1" cx="372" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--ext" data-id="p1d2" cx="390" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--proj" data-id="p2d0" cx="426" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--proj" data-id="p2d1" cx="444" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--proj" data-id="p2d2" cx="462" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--proj" data-id="p3d0" cx="498" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--proj" data-id="p3d1" cx="516" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--proj" data-id="p3d2" cx="534" cy="378" r="5" style="--d:1.32s"/><circle class="ot__dot ot__n--proj" data-id="p4d0" cx="570" cy="378" r="5" style="--d:1.20s"/><circle class="ot__dot ot__n--proj" data-id="p4d1" cx="588" cy="378" r="5" style="--d:1.26s"/><circle class="ot__dot ot__n--proj" data-id="p4d2" cx="606" cy="378" r="5" style="--d:1.32s"/></g><g class="ot__pulses"></g></svg></div>
   <div class="wrap ph__in">
     <nav class="crumb rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#about">About Us</a><span aria-hidden="true">/</span><span aria-current="page">Organogram &amp; Team</span></nav>
     <p class="eyebrow rv">About Us</p>
@@ -525,24 +540,102 @@
 
 <script src="assets/site.js"></script>
 <script>
-/* Organogram & Team: play each [data-anim] block once it scrolls into view,
-   and highlight the team jump chip for the group on screen. */
+/* Organogram & Team motion. 1) the organogram top builds once when it scrolls in;
+   2) wing and team cards fade up as they enter, staggered within each batch;
+   3) the hero tree sends light pulses from the Board down to the teams;
+   4) the team jump chip for the group on screen is highlighted. */
 (function(){
   "use strict";
-  var $$=TU.$$,blocks=$$("[data-anim]");
-  if(TU.reduce||!("IntersectionObserver" in window)){blocks.forEach(function(b){b.classList.add("go")});return}
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("go");io.unobserve(e.target)}});
-  },{threshold:.06,rootMargin:"0px 0px -6% 0px"});
-  blocks.forEach(function(b){io.observe(b)});
-  var chips=$$(".tjump a");
-  var gio=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      chips.forEach(function(c){c.classList.toggle("is-on",c.dataset.g===e.target.id)});
-    });
-  },{rootMargin:"-40% 0px -55% 0px"});
-  $$(".tgrp[id]").forEach(function(g){gio.observe(g)});
+  var $=TU.$,$$=TU.$$,reduce=TU.reduce,hasIO="IntersectionObserver" in window;
+
+  /* 1. organogram top */
+  var oc=$(".oc");
+  if(oc){
+    if(reduce||!hasIO)oc.classList.add("go");
+    else{var oio=new IntersectionObserver(function(es){if(es[0].isIntersecting){oc.classList.add("go");oio.disconnect()}},{threshold:.15});oio.observe(oc)}
+  }
+
+  /* 2. card reveal: outermost matches only, so nested parts move with their card */
+  if(!reduce&&hasIO){
+    var sel=".wing__h,.wing .u:not(.p1),.p1>.u__h,.p1>.u__sub,.p1__apd,.tb__br,.tgrp__h,.tgrp>.tlead,.tunit__h,.pc";
+    var items=$$(sel).filter(function(el){var p=el.parentElement;return !p||!p.closest(sel)});
+    items.forEach(function(el){el.classList.add("ri")});
+    var rio=new IntersectionObserver(function(es){
+      var n=0;
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target;rio.unobserve(el);
+        var d=Math.min(n++*.05,.5);
+        el.style.setProperty("--rd",d+"s");el.classList.add("ri--in");
+        /* hand control back to the card's own hover transitions once it has arrived */
+        setTimeout(function(){el.classList.remove("ri","ri--in");el.style.removeProperty("--rd")},(d+.7)*1000+900);
+      });
+    },{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+    items.forEach(function(el){rio.observe(el)});
+  }
+
+  /* 3. hero tree pulses */
+  var tree=$(".otree svg");
+  if(tree&&!reduce){
+    var NS="http://www.w3.org/2000/svg",pg=tree.querySelector(".ot__pulses"),
+        linkTo={},node={},leaves=[],pulses=[],rings=[],running=false,raf=0,last=0,spawnT=600;
+    [].forEach.call(tree.querySelectorAll(".ot__ln"),function(p){linkTo[p.getAttribute("data-to")]=p});
+    [].forEach.call(tree.querySelectorAll("[data-id]"),function(n){node[n.getAttribute("data-id")]=n;if(n.tagName==="circle")leaves.push(n)});
+    var colour=function(el){return getComputedStyle(el).getPropertyValue("--c")||"#fff"};
+    var route=function(id){var r=[];while(linkTo[id]){r.unshift(linkTo[id]);id=linkTo[id].getAttribute("data-from")}return r};
+    var spawn=function(){
+      var leaf=leaves[(Math.random()*leaves.length)|0],segs=route(leaf.getAttribute("data-id")),lens=[],tot=0;
+      segs.forEach(function(p){var l=p.getTotalLength();lens.push(l);tot+=l});
+      var c=document.createElementNS(NS,"circle");c.setAttribute("r","3.6");c.setAttribute("class","ot__p");
+      var col=colour(leaf);c.style.setProperty("--c",col);pg.appendChild(c);
+      pulses.push({el:c,segs:segs,lens:lens,tot:tot,pos:0,seg:-1,leaf:leaf,col:col});
+    };
+    var hit=function(el){if(!el)return;el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},700)};
+    var frame=function(ts){
+      var dt=Math.min(50,ts-(last||ts));last=ts;
+      spawnT+=dt;if(spawnT>1100&&pulses.length<4){spawnT=0;spawn()}
+      for(var i=pulses.length-1;i>=0;i--){
+        var P=pulses[i];P.pos+=dt*.16;
+        if(P.pos>=P.tot){
+          hit(P.leaf);pg.removeChild(P.el);pulses.splice(i,1);
+          var bb=P.leaf.getBBox(),rg=document.createElementNS(NS,"circle");
+          rg.setAttribute("class","ot__ring");rg.setAttribute("cx",bb.x+bb.width/2);rg.setAttribute("cy",bb.y+bb.height/2);
+          rg.style.setProperty("--c",P.col);pg.appendChild(rg);rings.push({el:rg,r:5});
+          continue;
+        }
+        var acc=0,k=0;while(k<P.lens.length-1&&P.pos>acc+P.lens[k]){acc+=P.lens[k];k++}
+        if(k!==P.seg){P.seg=k;hit(node[P.segs[k].getAttribute("data-from")])}
+        var pt=P.segs[k].getPointAtLength(P.pos-acc);P.el.setAttribute("cx",pt.x);P.el.setAttribute("cy",pt.y);
+      }
+      for(var j=rings.length-1;j>=0;j--){
+        var R=rings[j];R.r+=dt*.03;var o=1-(R.r-5)/14;
+        if(o<=0){pg.removeChild(R.el);rings.splice(j,1);continue}
+        R.el.setAttribute("r",R.r.toFixed(1));R.el.setAttribute("stroke-opacity",o.toFixed(2));
+      }
+      if(running)raf=requestAnimationFrame(frame);
+    };
+    var start=function(){if(!running){running=true;last=0;raf=requestAnimationFrame(frame)}};
+    var stop=function(){running=false;cancelAnimationFrame(raf)};
+    var host=$(".ph"),visible=true;
+    /* first pulse after the tree has drawn itself */
+    setTimeout(function(){
+      if(hasIO)new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible&&!document.hidden?start():stop()}).observe(host);
+      else start();
+      document.addEventListener("visibilitychange",function(){document.hidden||!visible?stop():start()});
+    },1500);
+  }
+
+  /* 4. team jump chips */
+  if(hasIO){
+    var chips=$$(".tjump a");
+    var gio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        chips.forEach(function(c){c.classList.toggle("is-on",c.dataset.g===e.target.id)});
+      });
+    },{rootMargin:"-40% 0px -55% 0px"});
+    $$(".tgrp[id]").forEach(function(g){gio.observe(g)});
+  }
 })();
 </script>
 </body>

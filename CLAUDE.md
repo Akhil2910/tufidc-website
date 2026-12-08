@@ -75,8 +75,11 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
   "Organogram of TUFIDC v18.pdf" (Organisational Architecture, Version A):
   Board → VC&MD (+ 3 committees) → Admin Wing (A1–A6) and Projects Wing (P1–P7),
   coloured in the logo palette (`--k-*` vars in the page style map to site tokens).
-  Each `[data-anim]` block animates once on scroll (`.go`); hidden start states only
-  apply under `.anim-on` + `prefers-reduced-motion:no-preference`.
+  Motion (reworked Dec 2026, client found the old one slow and busy): the hero has the calm
+  glows plus a "living organogram" SVG tree (`.otree`, hidden below 1100px) that draws itself and
+  sends pulses from the Board down to the teams; the organogram top (`.oc`) builds once in ~1.2s;
+  wing and team cards fade up as they enter (`.ri` → `.ri--in`, removed afterwards so hover works).
+  No endless loops. Hidden start states only apply under `.anim-on` + `prefers-reduced-motion:no-preference`.
   Our Team lists the 53 staff from the employee list as on 24.10.2026, grouped
   as in that list; initials avatars, no photos or personal contact details.
 

@@ -84,9 +84,11 @@ html{scroll-padding-top:172px}
 .brand__div{width:1px;height:70px;background:var(--line-3);flex:none}
 .brand__logo{height:86px;width:auto;flex:none}
 .brand__name{display:block;font-family:Ubuntu,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.02em;color:var(--indigo)}
-.brand__sub{display:block;font-family:Ubuntu,sans-serif;font-size:1.05rem;font-weight:700;color:var(--indigo);flex:none;line-height:1.35;padding-left:1.1rem;border-left:1px solid var(--line-3)}
+.brand__sub{display:block;font-family:Ubuntu,sans-serif;font-size:1.05rem;font-weight:700;color:var(--accent);flex:none;line-height:1.35;padding-left:1.1rem;border-left:1px solid var(--line-3)}
 .brand__sub>span{display:block;white-space:nowrap}
-.brand__sub>span+span{color:var(--ink-2)}
+/* logo colours: one sweep across the name, magenta → purple → indigo → sky → green (logo swoosh + wordmark);
+   the gradient spans the longer first line, so the second line ends in blue */
+.brand__sub{background-origin:content-box;text-transform:uppercase;letter-spacing:.045em;font-size:.95rem;line-height:1.45;color:var(--indigo);background-image:linear-gradient(90deg,var(--magenta) 0%,var(--purple) 26%,var(--indigo) 52%,var(--sky) 78%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hdr__right{display:flex;align-items:center;gap:1.2rem;flex:none}
 .hdr__rising{height:96px;width:auto;flex:none}
 .hdr__div{width:1px;height:70px;background:var(--line-3);flex:none}
@@ -163,7 +165,7 @@ html{scroll-padding-top:172px}
 .ft__nium img{height:26px;width:auto;display:block;background:#fff;border-radius:5px;padding:3px 6px;box-sizing:content-box}
 /* keep clear of the fixed back-to-top button */
 @media(min-width:641px){.ft__nium{margin-right:4.2rem}}
-@media(max-width:640px){.ft__bar{padding-bottom:5rem}}
+@media(max-width:640px){.ft__bar{padding-bottom:5rem}.ft__nium{gap:.75rem}.ft__nium span{white-space:normal;max-width:10em;padding-right:.75rem}}
 @media(max-width:1200px){.ft__in{grid-template-columns:repeat(3,1fr)}.ft__brand{grid-column:1/-1}}
 @media(max-width:1000px){.ft__in{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ft__in{grid-template-columns:1fr}.ft__bar{flex-direction:column;align-items:flex-start}.ft__by{text-align:left}.ft__nium span{text-align:left}}
