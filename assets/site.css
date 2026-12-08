@@ -160,6 +160,10 @@ html{scroll-padding-top:172px}
 .ft__by{text-align:right}
 .ft__by b,.ft__by a{color:var(--accent-l);font-weight:700}
 .ft__by a:hover{text-decoration:underline}
+.ft__nium{display:inline-flex;align-items:center;vertical-align:middle;background:#fff;border-radius:8px;padding:.3rem .55rem;margin:0 .3rem;transition:transform .35s var(--e-out),box-shadow .35s}
+.ft__nium:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.ft__nium img{height:40px;width:auto;display:block}
+@media (prefers-reduced-motion:reduce){.ft__nium{transition:none}.ft__nium:hover{transform:none}}
 @media(max-width:1200px){.ft__in{grid-template-columns:repeat(3,1fr)}.ft__brand{grid-column:1/-1}}
 @media(max-width:1000px){.ft__in{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ft__in{grid-template-columns:1fr}.ft__bar{flex-direction:column}.ft__by{text-align:left}}

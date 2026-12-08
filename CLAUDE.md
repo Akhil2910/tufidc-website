@@ -126,7 +126,8 @@ They come from the live TUFIDC site and are what officers will check:
 - RTI: designated officers table (Appellate Authority Dr. T. K. Sreedevi, PIO
   Sri K. Phalgun Kumar, APIO Sri V. V. Arun Kumar; all 040-23435519), restored at the
   client's request (Dec 2026), beside the RTI Handbook and RTI Act PDFs in `assets/docs/`.
-- Footer credit: "Designed & developed by NIUM", linked to https://nium.org.in/
+- Footer credit: "Designed & developed by" + the NIUM logo (`assets/nium-logo.png`, on a
+  white chip `.ft__nium`), linked to https://nium.org.in/
 
 Use ₹ notation throughout.
 
