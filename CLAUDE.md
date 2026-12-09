@@ -102,7 +102,11 @@ Section CSS stays next to its section. Don't hoist page-specific CSS into
 
 ## Accessibility (required — this is a government site)
 
-- Skip link (the A / A+ / A++ text-size bar was removed at the client's request)
+- Skip link
+- Text size: A / A+ / A++ buttons (`.fsz`) at the right of the menu band, added back at the
+  client's request (Dec 2026). They set `html[data-fs]` (125% / 137.5%, smaller steps under 420px),
+  saved in localStorage `tu-fs` and applied by a head script before first paint. The logo band and
+  menu band use px sizes so they don't grow; everything else is rem and scales.
 - No contrast themes: the C1/C2/C3 switcher was removed at the client's
   request (Dec 2026). Don't add it back unless asked.
 - Small green text on light surfaces uses `--accent-d`, never `--accent`

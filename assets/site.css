@@ -8,6 +8,11 @@
 *{box-sizing:border-box}
 /* base size: 18px (was 16px). Most type and spacing is in rem, so the whole site scales up with it. */
 html{scroll-behavior:smooth;font-size:112.5%}
+/* text size (A / A+ / A++ in the menu band): everything is in rem, so it all scales */
+html[data-fs="1"]{font-size:125%}
+html[data-fs="2"]{font-size:137.5%}
+@media(max-width:420px){html[data-fs="1"]{font-size:118%}html[data-fs="2"]{font-size:123%}}
+/* the logo band and the menu band keep their size (px) so nothing collides; the page content scales */
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Mulish,system-ui,sans-serif;font-size:calc(1rem * var(--fs));line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,h4{font-family:Ubuntu,system-ui,sans-serif;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:700}
 p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
@@ -88,15 +93,15 @@ html{scroll-padding-top:172px}
 .brand__sub>span{display:block;white-space:nowrap}
 /* logo colours: one sweep across the name, magenta → purple → indigo → sky → green (logo swoosh + wordmark);
    the gradient spans the longer first line, so the second line ends in blue */
-.brand__sub{background-origin:content-box;text-transform:uppercase;letter-spacing:.045em;font-size:.95rem;line-height:1.45;color:var(--indigo);background-image:linear-gradient(90deg,var(--magenta) 0%,var(--purple) 26%,var(--indigo) 52%,var(--sky) 78%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand__sub{background-origin:content-box;text-transform:uppercase;letter-spacing:.045em;font-size:17px;line-height:1.45;color:var(--indigo);background-image:linear-gradient(90deg,var(--magenta) 0%,var(--purple) 26%,var(--indigo) 52%,var(--sky) 78%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hdr__right{display:flex;align-items:center;gap:1.2rem;flex:none}
 .hdr__rising{height:96px;width:auto;flex:none}
 .hdr__div{width:1px;height:70px;background:var(--line-3);flex:none}
 .cm{display:flex;align-items:center;gap:.85rem;margin:0}
 .cm__ph{width:100px;height:100px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#fff;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--accent),var(--sh-2);flex:none}
 .cm__txt{display:flex;flex-direction:column;line-height:1.3}
-.cm__txt strong{font-family:Ubuntu,sans-serif;font-size:.95rem;font-weight:700;color:var(--indigo)}
-.cm__txt span{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d)}
+.cm__txt strong{font-family:Ubuntu,sans-serif;font-size:17px;font-weight:700;color:var(--indigo)}
+.cm__txt span{font-size:12.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-d)}
 @media(max-width:1279px){.brand__sub{display:none}}
 @media(max-width:860px){.cm__txt{display:none}.hdr__in{min-height:92px}.brand__emblem{width:60px;height:60px}.brand__logo{height:54px}.hdr__rising{height:62px}.cm__ph{width:66px;height:66px}}
 @media(max-width:560px){.hdr__rising,.hdr__div{display:none}.brand__emblem{width:46px;height:46px}.brand__logo{height:40px}.brand{gap:.6rem}.brand__div{height:38px}.hdr__in{gap:.7rem;min-height:76px;padding-block:.6rem}.cm__ph{width:54px;height:54px}}
@@ -106,13 +111,20 @@ html{scroll-padding-top:172px}
 .navbar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--g-line);opacity:.9}
 .navbar__in{display:flex;align-items:center;min-height:64px}
 .nav{display:flex;align-items:center;gap:.1rem;width:100%}
-.nav>a,.drop>button{display:inline-flex;align-items:center;gap:.35rem;padding:.65rem 1.05rem;font-size:.95rem;font-weight:600;color:#D9DBF4;text-decoration:none;border-radius:10px;background:none;border:0;font-family:inherit;cursor:pointer;position:relative;white-space:nowrap;transition:color .25s}
+.nav>a,.drop>button{display:inline-flex;align-items:center;gap:6px;padding:12px 19px;font-size:17px;font-weight:600;color:#D9DBF4;text-decoration:none;border-radius:10px;background:none;border:0;font-family:inherit;cursor:pointer;position:relative;white-space:nowrap;transition:color .25s}
 .nav>a:hover,.drop>button:hover,.nav>a.is-active,.drop>button.is-active{color:#fff}
-.nav>a::after{content:"";position:absolute;left:1.05rem;right:1.05rem;bottom:.3rem;height:2px;border-radius:2px;background:var(--accent-l);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e-out)}
+.nav>a::after{content:"";position:absolute;left:19px;right:19px;bottom:5px;height:2px;border-radius:2px;background:var(--accent-l);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--e-out)}
 .nav>a:hover::after,.nav>a.is-active::after{transform:scaleX(1)}
-.nav>a.nav__btn{background:var(--accent-d);color:#fff;margin-left:auto;padding:.65rem 1.5rem;font-size:.9rem;border-radius:100px}
+.nav>a.nav__btn{background:var(--accent-d);color:#fff;margin-left:auto;padding:12px 27px;font-size:16px;border-radius:100px}
 .nav>a.nav__btn:hover{background:var(--accent)}
 .nav>a.nav__btn::after{display:none}
+/* text-size buttons, right of the menu */
+.fsz{display:flex;align-items:center;gap:2px;margin-left:1rem;padding:3px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);flex:none}
+.fsz button{min-width:2.15em;height:2.15em;padding:0 .45em;border:0;border-radius:100px;background:none;color:#D9DBF4;font:700 13px/1 Ubuntu,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.fsz button:nth-child(2){font-size:15px}.fsz button:nth-child(3){font-size:17px}
+.fsz button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.fsz button[aria-pressed="true"]{background:#fff;color:var(--indigo)}
+.fsz button:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px}
 .drop{position:relative}
 .drop__menu{position:absolute;top:calc(100% + .5rem);left:0;min-width:215px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-3);padding:.4rem;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s var(--e-out)}
 .drop:hover .drop__menu,.drop:focus-within .drop__menu,.drop__menu.is-open{opacity:1;visibility:visible;transform:none}
@@ -127,6 +139,7 @@ html{scroll-padding-top:172px}
 .burger[aria-expanded="true"] .burger__bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 @media(max-width:1040px){
   .burger{display:flex}
+  .fsz{margin-left:auto}
   .navbar__in{min-height:56px}
   .nav{position:absolute;top:100%;left:0;right:0;width:auto;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.7rem 1.5rem 1.3rem;display:none;box-shadow:var(--sh-2)}
   .nav.is-open{display:flex;animation:paneIn .35s var(--e-out) both}

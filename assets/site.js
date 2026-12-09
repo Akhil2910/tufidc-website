@@ -138,5 +138,15 @@
   };
 
   /* expose helpers for page scripts */
+  /* text size: A / A+ / A++ in the menu band; remembered across pages */
+  var root=document.documentElement,fsb=$$(".fsz button");
+  var fsSet=function(n,save){
+    if(n==="0")root.removeAttribute("data-fs");else root.setAttribute("data-fs",n);
+    fsb.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-fs")===n?"true":"false")});
+    if(save){try{localStorage.setItem("tu-fs",n)}catch(e){}}
+  };
+  fsSet(root.getAttribute("data-fs")||"0",false);
+  fsb.forEach(function(b){b.addEventListener("click",function(){fsSet(b.getAttribute("data-fs"),true)})});
+
   window.TU={$:$,$$:$$,reduce:reduce,fine:fine,zoomTiles:zoomTiles};
 })();
