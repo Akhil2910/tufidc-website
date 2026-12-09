@@ -3,7 +3,7 @@
 Revamp of the TUFIDC site (Telangana Urban Finance & Infrastructure
 Development Corporation Ltd.), built for NIUM.
 
-Four pages — `index.html`, `projects.html`, `gallery.html`, `organisation.html` — sharing
+Five pages — `index.html`, `projects.html`, `gallery.html`, `organisation.html`, `notices.html` — sharing
 `assets/site.css` and `assets/site.js`, with images in `assets/`. No build
 step, no dependencies, no framework. Serve the folder (`python3 -m http.server`)
 and it runs. Only Google Fonts (Ubuntu + Mulish) load from outside.
@@ -39,7 +39,7 @@ them there, never inline.
 | `--green` | `#03A65A` | same as `--accent`, used in gradients |
 | `--g-line` | magenta → purple → indigo → sky → green | thin rules, progress bar |
 | `--paper` / `-2` / `-3` | `#fff` / `#F6F7FC` / `#EDEFF9` | page and section bands |
-| `--ink` / `-2` / `-3` / `-4` | `#0A0C2B` → `#9AA0BC` | text scale |
+| `--ink` / `-2` / `-3` / `-4` | `#0A0C2B` → `#9AA0BC` | text scale; `-3` (`#5F6487`) is the lightest for text (≥4.5:1 on all paper bands), `-4` only for lines and decoration |
 | `--line` / `-2` / `-3` | `rgba(45,48,143,.13/.07/.22)` | hairline borders |
 | `--r` / `--r-lg` | `14px` / `22px` | radii |
 | `--sh-1..3` | low-alpha indigo | shadows |
@@ -83,8 +83,15 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
   Our Team lists the 53 staff from the employee list as on 24.10.2026, grouped
   as in that list; initials avatars, no photos or personal contact details.
 
-**The header (logo band `.hdr` + nav band `.navbar`, wrapped in `.mast`) and footer markup is repeated in all four pages.**
-Change it in all four together. The footer's Useful Links column has CDMA pointing to
+- `notices.html` — Tenders & Notifications (moved off the home page at the client's request, Dec 2026;
+  "Tenders" in the menu, "Tenders & Notices" in the footer). Tabbed board: Tenders · Notifications ·
+  G.O.s & Circulars; `notices.html#tenders|#notifications|#orders` opens a tab. Empty until TUFIDC sends
+  items: add `<li class="nb__i">` rows as in the comment inside each list (counts update themselves).
+  All lists stay in the HTML (the script hides inactive tabs), so search engines and no-JS visitors see
+  everything. No admin console: the client decided against one (Dec 2026); content is edited in the HTML.
+
+**The header (logo band `.hdr` + nav band `.navbar`, wrapped in `.mast`) and footer markup is repeated in all five pages.**
+Change it in all five together. The footer's Useful Links column has CDMA pointing to
 https://emunicipal.telangana.gov.in/ (client's request). On the sub-pages, home-page anchors are
 written as `index.html#section`.
 
@@ -194,7 +201,7 @@ canonical, `og:url` and `og:image` URLs absolute.
 
 ## Gallery photos
 
-All photos are in `assets/gallery/<id>.jpg` (max 1600px wide, JPEG ~70–75%),
+All photos are in `assets/gallery/<id>.webp` (max 1600px wide, WebP ~78%; converted from the JPEGs, Dec 2026, which halved the folder to 2.4 MB),
 taken from the photos the client sent and the reference gallery at
 bluehaven-gov-site.lovable.app/gallery, which was imported in full (Dec 2026).
 The gallery page has 26 tiles in the source's order: Town Projects 5, AMRUT 5,

@@ -4,7 +4,7 @@
 /* ---- tokens, base type, buttons, cards, reveal ---- */
 /* Design plan: TUFIDC logo palette (indigo + logo green, sky/purple/magenta swoosh), matte finish —
    paper tints, hairline indigo borders, diffuse low-alpha shadows, grain overlay, no gloss. */
-:root{--indigo:#2E3191;--indigo-d:#1F2266;--indigo-l:#4B50B8;--accent:#03A65A;--accent-d:#037F45;--accent-l:#3DD08A;--magenta:#C8288A;--purple:#7D3B94;--sky:#0A7CC0;--sky-l:#4CC3F2;--green:#03A65A;--green-l:#3DD08A;--paper:#fff;--paper-2:#F6F7FC;--paper-3:#EDEFF9;--paper-warm:#FBFAF7;--ink:#0A0C2B;--ink-2:#3D4166;--ink-3:#6C7192;--ink-4:#9AA0BC;--line:rgba(46,49,145,.13);--line-2:rgba(46,49,145,.07);--line-3:rgba(46,49,145,.22);--tint:rgba(46,49,145,.04);--g-brand:linear-gradient(115deg,var(--indigo) 0%,var(--sky) 48%,var(--green) 100%);--g-line:linear-gradient(90deg,var(--magenta),var(--purple),var(--indigo),var(--sky),var(--green));--sh-1:0 1px 2px rgba(10,12,43,.04),0 2px 8px rgba(46,49,145,.05);--sh-2:0 2px 4px rgba(10,12,43,.03),0 10px 28px rgba(46,49,145,.08);--sh-3:0 4px 10px rgba(10,12,43,.04),0 24px 60px rgba(46,49,145,.13);--e-out:cubic-bezier(.22,1,.36,1);--e-spring:cubic-bezier(.34,1.56,.64,1);--r:14px;--r-lg:22px;--shell:min(1300px,100% - 5rem);--fs:1}
+:root{--indigo:#2E3191;--indigo-d:#1F2266;--indigo-l:#4B50B8;--accent:#03A65A;--accent-d:#037F45;--accent-l:#3DD08A;--magenta:#C8288A;--purple:#7D3B94;--sky:#0A7CC0;--sky-l:#4CC3F2;--green:#03A65A;--green-l:#3DD08A;--paper:#fff;--paper-2:#F6F7FC;--paper-3:#EDEFF9;--paper-warm:#FBFAF7;--ink:#0A0C2B;--ink-2:#3D4166;--ink-3:#5F6487;--ink-4:#9AA0BC;--line:rgba(46,49,145,.13);--line-2:rgba(46,49,145,.07);--line-3:rgba(46,49,145,.22);--tint:rgba(46,49,145,.04);--g-brand:linear-gradient(115deg,var(--indigo) 0%,var(--sky) 48%,var(--green) 100%);--g-line:linear-gradient(90deg,var(--magenta),var(--purple),var(--indigo),var(--sky),var(--green));--sh-1:0 1px 2px rgba(10,12,43,.04),0 2px 8px rgba(46,49,145,.05);--sh-2:0 2px 4px rgba(10,12,43,.03),0 10px 28px rgba(46,49,145,.08);--sh-3:0 4px 10px rgba(10,12,43,.04),0 24px 60px rgba(46,49,145,.13);--e-out:cubic-bezier(.22,1,.36,1);--e-spring:cubic-bezier(.34,1.56,.64,1);--r:14px;--r-lg:22px;--shell:min(1300px,100% - 5rem);--fs:1}
 *{box-sizing:border-box}
 /* base size: 18px (was 16px). Most type and spacing is in rem, so the whole site scales up with it. */
 html{scroll-behavior:smooth;font-size:112.5%}
@@ -56,7 +56,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 @media (prefers-reduced-motion:reduce){.cur{display:none}body.cur-on,body.cur-on *{cursor:auto}}
 
 /* ---- skip link, scroll progress ---- */
-.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#fff;padding:.7rem 1.2rem;font-weight:700;border-radius:0 0 var(--r) 0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent-d);color:#fff;padding:.7rem 1.2rem;font-weight:700;border-radius:0 0 var(--r) 0}
 .skip:focus{left:0}
 .prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:150;background:var(--g-line);transition:width .12s linear}
 
@@ -171,10 +171,10 @@ html{scroll-padding-top:172px}
 .ft__col a{display:block;font-size:.86rem;color:#C6CBE8;text-decoration:none;padding:.26rem 0;transition:.3s var(--e-out)}
 .ft__col a:hover{color:#fff;padding-left:.35rem}
 .ft__col p{font-size:.85rem;color:#9AA0BC;line-height:1.65;margin-bottom:.85rem}
-.ft__bar{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-block:1.6rem;font-size:.76rem;color:#8089A8}
+.ft__bar{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-block:1.6rem;font-size:.76rem;color:#A3AACB}
 .ft__by{text-align:left;line-height:1.7}
 .ft__nium{display:flex;align-items:center;gap:1rem;text-decoration:none;flex:none}
-.ft__nium span{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8089A8;line-height:1.5;white-space:nowrap;padding-right:1rem;border-right:1px solid rgba(255,255,255,.15)}
+.ft__nium span{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A3AACB;line-height:1.5;white-space:nowrap;padding-right:1rem;border-right:1px solid rgba(255,255,255,.15)}
 .ft__nium img{height:26px;width:auto;display:block;background:#fff;border-radius:5px;padding:3px 6px;box-sizing:content-box}
 /* keep clear of the fixed back-to-top button */
 @media(min-width:641px){.ft__nium{margin-right:4.2rem}}

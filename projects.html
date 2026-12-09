@@ -83,7 +83,7 @@
 .meter__bar span,.bars__bar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--sky);transition:width 1.4s var(--e-out) .3s}
 .pr.in .meter__bar span,.pr.in .bars__bar span{width:var(--w)}
 .bars--purple{background:var(--purple)!important}.bars--green{background:var(--accent)!important}
-.meter__note{font-size:.74rem;color:var(--ink-4);margin-top:.4rem}
+.meter__note{font-size:.74rem;color:var(--ink-3);margin-top:.4rem}
 .bars{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
 .pr.in .bars li:nth-child(2) span{transition-delay:.5s}.pr.in .bars li:nth-child(3) span{transition-delay:.7s}
 /* completion ring */
@@ -100,7 +100,7 @@
 .streams li:hover{transform:translateX(5px);border-color:var(--purple)}
 .streams__i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:.68rem;font-weight:800;color:#fff;background:var(--purple)}
 .streams b{display:block;font-size:.9rem;color:var(--ink)}
-.streams span{font-size:.78rem;color:var(--ink-3)}
+.streams div>span{font-size:.78rem;color:var(--ink-3)}
 .pr--dark{background:var(--indigo);border-color:var(--indigo);color:#fff;overflow:hidden}
 .conn{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .conn b{display:block;font-family:Ubuntu,sans-serif;font-size:2.3rem;color:var(--accent-l);letter-spacing:-.02em}
@@ -201,6 +201,7 @@
         </div>
         <a href="projects.html" class="is-active" aria-current="page">Projects</a>
         <a href="gallery.html">Photo Gallery</a>
+        <a href="notices.html">Tenders</a>
         <a href="index.html#rti">RTI Act</a>
         <a class="btn btn--on nav__btn" href="index.html#contact">Contact Us</a>
       </nav>
@@ -245,7 +246,7 @@
         </g>
         <path class="tm__edge" d="M209 999L221 995L222 988L240 975L240 963L244 956L252 959L275 943L291 943L301 948L314 948L322 941L329 941L345 956L360 959L377 947L381 928L388 932L389 938L398 937L398 916L402 912L412 912L420 904L446 907L453 912L464 910L470 903L473 893L470 890L473 880L468 872L470 839L484 824L516 822L526 811L547 809L559 801L567 804L580 793L593 793L596 788L603 788L609 793L621 793L632 809L645 809L651 802L651 797L667 784L667 779L672 771L672 764L659 751L659 743L667 735L667 730L671 726L689 721L699 713L720 718L724 722L734 751L745 762L753 757L766 770L776 775L789 775L796 771L796 766L791 761L791 751L796 745L796 738L784 729L769 734L756 726L748 726L744 720L749 714L751 700L756 708L764 711L775 702L775 694L779 690L789 685L797 685L809 694L810 700L831 700L839 705L857 708L860 704L860 689L867 680L873 678L875 667L885 672L898 672L913 664L926 664L933 658L930 647L934 643L957 643L966 632L960 623L952 623L944 612L937 610L921 597L916 597L911 602L903 602L894 596L877 574L859 576L855 570L857 566L862 566L868 559L866 539L880 530L888 535L893 535L901 545L910 544L910 526L895 525L889 518L889 484L884 472L884 461L879 456L879 446L884 438L884 433L880 432L875 437L862 439L858 435L858 422L860 420L857 416L848 417L848 425L841 432L833 432L829 428L829 420L840 412L840 407L832 399L832 394L827 386L827 373L806 353L806 348L771 318L764 318L753 323L735 323L729 304L720 295L717 297L681 302L676 297L668 297L665 292L641 273L641 267L646 260L646 236L641 229L641 218L629 217L625 213L625 203L643 187L641 167L649 154L649 143L651 141L651 125L646 120L646 112L640 106L634 106L621 98L601 78L590 80L585 85L570 85L562 101L557 101L552 93L541 101L531 101L526 96L521 96L513 90L510 85L500 85L495 80L490 80L482 75L481 97L475 102L474 109L466 111L448 96L443 96L435 90L417 90L419 81L413 76L413 66L404 62L399 65L393 63L393 53L386 39L379 39L373 34L355 34L350 28L342 28L335 23L314 23L306 28L301 23L291 23L278 8L273 8L265 0L258 14L269 19L276 35L274 43L262 54L256 56L256 63L264 79L258 87L258 97L264 110L257 111L247 119L239 116L235 120L227 138L235 149L233 151L233 161L226 168L216 163L203 163L185 142L169 142L160 149L163 159L155 172L155 187L152 190L155 195L151 199L146 199L134 211L134 224L155 239L155 244L173 260L173 265L159 266L151 271L140 296L130 297L124 304L127 314L127 327L124 329L115 333L94 333L93 345L88 350L88 358L78 360L83 368L75 381L83 386L83 394L90 399L85 422L93 435L90 446L83 451L83 456L94 468L101 469L103 477L88 492L88 497L83 505L72 513L70 518L76 525L81 525L83 528L57 544L54 567L66 576L76 574L87 576L109 590L89 602L74 605L70 609L72 621L57 621L52 634L52 645L39 655L39 660L34 668L36 678L53 685L62 699L62 709L54 733L54 764L47 774L47 782L54 784L47 795L52 802L52 810L41 818L41 826L30 835L17 835L9 840L0 841L12 858L22 860L27 866L37 868L63 866L83 877L79 884L74 884L62 893L57 913L59 937L62 939L59 947L62 973L68 979L84 979L99 990L107 987L143 990L154 984L161 990L180 992L190 987L200 1000L208 1000Z" pathLength="1"/>
         <g aria-hidden="true">
-        <a class="tm__hq" href="#contact" tabindex="-1" style="--d:1s">
+        <a class="tm__hq" href="index.html#contact" tabindex="-1" style="--d:1s">
           <circle class="tm__pulse" cx="296" cy="620" r="18"/><circle class="tm__pulse tm__pulse--2" cx="296" cy="620" r="18"/><circle class="tm__hqdot" cx="296" cy="620" r="18"/><circle cx="296" cy="620" r="7" fill="#fff"/>
           <text class="tm__lbl tm__lbl--hq" x="266" y="630" text-anchor="end">Hyderabad</text>
           <text class="tm__sub" x="266" y="664" text-anchor="end">TUFIDC office</text>
@@ -421,7 +422,7 @@
 .tm__k{width:11px;height:11px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line-3)}
 .tm__k--area{border-radius:3px;background:radial-gradient(circle,var(--accent-d) 1.4px,transparent 1.8px) 0 0/5px 5px,#DDF1E7;box-shadow:0 0 0 1px var(--line-3)}
 .tm__k--cam{background:#fff;box-shadow:0 0 0 2.5px var(--accent-d)}
-.tm__note{color:var(--ink-4)}
+.tm__note{color:var(--ink-3)}
 @media(max-width:1000px){.tm{grid-template-columns:1fr;gap:2.4rem}.tm__fig{max-width:560px;margin:0 auto;width:100%}}
 @media(max-width:600px){
   
@@ -488,7 +489,7 @@
 .tmh .tm__k{background:#fff;box-shadow:0 0 0 2px var(--indigo-d),0 0 0 3px rgba(255,255,255,.3)}
 .tmh .tm__k--area{background:radial-gradient(circle,var(--accent-l) 1.4px,transparent 1.8px) 0 0/5px 5px,rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 .tmh .tm__k--cam{background:var(--indigo-d);box-shadow:0 0 0 2.5px var(--accent-l)}
-.tmh .tm__note{color:rgba(255,255,255,.5)}
+.tmh .tm__note{color:rgba(255,255,255,.72)}
 @media(max-width:1000px){.tmh__in{padding-block:2rem 2.2rem}}
 </style>
 
@@ -577,132 +578,132 @@
     <p class="wkf__now" id="wksNow" aria-live="polite">Showing all 26 works.</p>
     <div class="wks" id="wks">
       <article class="wk rv-s" id="wk-armoor" data-cat="town" data-ulb="armoor" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/armoor.jpg" alt="Armoor — divided road with central median and street lighting" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/armoor.webp" alt="Armoor — divided road with central median and street lighting" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Armoor</h3><p>Roads and street lighting · Armoor</p>
           <a class="arrowlink" href="gallery.html#armoor">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-khammam" data-cat="town" data-ulb="khammam" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/khammam.jpg" alt="Khammam — synthetic running track, aerial view" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/khammam.webp" alt="Khammam — synthetic running track, aerial view" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Khammam — Running Track</h3><p>Public sports infrastructure · Khammam</p>
           <a class="arrowlink" href="gallery.html#khammam">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-ramagundam" data-cat="town" data-ulb="ramagundam" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/ramagundam.jpg" alt="Ramagundam — central lighting at 5 Incline Road" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/ramagundam.webp" alt="Ramagundam — central lighting at 5 Incline Road" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Ramagundam</h3><p>Central lighting at 5 Incline Road · Ramagundam</p>
           <a class="arrowlink" href="gallery.html#ramagundam">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-suryapet-town" data-cat="town" data-ulb="suryapet" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/suryapet-town.jpg" alt="Suryapet — town project, aerial view" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/suryapet-town.webp" alt="Suryapet — town project, aerial view" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Suryapet</h3><p>Town infrastructure works · Suryapet</p>
           <a class="arrowlink" href="gallery.html#suryapet-town">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-suryapet-town-2" data-cat="town" data-ulb="suryapet" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/suryapet-town-2.jpg" alt="Suryapet — town project, aerial view" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/suryapet-town-2.webp" alt="Suryapet — town project, aerial view" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--town">Town Projects</span><h3>Suryapet</h3><p>Town infrastructure works · Suryapet</p>
           <a class="arrowlink" href="gallery.html#suryapet-town-2">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-suryapet" data-cat="amrut" data-ulb="suryapet" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/suryapet.jpg" alt="Suryapet — 1500 KL Master Balancing Reservoir" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/suryapet.webp" alt="Suryapet — 1500 KL Master Balancing Reservoir" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Suryapet — 1500 KL Master Balancing Reservoir</h3><p>Water supply · Suryapet</p>
           <a class="arrowlink" href="gallery.html#suryapet">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-siddipet" data-cat="amrut" data-ulb="siddipet" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/siddipet.jpg" alt="Siddipet — 7.25 MLD STP at Chintal Cheruvu, aerial view" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/siddipet.webp" alt="Siddipet — 7.25 MLD STP at Chintal Cheruvu, aerial view" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Siddipet — 7.25 MLD STP at Chintal Cheruvu</h3><p>Sewerage · Siddipet</p>
           <a class="arrowlink" href="gallery.html#siddipet">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-nalgonda-pathapally" data-cat="amrut" data-ulb="nalgonda" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-pathapally.jpg" alt="Nalgonda — 500 KL ELSR at Pathapally" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-pathapally.webp" alt="Nalgonda — 500 KL ELSR at Pathapally" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Nalgonda — 500 KL ELSR at Pathapally</h3><p>Water supply · Nalgonda</p>
           <a class="arrowlink" href="gallery.html#nalgonda-pathapally">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-siddipet-komati-cheruvu" data-cat="amrut" data-ulb="siddipet" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/siddipet-komati-cheruvu.jpg" alt="Siddipet — Komati Cheruvu Park" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/siddipet-komati-cheruvu.webp" alt="Siddipet — Komati Cheruvu Park" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Siddipet — Komati Cheruvu Park</h3><p>Parks and green spaces · Siddipet</p>
           <a class="arrowlink" href="gallery.html#siddipet-komati-cheruvu">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-mahabubnagar-padmavathi" data-cat="amrut" data-ulb="mahabubnagar" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/mahabubnagar-padmavathi.jpg" alt="Mahabubnagar — Padmavathi Colony Park" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/mahabubnagar-padmavathi.webp" alt="Mahabubnagar — Padmavathi Colony Park" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut">AMRUT</span><h3>Mahabubnagar — Padmavathi Colony Park</h3><p>Parks and green spaces · Mahabubnagar</p>
           <a class="arrowlink" href="gallery.html#mahabubnagar-padmavathi">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-korutla" data-cat="amrut2" data-ulb="korutla" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/korutla.jpg" alt="Korutla — 600 KL ELSR at Yekinpur, 15 m staging" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/korutla.webp" alt="Korutla — 600 KL ELSR at Yekinpur, 15 m staging" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Korutla — 600 KL ELSR at Yekinpur</h3><p>Water supply · Korutla</p>
           <a class="arrowlink" href="gallery.html#korutla">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-nakrekal" data-cat="amrut2" data-ulb="nakrekal" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/nakrekal.jpg" alt="Nakrekal — 700 KL ELSR at Market Yard, Zone 2" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/nakrekal.webp" alt="Nakrekal — 700 KL ELSR at Market Yard, Zone 2" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Nakrekal — 700 KL ELSR at Market Yard (Zone 2)</h3><p>Water supply · Nakrekal</p>
           <a class="arrowlink" href="gallery.html#nakrekal">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-nalgonda-vinayaka" data-cat="amrut2" data-ulb="nalgonda" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-vinayaka.jpg" alt="Nalgonda — 800 KL ELSR at Vinayaka Housing Board" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-vinayaka.webp" alt="Nalgonda — 800 KL ELSR at Vinayaka Housing Board" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Nalgonda — 800 KL ELSR at Vinayaka Housing Board</h3><p>Water supply · Nalgonda</p>
           <a class="arrowlink" href="gallery.html#nalgonda-vinayaka">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-neredcherla" data-cat="amrut2" data-ulb="neredcherla" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/neredcherla.jpg" alt="Neredcherla — 600 KL ELSR at Play Ground" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/neredcherla.webp" alt="Neredcherla — 600 KL ELSR at Play Ground" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Neredcherla — 600 KL ELSR at Play Ground</h3><p>Water supply · Neredcherla</p>
           <a class="arrowlink" href="gallery.html#neredcherla">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-jadcherla" data-cat="amrut2" data-ulb="jadcherla" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/jadcherla.jpg" alt="Jadcherla — 1000 KL ELSR behind OHBR" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/jadcherla.webp" alt="Jadcherla — 1000 KL ELSR behind OHBR" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Jadcherla — 1000 KL ELSR behind OHBR</h3><p>Water supply · Jadcherla</p>
           <a class="arrowlink" href="gallery.html#jadcherla">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-karimnagar" data-cat="amrut2" data-ulb="karimnagar" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/karimnagar.jpg" alt="Karimnagar — 4500 KL raw water sump at Govt. Polytechnic College for Women" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/karimnagar.webp" alt="Karimnagar — 4500 KL raw water sump at Govt. Polytechnic College for Women" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Karimnagar — 4500 KL Raw Water Sump</h3><p>Water supply · Karimnagar</p>
           <a class="arrowlink" href="gallery.html#karimnagar">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-bhongir" data-cat="amrut2" data-ulb="bhongir" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/bhongir.jpg" alt="Bhongir — 1500 KL ELSR at Pragathi Nagar" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/bhongir.webp" alt="Bhongir — 1500 KL ELSR at Pragathi Nagar" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Bhongir — 1500 KL ELSR at Pragathi Nagar</h3><p>Water supply · Bhongir</p>
           <a class="arrowlink" href="gallery.html#bhongir">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-dornakal" data-cat="amrut2" data-ulb="dornakal" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/dornakal.jpg" alt="Dornakal — 600 KL ELSR at Raju Thanda" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/dornakal.webp" alt="Dornakal — 600 KL ELSR at Raju Thanda" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Dornakal — 600 KL ELSR at Raju Thanda</h3><p>Water supply · Dornakal</p>
           <a class="arrowlink" href="gallery.html#dornakal">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-ramayampet-mpdo" data-cat="amrut2" data-ulb="ramayampet" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/ramayampet-mpdo.jpg" alt="Ramayampet — 400 KL ELSR at MPDO Office" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/ramayampet-mpdo.webp" alt="Ramayampet — 400 KL ELSR at MPDO Office" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Ramayampet — 400 KL ELSR at MPDO Office</h3><p>Water supply · Ramayampet</p>
           <a class="arrowlink" href="gallery.html#ramayampet-mpdo">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-chandur-balaji" data-cat="amrut2" data-ulb="chandur" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/chandur-balaji.jpg" alt="Chandur — 500 KL ELSR at Sri Balaji Colony" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/chandur-balaji.webp" alt="Chandur — 500 KL ELSR at Sri Balaji Colony" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Chandur — 500 KL ELSR at Sri Balaji Colony</h3><p>Water supply · Chandur</p>
           <a class="arrowlink" href="gallery.html#chandur-balaji">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-ramayampet-mro" data-cat="amrut2" data-ulb="ramayampet" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/ramayampet-mro.jpg" alt="Ramayampet — 500 KL ELSR at MRO Office" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/ramayampet-mro.webp" alt="Ramayampet — 500 KL ELSR at MRO Office" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Ramayampet — 500 KL ELSR at MRO Office</h3><p>Water supply · Ramayampet</p>
           <a class="arrowlink" href="gallery.html#ramayampet-mro">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-chandur-zphs" data-cat="amrut2" data-ulb="chandur" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/chandur-zphs.jpg" alt="Chandur — 500 KL ELSR at ZPHS" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/chandur-zphs.webp" alt="Chandur — 500 KL ELSR at ZPHS" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Chandur — 500 KL ELSR at ZPHS</h3><p>Water supply · Chandur</p>
           <a class="arrowlink" href="gallery.html#chandur-zphs">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-peddapalli" data-cat="amrut2" data-ulb="peddapalli" style="transition-delay:0.10s">
-        <div class="wk__vis has-img"><img src="assets/gallery/peddapalli.jpg" alt="Peddapalli — 200 KL clear water sump at Chandapally, Zone VI" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/peddapalli.webp" alt="Peddapalli — 200 KL clear water sump at Chandapally, Zone VI" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Peddapalli — 200 KL Clear Water Sump at Chandapally</h3><p>Water supply · Peddapalli</p>
           <a class="arrowlink" href="gallery.html#peddapalli">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-karimnagar-filter-bed" data-cat="amrut2" data-ulb="karimnagar" style="transition-delay:0.15s">
-        <div class="wk__vis has-img"><img src="assets/gallery/karimnagar-filter-bed.jpg" alt="Karimnagar — 1500 KL clear water sump in the existing filter bed" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/karimnagar-filter-bed.webp" alt="Karimnagar — 1500 KL clear water sump in the existing filter bed" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Karimnagar — 1500 KL Clear Water Sump in Filter Bed</h3><p>Water supply · Karimnagar</p>
           <a class="arrowlink" href="gallery.html#karimnagar-filter-bed">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-nalgonda-anneshwar" data-cat="amrut2" data-ulb="nalgonda" style="transition-delay:0.00s">
-        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-anneshwar.jpg" alt="Nalgonda — 1100 KL GLSR at Anneshwar Gutta" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-anneshwar.webp" alt="Nalgonda — 1100 KL GLSR at Anneshwar Gutta" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Nalgonda — 1100 KL GLSR at Anneshwar Gutta</h3><p>Water supply · Nalgonda</p>
           <a class="arrowlink" href="gallery.html#nalgonda-anneshwar">View photo <i>&rarr;</i></a></div>
       </article>
       <article class="wk rv-s" id="wk-nalgonda-hospital" data-cat="amrut2" data-ulb="nalgonda" style="transition-delay:0.05s">
-        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-hospital.jpg" alt="Nalgonda — 1000 KL ELSR at Govt. Hospital" loading="lazy" decoding="async"></div>
+        <div class="wk__vis has-img"><img src="assets/gallery/nalgonda-hospital.webp" alt="Nalgonda — 1000 KL ELSR at Govt. Hospital" loading="lazy" decoding="async"></div>
         <div class="wk__body"><span class="wk__tag wk__tag--amrut2">AMRUT 2.0</span><h3>Nalgonda — 1000 KL ELSR at Govt. Hospital</h3><p>Water supply · Nalgonda</p>
           <a class="arrowlink" href="gallery.html#nalgonda-hospital">View photo <i>&rarr;</i></a></div>
       </article>
@@ -732,7 +733,7 @@
       <p>Telangana Urban Finance and Infrastructure Development Corporation Limited — the channelising and nodal agency for urban infrastructure in the State.</p>
     </div>
     <div class="ft__col"><h4>Site Links</h4>
-      <a href="index.html#about">About Us</a><a href="organisation.html">Organogram &amp; Team</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html" class="is-active" aria-current="page">Projects</a><a href="gallery.html">Photo Gallery</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
+      <a href="index.html#about">About Us</a><a href="organisation.html">Organogram &amp; Team</a><a href="index.html#model">How TUFIDC Works</a><a href="index.html#schemes">Schemes</a><a href="projects.html" class="is-active" aria-current="page">Projects</a><a href="gallery.html">Photo Gallery</a><a href="notices.html">Tenders &amp; Notices</a><a href="index.html#rti">RTI Act</a><a href="index.html#contact">Contact Us</a></div>
     <div class="ft__col"><h4>Schemes</h4>
       <a href="index.html#assistance">TUFIDC Assistance</a><a href="index.html#amrut">AMRUT</a><a href="index.html#amrut2">AMRUT 2.0</a><a href="index.html#ucf">UCF &amp; EAPs</a></div>
     <div class="ft__col"><h4>Useful Links</h4>
