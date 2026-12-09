@@ -80,7 +80,8 @@ diffuse shadows, plus a fine SVG grain overlay on `body::after`. Keep it that wa
   sends pulses from the Board down to the teams; the organogram top (`.oc`) builds once in ~1.2s;
   wing and team cards fade up as they enter (`.ri` → `.ri--in`, removed afterwards so hover works).
   No endless loops. Hidden start states only apply under `.anim-on` + `prefers-reduced-motion:no-preference`.
-  Our Team lists the 53 staff from the employee list as on 24.10.2026, grouped
+  Our Team lists 56 staff: the 53 from the employee list as on 24.10.2026, plus three added to Head
+  Office after G. V. V. Subba Rao at the client's request (Dec 2026: S. Rohita, B. Vamshi Krishna, M. Praveen Kumar); grouped
   as in that list; initials avatars, no photos or personal contact details.
 
 - `notices.html` — Tenders & Notifications (moved off the home page at the client's request, Dec 2026;
