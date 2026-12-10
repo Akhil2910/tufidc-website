@@ -167,7 +167,15 @@ Institutional roles (CDMA / TUFIDC / ULBs).
 Each page head carries a title, meta description, canonical, Open Graph and
 Twitter tags (`assets/og-image.jpg`, 1200×630), the favicon (`assets/favicon.png`)
 and JSON-LD: `GovernmentOrganization` on the home page, `BreadcrumbList` on the
-sub-pages. The home page has one `h1` (slide 1); slides 2–5 are `h2.hero__h`.
+sub-pages, plus `ImageGallery` (gallery), `ItemList` of `GovernmentService` for AMRUT /
+AMRUT 2.0 (projects), `AboutPage` (organisation) and `CollectionPage` (notices). Keep
+their figures in step with the page. Gallery photos are real `<img>` in the HTML (not
+script-inserted) so search engines index them; every gallery `<img>` has width/height.
+Generic links ("View photo", "View scheme") carry a hidden `.sr` suffix naming the target.
+`404.html` (noindex, root-relative `/` links so it works at any path) needs the host to
+serve it for missing pages (Apache: `ErrorDocument 404 /404.html`; most static hosts
+pick it up). `sitemap.xml` has `lastmod` on every page (update it when a page changes)
+and the 26 gallery photos as image entries. The home page has one `h1` (slide 1); slides 2–5 are `h2.hero__h`.
 `sitemap.xml` and `robots.txt` use the placeholder `https://SITE-DOMAIN`: the
 site is still in development. At launch, replace it there and make the
 canonical, `og:url` and `og:image` URLs absolute.
@@ -176,9 +184,10 @@ canonical, `og:url` and `og:image` URLs absolute.
 
 - `telangana-emblem.png`, `tufidc-logo.jpg`, `telangana-rising-2047.png` —
   logo band (emblem + TUFIDC logo left; Rising 2047 + CM photo right) and the footer logo strip
-- `leader-chief-minister.png`, `leader-vc-md.png` — leadership portraits, cut
-  out of the original photos (transparent PNG) so both sit on the same indigo
-  backdrop drawn by `.lead__ph`. The `.jpg` originals are kept but unused.
+- `leader-chief-minister.webp` (240×288, header) and `leader-vc-md.webp` — leadership
+  portraits, cut out of the original photos (transparent) so both sit on the same indigo
+  backdrop drawn by `.lead__ph`. Served as WebP (11 KB / 22 KB, Dec 2026); the transparent
+  `.png` masters and `.jpg` originals are kept but unused — re-export from the PNGs.
 - Telangana map (`#map`, the **Projects page hero** — moved off the home page
   at the client's request, Dec 2026; dark variant via `.tmh` overrides): inline
   SVG outline traced from the
@@ -209,7 +218,8 @@ The gallery page has 26 tiles in the source's order: Town Projects 5, AMRUT 5,
 AMRUT 2.0 16 (the filter counts are hard-coded in the chip buttons; update them
 when adding tiles). The home preview and Projects works show the 7 featured works.
 To add one: home `.gal__i` gets `<img class="gal__ph" src alt>` (no `data-slot`);
-gallery `.gp__btn` gets the path in `data-src`; Projects `.wk__vis` gets
+gallery `.gp__btn` (class `has-img`) gets the path in `data-src` and an
+`<img src width height alt loading="lazy">` first child; Projects `.wk__vis` gets
 `has-img` and an `<img>` first child, and loses `data-slot`.
 
 ## Content to verify with TUFIDC

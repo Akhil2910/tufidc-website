@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Replace https://SITE-DOMAIN with the live domain before launch (the site is still in development). -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://SITE-DOMAIN/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://SITE-DOMAIN/projects.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://SITE-DOMAIN/organisation.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://SITE-DOMAIN/notices.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://SITE-DOMAIN/gallery.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://SITE-DOMAIN/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://SITE-DOMAIN/projects.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://SITE-DOMAIN/organisation.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://SITE-DOMAIN/notices.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://SITE-DOMAIN/gallery.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/armoor.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/khammam.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/ramagundam.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/suryapet-town.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/suryapet-town-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/suryapet.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/siddipet.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/nalgonda-pathapally.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/siddipet-komati-cheruvu.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/mahabubnagar-padmavathi.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/korutla.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/nakrekal.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/nalgonda-vinayaka.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/neredcherla.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/jadcherla.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/karimnagar.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/bhongir.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/dornakal.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/ramayampet-mpdo.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/chandur-balaji.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/ramayampet-mro.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/chandur-zphs.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/peddapalli.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/karimnagar-filter-bed.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/nalgonda-anneshwar.webp</image:loc></image:image>
+    <image:image><image:loc>https://SITE-DOMAIN/assets/gallery/nalgonda-hospital.webp</image:loc></image:image>
+  </url>
 </urlset>
